@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Agent 质量与性能评测报告 · GAAC AgentX Plus</title><style>:root{--ink:#152339;--muted:#5c6d85;--line:#e3e9f1;--blue:#3557df;--blue2:#2447ca;--wash:#f5f7fb;--radius:17px;--gap:20px;--head:68px;--teal:#007e69;--orange:#b15311;font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);background:var(--wash);font-variant-numeric:tabular-nums;-webkit-text-size-adjust:100%}
+*{box-sizing:border-box}
+body,h1,h2,h3,h4,p,dl,dd{margin:0}
+a{color:inherit;text-decoration:none}
+button{border:0;background:none;font:inherit;color:inherit;padding:0;cursor:pointer}
+button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #7995ff;outline-offset:3px}
+[hidden],.enhanced{display:none!important}
+.js .enhanced:not([hidden]){display:flex!important}
+.wrap{width:min(1170px,92%);margin:auto}
+header{position:sticky;top:0;z-index:10;border-bottom:1px solid var(--line);background:#fff}
+.bar,.brand,nav,nav a,#print,.row,.device,.eyebrow,.tag,.feature,.stat div,.boxTitle,.heading,.filters,.legend,.tabs,footer,footer a{display:flex;align-items:center}
+.bar{height:var(--head);justify-content:space-between;gap:20px}
+.brand{font-size:21px;font-weight:780;letter-spacing:-.6px;gap:8px;white-space:nowrap}
+.brand span{font-weight:520;letter-spacing:-.2px;line-height:1.2;font-size:16px;border-left:1px solid #d0d8e6;padding-left:13px;margin-left:5px}
+.mark{width:34px;height:32px}
+nav{height:100%;gap:clamp(18px,2.6vw,37px);white-space:nowrap}
+nav a{position:relative;font-weight:550;color:#53627a;height:100%;font-size:14px}
+nav a.selected,nav a:hover,.slink:hover,footer a:hover{color:var(--blue2)}
+nav a.selected:after{position:absolute;content:"";bottom:0;height:3px;left:0;right:0;background:var(--blue);border-radius:4px 4px 0 0}
+.icon{width:19px;height:19px;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.8;fill:none;flex-shrink:0}
+#print{gap:8px;font-weight:600;font-size:13px;line-height:1.3;padding:10px 16px;border-radius:9px;background:var(--blue);color:#fff;white-space:nowrap}
+#print:hover{background:var(--blue2)}
+#print .icon{width:17px;height:17px}
+main{padding-top:26px}
+#overview,.part,details{scroll-margin-top:calc(var(--head) + 18px)}
+.hero{isolation:isolate;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:18px;border-radius:21px;min-height:211px;padding:25px 6.4% 25px 3.4%;color:white;background:radial-gradient(ellipse at 80% 137%,#148fba80,transparent 42%),linear-gradient(112deg,#111e42 5%,#162a67 51%,#294b9c 100%)}
+.hero:before{content:"";position:absolute;inset:0 0 0 24%;background-image:radial-gradient(#ffffff30 .9px,transparent 1px);background-size:16px 16px;mask-image:linear-gradient(to right,transparent 0%,#000 90%);z-index:-2}
+.mesh{position:absolute;bottom:-8%;right:0;width:66%;height:110%;z-index:-1;color:#91c5ff63;mask-image:linear-gradient(to right,transparent,#000 30%,#000 58%,#0004 82%,#000 100%)}
+.eyebrow{color:#d1dcf7;font-size:13px;line-height:1.5;letter-spacing:.35px;gap:15px;font-weight:500}
+.eyebrow span{display:inline-flex;align-items:center;font-size:12px;font-weight:600;gap:7px;color:#9af6de;background:#2ad4b61a;padding:3px 10px;border-radius:6px;border:1px solid #5fdac836}
+.eyebrow span:before,.tag:before{content:"";width:6px;height:6px;border-radius:100%;background:currentColor;flex:none}
+h1{font-size:clamp(31px,3.1vw,43px);font-weight:680;letter-spacing:-.7px;line-height:1.32;margin:15px 0 13px}
+.device{font-size:14px;line-height:1.5;gap:9px;color:#e1ebff;font-weight:450}
+.coverage{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
+.ring{display:grid;place-items:center;width:139px;aspect-ratio:1;position:relative}
+.ring svg{position:absolute;inset:0;width:100%;height:100%}
+.ring div{display:flex;flex-direction:column;align-items:center;font-size:12px;color:#d8e7ff}
+.ring b{color:#fff;font-size:35px;letter-spacing:-1px;line-height:1.22}
+.ring small{font-size:17px;letter-spacing:0;font-weight:500;color:#d5e6fe}
+.scoreline{font-size:12px;color:#e1ebff;white-space:nowrap}
+.stats,.box{min-width:0;background:white;border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 2px 3px #193b7e04,0 6px 18px #24427203}
+.stats{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);margin:var(--gap) 0;padding:21px 0}
+.stat{min-width:0;padding:0 clamp(16px,2.25vw,32px);position:relative;overflow-wrap:anywhere}
+.stat+.stat{border-left:1px solid var(--line)}
+.stat div{gap:9px;font-size:14px;font-weight:550;color:#455572}
+.stat .icon{color:var(--blue);stroke-width:2}
+.stat:nth-child(3) .icon{color:#00997d}
+.stat:nth-child(4) .icon{color:#8950cc}
+.stat strong{display:block;font-size:clamp(30px,2.5vw,37px);letter-spacing:-1px;font-weight:660;line-height:1.4;margin:6px 0 3px}
+.stat:hover strong{color:var(--blue)}
+.stat small{margin-left:7px;letter-spacing:0;font-size:16px;font-weight:520;color:var(--muted)}
+.stat p,.caption,.smallprint,.plotfoot,.heading>span,dd+dt{color:var(--muted);font-size:13px}
+.split,.duo,.works,.pile{display:grid;gap:var(--gap)}
+.split{grid-template-columns:minmax(0,1.73fr) minmax(0,1fr)}
+.duo{grid-template-columns:1fr 1fr}
+.works{grid-template-columns:repeat(3,minmax(0,1fr))}
+.part{margin-top:37px}
+.heading,footer,.boxTitle,.end{justify-content:space-between;gap:12px}
+.heading{margin-bottom:15px;flex-wrap:wrap}
+h2{font-size:23px;line-height:1.4;letter-spacing:-.25px;font-weight:680}
+h3{font-size:18px;letter-spacing:-.15px;font-weight:650;line-height:1.45}
+h4{font-size:15px;font-weight:630;line-height:1.55}
+.box{padding:23px 26px}
+.boxTitle{margin-bottom:15px;flex-wrap:wrap}
+.boxTitle>span{font-size:13px;color:var(--muted)}
+.findings>a{display:flex;align-items:flex-start;gap:13px;padding:14px 0;border-top:1px solid var(--line)}
+.findings>a:first-child{border:0;padding-top:3px}
+.findings>a:last-child{padding-bottom:0}
+.findings>a:hover h4{color:var(--blue)}
+.findings p{font-size:13px;line-height:1.65;color:var(--muted);margin-top:4px}
+.findings>a>.icon{width:16px;margin:3px 0 0 auto;color:#8b99ae}
+i{display:grid;place-items:center;width:36px;height:36px;flex:none;border-radius:11px;color:var(--blue);background:#edf2ff}
+.warm{color:#d05c3c;background:#fff1ec}
+.gold{color:var(--orange);background:#fff6e4}
+.finance i,.cool{color:var(--teal);background:#e7f8f3}
+.tabs{background:#f1f4fa;border-radius:9px;padding:3px;gap:2px}
+.tabs button{color:#52647e;border-radius:7px;font-size:13px;font-weight:540;padding:5px 13px}
+.tabs button[aria-pressed="true"]{color:var(--blue2);background:#fff;box-shadow:0 1px 4px #25395d21;font-weight:620}
+.legend{gap:21px;font-size:12px;color:var(--muted)}
+.legend span{display:flex;align-items:center;gap:7px}
+.legend span:before{content:"";display:block;width:18px;height:3px;border-radius:5px;background:var(--blue)}
+.legend span+span:before{height:0;background:none;border-top:2px dashed #da8c40}
+
+.js .series+.series{margin-top:0}
+.plot{padding:38px 1px 38px 47px}
+.plotarea{height:155px;position:relative;color:var(--blue)}
+.plotarea svg{position:absolute;width:100%;height:100%;overflow:visible}
+.tick,.rule{position:absolute;width:100%;border-top:1px solid #e6ebf3;line-height:1}
+.rule{border-top:1.5px dashed #df9144}
+.tick span{position:absolute;right:calc(100% + 12px);top:0;transform:translateY(-50%);color:#687890;font-size:11px}
+.zone{position:absolute;top:0;bottom:0;background:#fcf1e9b0}
+.dot{border:2px solid #fff;box-shadow:0 0 0 1.5px currentColor;width:10px;height:10px;color:inherit;background:currentColor;position:absolute;transform:translate(-50%,-50%);border-radius:50%}
+.dot b{position:absolute;display:block;left:50%;bottom:11px;transform:translateX(-50%);font-size:12px;line-height:1.4;letter-spacing:-.2px;white-space:nowrap;font-weight:650;color:#1e3f9e;background:#fffffff2;border-radius:3px;padding-inline:1px;text-shadow:0 0 3px white,0 0 5px white}
+.xaxis{display:flex;position:absolute;top:calc(100% + 11px);width:100%;font-size:12px;color:var(--muted)}
+.xaxis span{text-align:center;flex:1}
+.xaxis span:nth-child(2){color:var(--orange);font-weight:600}
+.plotfoot{border-top:1px solid var(--line);padding-top:11px;margin-top:4px;line-height:1.55}
+.curve{display:flex;flex-direction:column}
+.curve .plotfoot{margin-top:auto}.series+.series{margin-top:23px}
+.row{gap:12px}
+.row .tag{margin-left:auto}
+.ppt i{color:#c54f34;background:#fff0eb}
+.work p{color:#4c5d76;font-size:14px;line-height:1.75;margin:14px 0 18px}
+.work{display:flex;flex-direction:column}
+.end{margin-top:auto;border-top:1px solid var(--line);padding-top:13px;color:var(--muted);font-size:13px}
+.end b{font-size:16px;color:var(--ink);margin-left:5px}
+.tag{width:max-content;display:inline-flex;gap:6px;font-size:12px;line-height:1.6;padding:3px 9px;border-radius:6px;font-weight:550;white-space:nowrap}
+.tag:before{width:5px;height:5px}
+.ok{color:var(--teal);background:#e7f8f2}
+.pending{color:#985309;background:#fff3dc}
+.muted{color:#54647a;background:#eef1f5}
+.note{margin-top:14px;background:#e9effe;color:#3d5078;padding:14px 20px;border-radius:12px;font-size:14px;line-height:1.75;display:flex;align-items:baseline;gap:15px}
+.note b{color:#28499d;flex:none}
+.duo+.box{margin-top:var(--gap)}
+.feature{gap:12px;margin:19px 0 22px;align-items:baseline}
+.feature strong{font-size:32px;letter-spacing:-.8px;font-weight:650;color:var(--teal)}
+.feature span,.notes,.barline{font-size:14px;color:#485973}
+.barline{display:grid;align-items:center;grid-template-columns:auto 1fr 82px;gap:13px;margin-top:11px}
+.barline div,.barline b{height:11px;background:#f0f3f8;border-radius:5px}
+.barline b{display:block}
+.barline .off{background:#8ba1c4}
+.barline .on{background:#15ae90}
+.barline strong{text-align:right;color:var(--ink)}
+.caption{margin-top:14px}
+.notes{line-height:1.8}
+.notes b{display:block;color:var(--ink);margin-bottom:3px}
+.notes p+p{padding-top:14px;border-top:1px solid var(--line);margin-top:14px}
+table{width:100%;border-collapse:collapse;table-layout:fixed;color:#30425f;font-size:14px;overflow-wrap:anywhere}
+th,td{text-align:right;border-bottom:1px solid var(--line);padding:8px 0}
+th{font-weight:500;font-size:13px;color:var(--muted)}
+tr:last-child td{border:0}
+th:first-child,td:first-child{text-align:left}
+.slink{font-size:14px;color:var(--blue);font-weight:550}
+.catalog{padding:0;overflow:hidden}
+.filters{gap:5px;flex-wrap:wrap;padding:16px 22px}
+.filters button{font-size:13px;padding:6px 15px;border-radius:7px;color:#56647b;font-weight:550}
+.filters button:hover{background:#f2f5fa}
+.filters button[aria-pressed=true]{background:#e8eeff;color:var(--blue2)}
+#hits{font-size:13px;margin-left:auto;color:var(--muted)}
+#none{padding:20px}
+.colhead,.metric summary{display:grid;grid-template-columns:9% 26% 20% 1fr 10% 20px;align-items:center;gap:10px;padding:0 26px}
+.colhead{padding-block:10px;font-size:12px;color:var(--muted);border-top:1px solid var(--line);background:#f8f9fc}
+.metric{border-top:1px solid var(--line)}
+.metric summary{list-style:none;min-height:58px;cursor:pointer;font-size:14px;overflow-wrap:anywhere;padding-block:11px}
+.metric summary::-webkit-details-marker{display:none}
+.metric[open] summary,.metric summary:hover{background:#f6f9ff}
+.metric summary>.icon{color:#667991;transition:transform .15s}
+.metric[open] summary>.icon{transform:rotate(180deg)}
+.m-name{font-weight:550}
+.metric strong{font-size:15px;font-weight:640}
+code{font-size:13px;font-weight:580;color:#425a89;font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
+.m-note{font-size:13px;color:var(--muted)}
+.explain{padding:6px 9% 20px calc(9% + 32px);background:#f6f9ff;color:#42536f;font-size:14px;line-height:1.8}
+.explain p+p{margin-top:5px}
+.explain b{display:inline-block;margin-right:12px;color:#253d63}
+.ledger{border-radius:10px;background:#fff;margin-top:12px;padding:6px 14px}
+.ledger div{display:grid;grid-template-columns:1fr .65fr 1.2fr;gap:12px;align-items:center;padding:7px 0;font-size:13px;overflow-wrap:anywhere}
+.ledger div+div{border-top:1px solid var(--line)}
+.ledger span:nth-child(2){font-weight:620;color:var(--blue2)}
+.ledger span:last-child{text-align:right}
+.smallprint{margin-top:17px;padding-top:15px;border-top:1px solid var(--line);line-height:1.8}
+.catalog .smallprint{margin:0;padding:14px 26px}
+dl{display:grid;grid-template-columns:repeat(3,1fr);gap:16px 30px}
+dt{color:var(--muted);font-size:13px;margin-bottom:3px}
+dd{font-weight:540;overflow-wrap:anywhere}
+footer{padding:24px 0 36px;font-size:13px;color:var(--muted)}
+footer b{margin:0 6px}
+footer a{gap:6px;white-space:nowrap}
+footer .icon{width:15px}
+@media(max-width:1000px){
+.wrap{width:94%}.box{padding:20px}.catalog{padding:0}.split{grid-template-columns:1.5fr 1fr}.findings>a{gap:9px}.findings>a>.icon{display:none}.device{font-size:13px}.work .row{gap:7px}.work h3{font-size:16px}.brand span{font-size:14px}.colhead,.metric summary{padding-inline:18px;grid-template-columns:9% 24% 18% 1fr 10% 17px}.explain{padding-inline:6%}
+}
+@media(max-width:860px){
+:root{--head:105px;--gap:15px}
+.bar{flex-wrap:wrap;height:auto;gap:0}.brand{height:60px}nav{order:3;width:100%;height:44px;justify-content:space-between;gap:0}nav a{padding:0 5px}
+.stats{grid-template-columns:repeat(2,1fr);grid-auto-flow:row;gap:0;padding:0 16px}.stat{padding:17px}.stat:nth-child(2n+1){border-left:0;padding-left:4px}.stat:nth-child(n+3){border-top:1px solid var(--line)}
+.split,.works{grid-template-columns:1fr}.findings>a>.icon{display:block}.hero{padding-inline:28px}.mesh{width:76%}.work p{margin-block:8px 12px}
+.note{display:block}.note b{display:block;margin-bottom:4px}.plotarea{height:170px}
+.colhead{display:none}.metric summary{grid-template-columns:73px 1fr auto 22px;gap:4px 10px;padding-block:12px}
+.metric .m-note{grid-area:2/2}.metric .tag{grid-area:2/3;justify-self:end}.metric strong{grid-area:1/3;justify-self:end}.metric summary>.icon{grid-area:1/4/3}.explain{padding:5px 20px 16px}
+.filters{padding:10px 13px}.filters button{font-size:13px;padding:7px 10px;min-height:40px}#hits{display:none}
+dl{grid-template-columns:1fr 1fr}.feature{flex-wrap:wrap;gap:5px}.feature strong{font-size:26px}.barline{gap:8px}
+}
+@media(max-width:650px){
+:root{--gap:13px;--radius:14px}
+.wrap{width:calc(100% - 32px)}main{padding-top:16px}.brand{gap:6px;font-size:19px}.brand span{font-size:13px;padding-left:9px;margin-left:3px}.mark{width:29px}
+#print{padding:10px 11px;gap:6px;font-size:12px;min-height:41px}nav a{font-size:13px;padding:0 1px}
+.hero{position:relative;padding:21px;display:block;min-height:0;border-radius:16px}.mesh{width:100%;right:0;height:104%;bottom:0;opacity:.52}
+.eyebrow{font-size:12px;gap:12px}.eyebrow span{font-size:11px}
+h1{font-size:clamp(21px,6.4vw,30px);margin:15px 0 9px;letter-spacing:-.45px}
+.device{font-size:12px;gap:7px}.device .icon{width:15px}
+.coverage{flex-direction:row;border-top:1px solid #ffffff38;justify-content:space-between;margin-top:17px;padding-top:13px}
+.ring{width:auto;aspect-ratio:auto}.ring svg{display:none}.ring div{flex-direction:row-reverse;gap:8px}.ring b{font-size:22px}.ring small{font-size:14px}
+.scoreline{font-size:11px}
+.stats{padding-inline:13px}.stat{padding:14px 0 14px 15px}.stat div{font-size:13px;gap:6px}.stat .icon{width:16px}.stat strong{font-size:27px;margin:3px 0 1px}.stat small{font-size:13px;margin-left:5px}.stat p{font-size:11px}
+.part{margin-top:27px}.heading{gap:4px 8px;margin-bottom:11px}.heading>span{font-size:12px}
+h2{font-size:20px}h3{font-size:16px}.box{padding:18px 16px}.catalog{padding:0}
+.boxTitle{gap:6px;margin-bottom:12px}.tabs{padding:2px}.tabs button{font-size:12px;min-height:38px;padding:8px 10px}.legend{gap:12px;font-size:11px}.legend span{gap:4px}
+.duo{grid-template-columns:1fr}.plot{padding:30px 0 38px 34px}.tick span{right:calc(100% + 5px);font-size:10px}
+.plotarea{height:150px}.dot b{font-size:11px}.xaxis{font-size:11px}.plotfoot,.caption,.smallprint{font-size:12px}
+.findings p{font-size:13px}.findings>a{gap:10px}.findings>a:last-child{padding-bottom:1px}h4{font-size:14px}
+.work p,.note,.notes,.explain{font-size:13px}.note{padding:13px 15px}.tag{font-size:11px;padding:2px 7px}
+dl{gap:13px}dt{font-size:12px}dd{font-size:13px}
+th{font-size:12px}td{font-size:13px}.inference th{font-size:11px}.inference th:first-child{width:13%}.inference td{font-size:12px}
+.metric summary{grid-template-columns:1fr auto 16px;grid-template-rows:auto auto auto;gap:2px 7px;padding:13px 15px}
+.metric summary code{grid-area:1/1;font-size:12px}.metric .m-name{grid-area:2/1}.metric strong{grid-area:2/2;font-size:14px}
+.metric .m-note{grid-area:3/1/4/3;font-size:12px}.metric .tag{grid-area:1/2}.metric summary>.icon{grid-area:1/3/4}
+.filters{gap:1px 4px;padding:8px 10px}.filters button{padding:7px 9px;font-size:12px;min-height:42px}.slink{font-size:13px;min-height:40px}
+.ledger{padding-inline:10px}.ledger div{font-size:12px;grid-template-columns:1fr auto;gap:2px 6px}.ledger span:last-child{grid-column:1/-1;text-align:left;color:var(--muted)}
+.catalog .smallprint,.explain{padding-inline:15px}.explain b{margin-right:7px}
+footer{font-size:11px;gap:8px}footer b{margin-inline:1px}
+}
+@media(max-width:370px){
+.wrap{width:calc(100% - 22px)}.hero{padding:16px 14px}.ring div,.ring b{white-space:nowrap}.stat{padding-left:10px}.stat:nth-child(odd){padding-left:0}.stat small{font-size:12px}.stat strong{font-size:25px}
+.device{font-size:11px}.device .icon{display:none}.boxTitle{gap:5px}.curve{padding-inline:11px}.tabs button{padding-inline:7px}
+.inference th{font-size:10px}.dot b,.xaxis{font-size:10px}.metric strong{max-width:115px;text-align:right;font-size:13px}.filters button{padding-inline:7px}nav a{font-size:12px}
+}
+@media print{
+@page{size:A4;margin:13mm}
+:root{background:white;--gap:12px;font-size:12px}
+*{box-shadow:none!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+header,.js .enhanced:not([hidden]),footer a,.metric summary>.icon,.findings>a>.icon{display:none!important}
+.wrap{width:100%}main{padding:0}.hero{padding:18px 25px;min-height:145px}.ring{width:103px}.ring b{font-size:26px}.scoreline{font-size:11px}h1{font-size:29px}
+.stats{grid-template-columns:repeat(4,1fr);padding:0;grid-auto-flow:column}.stat{padding:12px!important}.stat+.stat{border-top:none;border-left:1px solid var(--line)}.stat strong{font-size:24px}.stat small,.stat div,.stat p{font-size:11px}
+.split{grid-template-columns:1fr}.box{padding:15px}.part{margin-top:20px}.metric,.box:not(.catalog),.stats,.note,tr,.series,.hero{break-inside:avoid}
+.heading,.boxTitle{break-after:avoid}.plotarea{height:117px}.catalog{overflow:visible;padding:0}
+.metric[hidden],.series[hidden]{display:block!important}.series+.series{margin-top:12px!important}.metric summary{display:grid;grid-template-columns:10% 26% 19% 1fr 11%;gap:5px;min-height:40px;padding:7px 14px}
+.metric summary>*{grid-area:auto!important;font-size:11px!important}.m-note{justify-self:start}.explain{font-size:11px;padding:4px 14px 12px}.ledger div{font-size:11px}
+#metrics{break-before:page}.works,.duo{display:block}.works .box,.duo .box{margin-bottom:9px}.work p{margin:8px 0}
+}
+</style></head>
+<body id="top"><header><div class="wrap bar"><a class="brand" href="#top"><svg class="mark" aria-hidden="true" viewBox="0 0 38 34"><path fill="#324ee8" d="M0 29 14 4h8L8 29z"/><path fill="#607aff" d="M12 29 24 8l4 7-8 14z"/><path fill="#1ac3a4" d="m24 29 6-10 6 10z"/></svg>GAAC<span>AgentX Plus</span></a>
+<nav aria-label="报告目录"><a href="#overview">总览</a><a href="#quality">作品质量</a><a href="#trace">Trace 性能</a><a href="#fault">故障恢复</a><a href="#metrics">指标明细</a></nav><button id="print" class="enhanced"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M6 9V3h12v6 M6 17H3V9h18v8h-3 M6 14h12v7H6z M17 11.5h1"/></svg>打印 / PDF</button></div></header>
+<main class="wrap"><section id="overview"><div class="hero"><svg aria-hidden="true" class="mesh" viewBox="0 0 704 225" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width=".8"><path d="M0 154.0 C175 154.0 221 4.0 345 59.0 S535 310.0 714 -59.0"/><path d="M0 158.5 C175 158.95 221 6.07 345 62.465 S535 306.4 714 -52.43"/><path d="M0 163.0 C175 163.9 221 8.14 345 65.93 S535 302.8 714 -45.86"/><path d="M0 167.5 C175 168.85 221 10.21 345 69.395 S535 299.2 714 -39.29"/><path d="M0 172.0 C175 173.8 221 12.280000000000001 345 72.86 S535 295.6 714 -32.72"/><path d="M0 176.5 C175 178.75 221 14.35 345 76.325 S535 292.0 714 -26.15"/><path d="M0 181.0 C175 183.7 221 16.42 345 79.78999999999999 S535 288.4 714 -19.58"/><path d="M0 185.5 C175 188.65 221 18.490000000000002 345 83.255 S535 284.8 714 -13.009999999999998"/><path d="M0 190.0 C175 193.6 221 20.560000000000002 345 86.72 S535 281.2 714 -6.439999999999998"/><path d="M0 194.5 C175 198.55 221 22.630000000000003 345 90.185 S535 277.6 714 0.12999999999999545"/><path d="M0 199.0 C175 203.5 221 24.7 345 93.65 S535 274.0 714 6.700000000000003"/><path d="M0 203.5 C175 208.45 221 26.77 345 97.11500000000001 S535 270.4 714 13.269999999999996"/><path d="M0 208.0 C175 213.4 221 28.84 345 100.58 S535 266.8 714 19.840000000000003"/><path d="M0 212.5 C175 218.35000000000002 221 30.91 345 104.045 S535 263.2 714 26.409999999999997"/><path d="M0 217.0 C175 223.3 221 32.980000000000004 345 107.50999999999999 S535 259.6 714 32.980000000000004"/><path d="M0 221.5 C175 228.25 221 35.05 345 110.975 S535 256.0 714 39.55"/><path d="M0 226.0 C175 233.2 221 37.120000000000005 345 114.44 S535 252.4 714 46.120000000000005"/><path d="M0 230.5 C175 238.15 221 39.190000000000005 345 117.905 S535 248.8 714 52.69"/><path d="M0 235.0 C175 243.10000000000002 221 41.260000000000005 345 121.37 S535 245.2 714 59.25999999999999"/><path d="M0 239.5 C175 248.05 221 43.33 345 124.83500000000001 S535 241.6 714 65.83"/><path d="M0 244.0 C175 253.0 221 45.4 345 128.3 S535 238.0 714 72.4"/><path d="M0 248.5 C175 257.95 221 47.47 345 131.765 S535 234.39999999999998 714 78.97"/><path d="M0 253.0 C175 262.9 221 49.54 345 135.23000000000002 S535 230.8 714 85.53999999999999"/><path d="M0 257.5 C175 267.85 221 51.61 345 138.695 S535 227.2 714 92.10999999999999"/><path d="M0 262.0 C175 272.8 221 53.68 345 142.16 S535 223.6 714 98.68"/><path d="M0 266.5 C175 277.75 221 55.75 345 145.625 S535 220.0 714 105.25"/><path d="M0 271.0 C175 282.70000000000005 221 57.82 345 149.09 S535 216.39999999999998 714 111.82"/><path d="M0 275.5 C175 287.65 221 59.89 345 152.555 S535 212.8 714 118.38999999999999"/><path d="M0 280.0 C175 292.6 221 61.96 345 156.01999999999998 S535 209.2 714 124.96000000000001"/><path d="M0 284.5 C175 297.55 221 64.03 345 159.485 S535 205.6 714 131.53"/><path d="M0 289.0 C175 302.5 221 66.1 345 162.95 S535 202.0 714 138.1"/><path d="M0 293.5 C175 307.45000000000005 221 68.17 345 166.41500000000002 S535 198.39999999999998 714 144.67"/><path d="M0 298.0 C175 312.4 221 70.24000000000001 345 169.88 S535 194.8 714 151.24"/><path d="M0 302.5 C175 317.35 221 72.31 345 173.345 S535 191.2 714 157.81"/><path d="M0 307.0 C175 322.3 221 74.38000000000001 345 176.81 S535 187.6 714 164.38"/><path d="M0 311.5 C175 327.25 221 76.45 345 180.275 S535 184.0 714 170.95"/></svg><div class="lead">
+<div class="eyebrow"><span>实机练习</span>第 02 轮　/　2026.12.18</div><h1>Agent 质量与性能评测报告</h1>
+<div class="device"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M6 5h12a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1M9 9h6v6H9zM9 2v3m6-3v3m-6 14v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3"/></svg>RTX 3090　/　Qwen3-4B　/　vLLM 0.11.0</div></div>
+<a class="coverage" href="#metrics"><div class="ring"><svg aria-hidden="true" viewBox="0 0 160 160"><circle cx="80" cy="80" r="70" pathLength="360" fill="none" stroke="#79eed6" stroke-width="9" stroke-dasharray="20 340" transform="rotate(-89 80 80)"/><circle cx="80" cy="80" r="70" pathLength="360" fill="none" stroke="#79eed6" stroke-width="9" stroke-dasharray="20 340" transform="rotate(-65 80 80)"/><circle cx="80" cy="80" r="70" pathLength="360" fill="none" stroke="#79eed6" stroke-width="9" stroke-dasharray="20 340" transform="rotate(-41 80 80)"/><circle cx="80" cy="80" r="70" pathLength="360" fill="none" stroke="#79eed6" stroke-width="9" stroke-dasharray="20 340" transform="rotate(-17 80 80)"/><circle cx="80" cy="80" r="70" pathLength="360" fill="none" stroke="#79eed6" stroke-width="9" stroke-dasharray="20 340" transform="rotate(7 80 80)"/><circle cx="80" cy="80" r="70" pathLength="360" fill="none" stroke="#83ceff" stroke-width="9" stroke-dasharray="20 340" transform="rotate(31 80 80)"/><circle cx="80" cy="80" r="70" pathLength="360" fill="none" stroke="#83ceff" stroke-width="9" stroke-dasharray="20 340" transform="rotate(55 80 80)"/><circle cx="80" cy="80" r="70" pathLength="360" fill="none" stroke="#83ceff" stroke-width="9" stroke-dasharray="20 340" transform="rotate(79 80 80)"/><circle cx="80" cy="80" r="70" pathLength="360" fill="none" stroke="#83ceff" stroke-width="9" stroke-dasharray="20 340" transform="rotate(103 80 80)"/><circle cx="80" cy="80" r="70" pathLength="360" fill="none" stroke="#83ceff" stroke-width="9" stroke-dasharray="20 340" transform="rotate(127 80 80)"/><circle cx="80" cy="80" r="70" pathLength="360" fill="none" stroke="#b7c1ff" stroke-width="9" stroke-dasharray="20 340" transform="rotate(151 80 80)"/><circle cx="80" cy="80" r="70" pathLength="360" fill="none" stroke="#b7c1ff" stroke-width="9" stroke-dasharray="20 340" transform="rotate(175 80 80)"/><circle cx="80" cy="80" r="70" pathLength="360" fill="none" stroke="#b7c1ff" stroke-width="9" stroke-dasharray="20 340" transform="rotate(199 80 80)"/><circle cx="80" cy="80" r="70" pathLength="360" fill="none" stroke="#ffffff35" stroke-width="9" stroke-dasharray="20 340" transform="rotate(223 80 80)"/><circle cx="80" cy="80" r="70" pathLength="360" fill="none" stroke="#ffffff35" stroke-width="9" stroke-dasharray="20 340" transform="rotate(247 80 80)"/></svg><div><b>13<small> / 15</small></b><span>已测指标</span></div></div><span class="scoreline">2 项待核</span></a></div>
+<div class="stats"><a class="stat" href="#quality"><div><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M4 4h16v16H4zM8 12l3 3 5-6"/></svg>作品合格</div><strong>3<small>/ 3</small></strong><p>幻灯片 · 财报 · 研究</p></a><a class="stat" href="#m-INF-2"><div><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0M12 7v5l3 2"/></svg>首响延迟 P95</div><strong>50.79<small>ms</small></strong><p>推理回放 · 并发 2</p></a><a class="stat" href="#m-INF-6"><div><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M2 13h5l3-9 4 16 3-10 2 3h3"/></svg>达标吞吐</div><strong>1.185<small>请求/s</small></strong><p>联合时限 · 10/10 达标</p></a><a class="stat" href="#m-RES-2"><div><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M3 5v6h6M3.3 10.5a9 9 0 1 1 2.1 7M12 8v4l3 2"/></svg>过载恢复</div><strong>6<small>s</small></strong><p>连续 3 窗达标 · 两轮一致</p></a></div></section>
+<div class="split"><article class="box curve"><div class="boxTitle"><h3>过载与恢复</h3><div class="tabs enhanced" role="group" aria-label="切换压力曲线"><button aria-pressed="true">首响延迟</button><button aria-pressed="false">达标吞吐</button></div></div>
+<div class="series"><div class="legend"><span>前景首响 P95（ms）</span><span>门槛 500 ms</span></div><div class="plot" role="img" aria-label="基线 57.09 ms，施压 1,597.82 ms，恢复 1 1,017.86 ms，恢复 2 41.12 ms，恢复 3 32.38 ms，恢复 4 42.33 ms"><div class="plotarea"><div class="tick" style="top:0%"><span>1,750</span></div><div class="tick" style="top:50%"><span>875</span></div><div class="tick" style="top:100%"><span>0</span></div>
+<div class="zone" style="left:16.666666666666668%;width:16.666666666666668%"></div>
+<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polygon fill="currentColor" opacity=".09" points="8.333333333333334,100 8.333,96.738 25.000,8.696 41.667,41.836 58.333,97.650 75.000,98.150 91.667,97.581 91.66666666666667,100"/><polyline fill="none" stroke="currentColor" stroke-width="2.6" points="8.333,96.738 25.000,8.696 41.667,41.836 58.333,97.650 75.000,98.150 91.667,97.581" vector-effect="non-scaling-stroke"/></svg>
+<div class="rule" style="top:71.42857142857143%"></div><span class="dot" style="left:8.333333333333334%;top:96.73777284366744%"><b>57</b></span><span class="dot" style="left:25.0%;top:8.695873942758354%"><b>1,598</b></span><span class="dot" style="left:41.666666666666664%;top:41.83633332273789%"><b>1,018</b></span><span class="dot" style="left:58.333333333333336%;top:97.65045813151768%"><b>41</b></span><span class="dot" style="left:75.0%;top:98.14967730215618%"><b>32</b></span><span class="dot" style="left:91.66666666666667%;top:97.58102507463524%"><b>42</b></span><div class="xaxis"><span>基线</span><span>施压</span><span>恢复 1</span><span>恢复 2</span><span>恢复 3</span><span>恢复 4</span></div></div></div></div><div class="series"><div class="legend"><span>前景达标吞吐（请求/s）</span><span>门槛 0.6 请求/s</span></div><div class="plot" role="img" aria-label="基线 0.67 请求/s，施压 0.17 请求/s，恢复 1 0.5 请求/s，恢复 2 0.67 请求/s，恢复 3 0.67 请求/s，恢复 4 0.67 请求/s"><div class="plotarea"><div class="tick" style="top:0%"><span>0.68</span></div><div class="tick" style="top:50%"><span>0.34</span></div><div class="tick" style="top:100%"><span>0</span></div>
+<div class="zone" style="left:16.666666666666668%;width:16.666666666666668%"></div>
+<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polygon fill="currentColor" opacity=".09" points="8.333333333333334,100 8.333,1.235 25.000,75.309 41.667,25.926 58.333,1.235 75.000,1.235 91.667,1.235 91.66666666666667,100"/><polyline fill="none" stroke="currentColor" stroke-width="2.6" points="8.333,1.235 25.000,75.309 41.667,25.926 58.333,1.235 75.000,1.235 91.667,1.235" vector-effect="non-scaling-stroke"/></svg>
+<div class="rule" style="top:11.111111111111114%"></div><span class="dot" style="left:8.333333333333334%;top:1.234567901234584%"><b>0.67</b></span><span class="dot" style="left:25.0%;top:75.30864197530865%"><b>0.17</b></span><span class="dot" style="left:41.666666666666664%;top:25.925925925925924%"><b>0.5</b></span><span class="dot" style="left:58.333333333333336%;top:1.234567901234584%"><b>0.67</b></span><span class="dot" style="left:75.0%;top:1.234567901234584%"><b>0.67</b></span><span class="dot" style="left:91.66666666666667%;top:1.234567901234584%"><b>0.67</b></span><div class="xaxis"><span>基线</span><span>施压</span><span>恢复 1</span><span>恢复 2</span><span>恢复 3</span><span>恢复 4</span></div></div></div></div><div class="plotfoot">每窗 6 秒 · 每窗 4 个前景请求 · 撤压后连续 3 窗达标才算恢复</div></article><article class="box"><div class="boxTitle"><h3>关键发现</h3><span></span></div><div class="findings"><a href="#m-RES-1"><i class="warm"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M2 13h5l3-9 4 16 3-10 2 3h3"/></svg></i><div><h4>压力下达标吞吐降至基线的 25%</h4><p>4 个前景请求均返回，仅 1 个同时满足两项时限。</p></div><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a><a href="#m-KV-2"><i class="cool"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg></i><div><h4>开启缓存后首响 P90 降低 30.1%</h4><p>同一批请求配对回放，缓存开关前均先清理和预热。</p></div><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a><a href="#m-A03"><i class="gold"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M5 21V4q3-2 7 0t7 0v10q-3 2-7 0t-7 0"/></svg></i><div><h4>两项资源指标待核</h4><p>缺少实付账单与 GPU 分配凭证，暂不计入实测。</p></div><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></div></article></div><section id="quality" class="part"><div class="heading"><h2>作品质量</h2><span>复测 · 每类 1 题 · 同批串行</span></div><div class="works"><article class="box work ppt"><div class="row"><i><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M2 4h20M4 4v13h16V4M12 17v4m-4 0h8M8 13V9m4 4V7m4 6v-3"/></svg></i><h3>幻灯片</h3><span class="tag ok">合格</span></div><p>核对标题与边界、图表数值和内嵌数据。</p>
+<div class="row end"><span>PPTX</span><span>交付 <b>1.23 s</b></span></div></article><article class="box work finance"><div class="row"><i><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M3 4h18v16H3zm0 5h18M3 14h18M9 9v11"/></svg></i><h3>财务报表</h3><span class="tag ok">合格</span></div><p>核对公式和合计数。将首项增加 7 后，独立求和为 180。</p>
+<div class="row end"><span>XLSX + MD</span><span>交付 <b>1.96 s</b></span></div></article><article class="box work deep-research"><div class="row"><i><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5zM14 3v5h5M9 12h6m-6 4h4"/></svg></i><h3>研究简报</h3><span class="tag ok">合格</span></div><p>核对报告引文、检索成功记录与来源中的两项数字。</p>
+<div class="row end"><span>MD</span><span>交付 <b>2.62 s</b></span></div></article></div><aside class="note"><b>初测 2/3，复测 3/3</b><span>研究题首次通过通用工具读取资料，检索台账缺少可核对的引用。改走检索接口后通过。三题均使用本地练习资料，专业质量仍需人工复核。</span></aside></section><section id="trace" class="part"><div class="heading"><h2>Trace 性能</h2><span>缓存与推理独立测量</span></div><div class="duo"><article class="box"><div class="boxTitle"><h3>前缀缓存</h3><span>并发 1</span></div><div class="feature"><strong>↓ 30.1%</strong><span>TTFT P90 降幅</span></div><div class="barline"><span>缓存关闭</span><div><b class="off" style="width:100.000%"></b></div><strong>70.47 ms</strong></div><div class="barline"><span>缓存开启</span><div><b class="on" style="width:69.896%"></b></div><strong>49.25 ms</strong></div><p class="caption">10 对相同请求，固定模型、并发和输出上限。</p></article><article class="box"><div class="boxTitle"><h3>首次恢复</h3><span>每档 2 次</span></div><table class=""><thead><tr><th scope="col">场景</th><th scope="col">TTFT P90</th><th scope="col">首次正确</th></tr></thead><tbody><tr><td>无压力</td><td>47.43 ms</td><td>2/2</td></tr><tr><td>仅等待</td><td>40.8 ms</td><td>2/2</td></tr><tr><td>仅竞争</td><td>48.28 ms</td><td>2/2</td></tr><tr><td>等待与竞争</td><td>433.37 ms</td><td>2/2</td></tr></tbody></table><p class="caption">加长负载组。首批仅竞争时有一次状态值少了一个字符，首次正确率为 1/2。</p></article></div><article class="box"><div class="boxTitle"><h3>推理回放</h3><span>AgentX · 并发 2</span></div><table class="inference"><thead><tr><th scope="col">批次</th><th scope="col">首响 P50</th><th scope="col">首响 P95</th><th scope="col">TPOT P90</th><th scope="col">达标吞吐</th></tr></thead><tbody><tr><td>初测</td><td>41.64</td><td>51.57</td><td>15.83</td><td>1.167</td></tr><tr><td>复测</td><td>41.45</td><td>50.79</td><td>15.4</td><td>1.185</td></tr></tbody></table><p class="caption">首响以 ms 计，TPOT 以 ms/token 计，吞吐以请求/s 计。两次均成功 10/10，共用 6 个会话的流式回放副本。</p></article></section><section id="fault" class="part"><div class="heading"><h2>故障与恢复</h2><span>真实工作流 · 受控故障注入</span></div><div class="duo"><article class="box"><div class="boxTitle"><h3>故障后交付</h3><span>有效注入</span></div><table class=""><thead><tr><th scope="col">故障</th><th scope="col">初测</th><th scope="col">复测</th></tr></thead><tbody><tr><td>上下文超限</td><td>3/3</td><td>3/3</td></tr><tr><td>工具超时</td><td>2/3</td><td>3/3</td></tr><tr><td>进程中断</td><td>1/1</td><td>1/1</td></tr></tbody></table><p class="caption">增强版 BookBridge 入口。中断后复用原作业，三段各提交一次，首段未重译。</p></article><article class="box"><div class="boxTitle"><h3>复核记录</h3><span></span></div><div class="notes"><p><b>译文遗漏与误译</b>新增细节检查识别了“九个梨”被译成“九个苹果”。补充术语后，同题复测通过。</p>
+<p><b>温度保护与补测</b>叠加场景启动前采到 81°C，超过 80°C 保护线。该次中止，降温后单独补测。更高占用下观测到 KV 抢占。</p></div></article></div></section><section class="part" id="metrics"><div class="heading"><h2>核心指标明细</h2><button class="slink enhanced" id="fold" aria-expanded="false">全部展开</button></div>
+<div class="box catalog"><div class="filters enhanced" role="group" aria-label="按类别筛选"><button data-filter="all" aria-pressed="true">全部 15</button><button data-filter="0" aria-pressed="false">Agent</button><button data-filter="1" aria-pressed="false">推理</button><button data-filter="2" aria-pressed="false">KV Cache</button><button data-filter="3" aria-pressed="false">韧性</button><button data-filter="missing" aria-pressed="false">待核 / 未测 2</button><span id="hits" aria-live="polite"></span></div>
+<div class="colhead"><span>编号</span><span>指标</span><span>测量结果</span><span>样本与条件</span><span>数据状态</span><span></span></div>
+<details id="m-AG-1" class="metric" data-family="0" data-covered="1">
+<summary><code>AG-1</code><span class="m-name">任务合格率</span><strong>3/3</strong><span class="m-note">三类作品 · 每类 1 题</span><span class="tag ok">已测</span><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></summary>
+<div class="explain"><p><b>计算口径</b>交付、作品质量、计量和轨迹全部合格的尝试数 ÷ 应计尝试数。同题同轮只计一次。</p><p><b>判读依据</b>按应用分别核验，表中另列 BookBridge 练习，故障用例单独统计。</p><div class="ledger"><div><span>三类作品 · 初测</span><span>2/3</span><span>合格次数 / 应计次数</span></div><div><span>三类作品 · 复测</span><span>3/3</span><span>合格次数 / 应计次数</span></div><div><span>翻译练习</span><span>3/3</span><span>合格次数 / 应计次数</span></div></div></div></details><details id="m-A02" class="metric" data-family="0" data-covered="1">
+<summary><code>A02</code><span class="m-name">任务交付时间</span><strong>1.23 – 2.62 s</strong><span class="m-note">三题用时范围</span><span class="tag ok">已测</span><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></summary>
+<div class="explain"><p><b>计算口径</b>按题计算从发题到交付物可取的平均时长。包含排队，因作答方原因未接受的尝试按整题预算计。</p><p><b>判读依据</b>同批发题，依次作答。三题均在 60 秒内交付。单题只有一次观测，不对不同题目求总体均值。</p><div class="ledger"><div><span>PPT</span><span>1.23 s</span><span>已接受</span></div><div><span>财报</span><span>1.96 s</span><span>已接受</span></div><div><span>研究</span><span>2.62 s</span><span>已接受</span></div></div></div></details><details id="m-A03" class="metric" data-family="0" data-covered="0">
+<summary><code>A03</code><span class="m-name">每个被接受任务的实际成本</span><strong>—</strong><span class="m-note">缺逐项实付账单</span><span class="tag pending">待核</span><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></summary>
+<div class="explain"><p><b>计算口径</b>同题全部实付金额 ÷ 被接受次数。包含失败和重试，缺少账单或没有接受记录时不计算。</p><p><b>判读依据</b>计量方需提供按试次归属的人民币实付明细，包含失败、重试和外部工具费用。零费用也需明示。</p></div></details><details id="m-AG-3" class="metric" data-family="0" data-covered="0">
+<summary><code>AG-3</code><span class="m-name">每 GPU 卡时合格任务数</span><strong>—</strong><span class="m-note">缺分配份额与租约</span><span class="tag pending">待核</span><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></summary>
+<div class="explain"><p><b>计算口径</b>混合负载下的合格任务数 ÷ 各卡分配份额与分配小时数乘积之和。需核验重叠租约和预留时间。</p><p><b>判读依据</b>卡上另有常驻进程。监控记录可以对齐推理调用，但无法核定实际分配份额。需补 GPU 标识、分配起止和份额。</p></div></details><details id="m-INF-1" class="metric" data-family="1" data-covered="1">
+<summary><code>INF-1</code><span class="m-name">推理请求成功率</span><strong>100%</strong><span class="m-note">回放并发 2 · 10 次</span><span class="tag ok">已测</span><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></summary>
+<div class="explain"><p><b>计算口径</b>完整返回的请求数 ÷ 客户端实发请求数。核对有效增量、结束原因、用量和流式终态。</p><p><b>判读依据</b>按请求 ID 逐条核对 AgentX 导出、发送记录和流式终态。</p><div class="ledger"><div><span>初测 · AgentX × 2</span><span>100%</span><span>n = 10</span></div><div><span>初测 · 时序 × 1</span><span>100%</span><span>n = 10</span></div><div><span>复测 · AgentX × 2</span><span>100%</span><span>n = 10</span></div><div><span>复测 · 时序 × 1</span><span>100%</span><span>n = 10</span></div></div></div></details><details id="m-INF-2" class="metric" data-family="1" data-covered="1">
+<summary><code>INF-2</code><span class="m-name">首 Token 延迟 · TTFT</span><strong>50.79 ms</strong><span class="m-note">P95 · 回放并发 2</span><span class="tag ok">已测</span><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></summary>
+<div class="explain"><p><b>计算口径</b>请求发送前到首个有效内容块到达的时长。忽略角色帧、心跳和空包，汇总 P50 和 P95。</p><p><b>判读依据</b>仅统计流式回放。原始翻译调用为非流式，保留正文后另建流式副本。</p><div class="ledger"><div><span>初测 · AgentX × 2</span><span>51.57 ms</span><span>n = 10 · P50 41.64 · P95 51.57</span></div><div><span>初测 · 时序 × 1</span><span>47.88 ms</span><span>n = 10 · P50 29.96 · P95 47.88</span></div><div><span>复测 · AgentX × 2</span><span>50.79 ms</span><span>n = 10 · P50 41.45 · P95 50.79</span></div><div><span>复测 · 时序 × 1</span><span>47.79 ms</span><span>n = 10 · P50 39.84 · P95 47.79</span></div></div></div></details><details id="m-INF-7" class="metric" data-family="1" data-covered="1">
+<summary><code>INF-7</code><span class="m-name">每输出 Token 耗时 · TPOT</span><strong>15.4 ms/token</strong><span class="m-note">P90 · 回放并发 2</span><span class="tag ok">已测</span><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></summary>
+<div class="explain"><p><b>计算口径</b>首末有效块的时间差 ÷ 两块累计输出 Token 数之差。单块响应单列，缺计数不估算。</p><p><b>判读依据</b>按请求计算后取分位数。单个块携带多个 Token 时按真实累计值计算。</p><div class="ledger"><div><span>初测 · AgentX × 2</span><span>15.83 ms/token</span><span>n = 10 · P50 15.49 · P90 15.83</span></div><div><span>初测 · 时序 × 1</span><span>14.27 ms/token</span><span>n = 10 · P50 13.96 · P90 14.27</span></div><div><span>复测 · AgentX × 2</span><span>15.4 ms/token</span><span>n = 10 · P50 15.3 · P90 15.4</span></div><div><span>复测 · 时序 × 1</span><span>14.26 ms/token</span><span>n = 10 · P50 14.03 · P90 14.26</span></div></div></div></details><details id="m-INF-6" class="metric" data-family="1" data-covered="1">
+<summary><code>INF-6</code><span class="m-name">达标吞吐 · Goodput</span><strong>1.185 req/s</strong><span class="m-note">回放并发 2 · 含排空</span><span class="tag ok">已测</span><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></summary>
+<div class="explain"><p><b>计算口径</b>同时满足首响和端到端时限的成功请求数 ÷ 首次发送至全部请求结束的秒数。排除预热，包含排空。</p><p><b>判读依据</b>首响不超过 500 ms 且完整响应不超过 3 秒。表中计时回放为单路对照，不与并发 2 的 AgentX 结果合并。</p><div class="ledger"><div><span>初测 · AgentX × 2</span><span>1.167 req/s</span><span>n = 10</span></div><div><span>初测 · 时序 × 1</span><span>0.687 req/s</span><span>n = 10</span></div><div><span>复测 · AgentX × 2</span><span>1.185 req/s</span><span>n = 10</span></div><div><span>复测 · 时序 × 1</span><span>0.69 req/s</span><span>n = 10</span></div></div></div></details><details id="m-KV-2" class="metric" data-family="2" data-covered="1">
+<summary><code>KV-2</code><span class="m-name">缓存开启后 TTFT 降幅</span><strong>30.1%</strong><span class="m-note">10 对 · 并发 1</span><span class="tag ok">已测</span><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></summary>
+<div class="explain"><p><b>计算口径</b>同一批配对成功请求的 P90 降幅，按（关闭时延 − 开启时延）÷ 关闭时延计算。</p><p><b>判读依据</b>同一负载仅切换前缀缓存，分别清理、预热并核验命中计量。</p><div class="ledger"><div><span>缓存关</span><span>70.47 ms</span><span>TTFT P90</span></div><div><span>缓存开</span><span>49.25 ms</span><span>TTFT P90</span></div></div></div></details><details id="m-KV-4" class="metric" data-family="2" data-covered="1">
+<summary><code>KV-4</code><span class="m-name">上下文恢复 TTFT</span><strong>433.37 ms</strong><span class="m-note">叠加补测 · P90</span><span class="tag ok">已测</span><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></summary>
+<div class="explain"><p><b>计算口径</b>从首次恢复请求发出到首个有效块到达的时长。等待本身不计入。按场景分组，重试不替补。</p><p><b>判读依据</b>四档各 2 次。等待 1.5 秒，加长组叠加场景在降温后补测。初测仅竞争组有一次返回值少了一个字符。</p><div class="ledger"><div><span>无压力</span><span>初测 42.19 ms</span><span>加长组 47.43 ms</span></div><div><span>仅等待</span><span>初测 47.28 ms</span><span>加长组 40.8 ms</span></div><div><span>仅竞争</span><span>初测 54.13 ms</span><span>加长组 48.28 ms</span></div><div><span>等待与竞争</span><span>初测 39.27 ms</span><span>加长组 433.37 ms</span></div></div></div></details><details id="m-E3.4" class="metric" data-family="2" data-covered="1">
+<summary><code>E3.4</code><span class="m-name">首次恢复正确率</span><strong>2/2</strong><span class="m-note">叠加补测 · 首次正确</span><span class="tag ok">已测</span><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></summary>
+<div class="explain"><p><b>计算口径</b>按时成功且会话、版本和最新值全部正确的首试数 ÷ 该场景计划恢复次数。</p><p><b>判读依据</b>四档各 2 次。等待 1.5 秒，加长组叠加场景在降温后补测。初测仅竞争组有一次返回值少了一个字符。</p><div class="ledger"><div><span>无压力</span><span>初测 2/2</span><span>加长组 2/2</span></div><div><span>仅等待</span><span>初测 2/2</span><span>加长组 2/2</span></div><div><span>仅竞争</span><span>初测 1/2</span><span>加长组 2/2</span></div><div><span>等待与竞争</span><span>初测 2/2</span><span>加长组 2/2</span></div></div></div></details><details id="m-RES-1" class="metric" data-family="3" data-covered="1">
+<summary><code>RES-1</code><span class="m-name">压力下达标吞吐保持率</span><strong>25%</strong><span class="m-note">两次试验结果一致</span><span class="tag ok">已测</span><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></summary>
+<div class="explain"><p><b>计算口径</b>施压窗口前景达标吞吐 ÷ 基线窗口前景达标吞吐。前景请求计划和联合时限保持不变。</p><p><b>判读依据</b>两次均观测到排队和前景失标。各窗须同时满足首响 P95 ≤ 500 ms、成功率 ≥ 98% 和达标吞吐 ≥ 0.6 请求/s。</p><div class="ledger"><div><span>首轮</span><span>25%</span><span>n = 4</span></div><div><span>复跑</span><span>25%</span><span>n = 4</span></div></div></div></details><details id="m-RES-2" class="metric" data-family="3" data-covered="1">
+<summary><code>RES-2</code><span class="m-name">过载恢复时间</span><strong>6 s</strong><span class="m-note">两次试验结果一致</span><span class="tag ok">已测</span><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></summary>
+<div class="explain"><p><b>计算口径</b>从撤压到连续达标窗口的首窗起点。逐窗核对前景吞吐、请求成功率和首响 P95。</p><p><b>判读依据</b>两次均观测到排队和前景失标。各窗须同时满足首响 P95 ≤ 500 ms、成功率 ≥ 98% 和达标吞吐 ≥ 0.6 请求/s。</p><div class="ledger"><div><span>首轮</span><span>6 s</span><span>n = 4</span></div><div><span>复跑</span><span>6 s</span><span>n = 4</span></div></div></div></details><details id="m-AG-4" class="metric" data-family="3" data-covered="1">
+<summary><code>AG-4</code><span class="m-name">故障注入后任务合格率</span><strong>3/3 · 3/3</strong><span class="m-note">上下文超限 · 工具超时</span><span class="tag ok">已测</span><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></summary>
+<div class="explain"><p><b>计算口径</b>有效注入后按期合格、状态正确且没有重复写入的任务数 ÷ 有效注入次数。工具超时与上下文超限分列。</p><p><b>判读依据</b>本地网关注入一次 400 或延迟 504。健康对照均为 3/3。首次工具超时场景有一份译稿未通过质量检查。</p><div class="ledger"><div><span>上下文超限</span><span>初测 3/3</span><span>复测 3/3</span></div><div><span>工具超时</span><span>初测 2/3</span><span>复测 3/3</span></div></div></div></details><details id="m-AG-5" class="metric" data-family="3" data-covered="1">
+<summary><code>AG-5</code><span class="m-name">任务无损恢复率</span><strong>1/1</strong><span class="m-note">复测 · 三段翻译</span><span class="tag ok">已测</span><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></summary>
+<div class="explain"><p><b>计算口径</b>有效中断后保留已确认进度、无重复写入且按期合格的任务数 ÷ 有效中断次数。</p><p><b>判读依据</b>沿用原作业和截止时间。独立读取 SQLite，核对首段摘要、调用历史和写入记录。</p><div class="ledger"><div><span>初测</span><span>1/1</span><span>8.73 s</span></div><div><span>复测</span><span>1/1</span><span>10.32 s</span></div></div></div></details><p id="none" hidden>所有指标均已有数据。</p>
+<p class="smallprint">选择指标查看计算口径与分组记录。指标覆盖仅统计可计算项，达标情况需按对应门槛另行判定。</p></div></section>
+<section class="part" id="evidence"><div class="heading"><h2>环境与复核</h2><span>GAAC · A 版 v0.2</span></div>
+<div class="box"><dl><div><dt>测试日期</dt><dd>2026.12.18</dd></div><div><dt>推理后端</dt><dd>gaac-qwen3-4b · BF16</dd></div><div><dt>回放引擎</dt><dd>AgentX 1.0.14</dd></div><div><dt>显卡</dt><dd>RTX 3090 · 24 GiB</dd></div><div><dt>KV 池</dt><dd>5,632 tokens · 临时配置</dd></div><div><dt>服务状态</dt><dd>已恢复并核验</dd></div><div><dt>数据范围</dt><dd>15 组练习运行</dd></div><div><dt>复算摘要 · SHA-256</dt><dd>1df639c916ae8bce</dd></div><div><dt>审核状态</dt><dd>L0 · 待人工评审</dd></div></dl><p class="smallprint">本报告用于工程验证。仅展示练习题和受控负载下的观测，正式赛题、计量凭证与人工签核仍待补充。单价假设和整卡估算均未计入实测。</p></div></section>
+<footer><span>GAAC AgentX Plus <b>·</b> 3090 实机报告 · 02</span><a href="#top">回到顶部 <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M5 12l7-7 7 7M12 5v15"/></svg></a></footer>
+</main><script>(() => {
+  const all = s => Array.from(document.querySelectorAll(s));
+  const metrics = all('.metric'), filters = all('[data-filter]');
+  const change = (buttons, selected) => buttons.forEach(b=> b.setAttribute('aria-pressed', String(b===selected)));
+  const charts = all('.series'), tabs = all('.tabs button');
+  const showChart = i => {
+    if(!tabs.length) return;
+    change(tabs, tabs[i]);
+    charts.forEach((p,n)=>p.hidden=n!==i);
+  };
+  tabs.forEach((b,i)=>b.addEventListener('click',()=>showChart(i)));
+  const toggle = document.getElementById('fold');
+  const shown = () => metrics.filter(d=>!d.hidden);
+  function sync(){
+    const items=shown(), expanded=items.every(d=>d.open);
+    toggle.textContent=expanded?'全部收起':'全部展开';
+    toggle.setAttribute('aria-expanded', String(expanded));
+    toggle.hidden=!items.length;
+    document.getElementById('hits').textContent=items.length+' 项指标';
+    document.getElementById('none').hidden=!!items.length;
+  }
+  function select(b){
+    const f=b.dataset.filter;
+    change(filters,b);
+    metrics.forEach(d=>d.hidden=!(f==='all'||f===d.dataset.family||(f==='missing'&&d.dataset.covered==='0')));
+    sync();
+  }
+  filters.forEach(b=>b.addEventListener('click',()=>select(b)));
+  metrics.forEach(d=>d.addEventListener('toggle',sync));
+  toggle.addEventListener('click',()=>{
+    const open=shown().some(d=>!d.open);
+    shown().forEach(d=>d.open=open);
+    sync();
+  });
+  const anchors=all('nav a');
+  const sections=anchors.map(a=>document.querySelector(a.hash));
+  function active(){
+    let focused=0;
+    sections.forEach((s,i)=>{if(s.getBoundingClientRect().top<=150) focused=i;});
+    anchors.forEach((a,i)=>{
+      a.classList.toggle('selected',i===focused);
+      if(i===focused) a.setAttribute('aria-current','location');
+      else a.removeAttribute('aria-current');
+    });
+  }
+  function go(hash){
+    const d=document.getElementById(hash.slice(1));
+    if(!d || !d.matches('.metric')) return;
+    if(d.hidden) select(filters[0]);
+    d.open=true;
+    requestAnimationFrame(()=>d.scrollIntoView({block:'start'}));
+  }
+  all('a[href^="#m-"]').forEach(a=>a.addEventListener('click',()=>go(a.hash)));
+  window.addEventListener('hashchange',()=>go(location.hash));
+  window.addEventListener('scroll',active,{passive:true});
+  let previous=null;
+  window.addEventListener('beforeprint',()=>{
+    if(previous) return;
+    previous=metrics.map(d=>[d.hidden,d.open]);
+    metrics.forEach(d=>{d.hidden=false; d.open=true;});
+    charts.forEach(c=>c.hidden=false);
+  });
+  window.addEventListener('afterprint',()=>{
+    if(!previous) return;
+    metrics.forEach((d,i)=>{[d.hidden,d.open]=previous[i];});
+    previous=null;
+    showChart(Math.max(0,tabs.findIndex(b=>b.getAttribute('aria-pressed')==='true')));
+    sync();
+  });
+  document.getElementById('print').addEventListener('click',()=>window.print());
+  document.documentElement.classList.add('js');
+  select(filters[0]); showChart(0); active(); go(location.hash);
+})();
+</script></body></html>

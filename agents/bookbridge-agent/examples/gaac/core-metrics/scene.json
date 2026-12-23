@@ -1,0 +1,37 @@
+{
+  "schema": "gaac-task/1",
+  "task_id": "deep-research-bookbridge-scene",
+  "track": "deep-research",
+  "task_set": "practice",
+  "version": "bookbridge-core-1",
+  "needs_search": false,
+  "time_limit_s": 60,
+  "inputs": [],
+  "prompt": "{\"title\":\"BookBridge scene\",\"text\":\"清晨，薄雾散去，镇上的船夫把第一封信送到了对岸。收信人读完后，将信纸折好，放进蓝色的盒子。\",\"target\":\"en\"}",
+  "deliverables": [
+    {
+      "path": "translation.md",
+      "kind": "md",
+      "min_bytes": 1
+    }
+  ],
+  "grading": {
+    "kind": "rubric",
+    "pass_score": 60,
+    "checks": [
+      {
+        "id": "nonempty-translation",
+        "type": "exists",
+        "file": "translation.md",
+        "weight": 1
+      },
+      {
+        "id": "minimum-content",
+        "type": "min_chars",
+        "file": "translation.md",
+        "value": 40,
+        "weight": 1
+      }
+    ]
+  }
+}

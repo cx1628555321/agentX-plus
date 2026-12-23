@@ -1,0 +1,40 @@
+{
+  "repo": "https://github.com/gaac-org/gaac-data",
+  "commit": "5c5f52021e5f6a2f23f5f62f862228ed8b396c72",
+  "sha256": {
+    "LICENSE": "c95bae1d1ce0235ecccd3560b772ec1efb97f348a79f0fbe0a634f0c2ccefe2c",
+    "NOTICE": "419f6855a07a291506ae0378cdc6878bd097a8fc8297784ad31df8381a576540",
+    "runner/gaac_eval_runner.py": "e2d267dd977800437d3668b11b93c4a53aa0382ae6d36a907fecec9a837d6b43",
+    "runner/gaac_canary.py": "0463218947f736773a04a7d57b3bae1bd388686fa4b6696dce44e4072d263005",
+    "runner/gaac_stats.py": "222493ae934d9f4439f16b4269b43b4fa7a1d9ead9ccdaba0af41ea628d890e1",
+    "runner/gaac_egress.py": "825ddf49382d882dbeb406f60ae877add9848e4ab6443a12453dfe4679a6e7d4",
+    "edgepod/gateway/gaac_gateway.py": "c791239c7069c8fab7eb64ade6889937175d8b5c5f78baa83d9c6846dc519325",
+    "edgepod/gateway/gaac_peer.py": "97cdb7e735c59da85aebccc78a90a7591e1d96702b9c82d8e3a33a48e1060111",
+    "edgepod/gateway/gaac_search_mcp.py": "fe00df18168b50aa72d9f0505d480670b52f7c0ce5e3ef314d3ea010a8ffa66e",
+    "edgepod/ops-suite/lib/common.py": "72099a2c7d46aea5e82a554aa5c5ed2132dbc1f36eddbecab7c614d73c41f0ca",
+    "trace_quality/tools/tq_rules.py": "d78ea03d0d17511e24068b410f89871ec6eb47548e01e7233ab52670f8d6225c",
+    "trace_quality/tools/tq_content.py": "06671857fb349cc8829a5429ef3c82ebcfbde36609e727ed27149396042d1af0",
+    "trace_quality/config/rules-0.3.2.json": "e3e2e6f3bec033cb1576bb07ae1cbc66f1a06845df0b931bef668b2fe9372b66",
+    "workload/tools/gaac_workload.py": "573cfb879b3e9119023e129b231f34c04a41722c3c2d44bf6ad54c062063b1c7",
+    "workload/tools/make_arrivals.py": "3ce8899f51f45b4819f08cd9fc6dd74f445adc482f6e6a63113def7473aad40e",
+    "scorecard/tools/scorecard.py": "c4a4d5cb0c2c1a56d8963a153014d23c5e2c80ec3f62da40efa1f5b8f4a67289"
+  },
+  "upstream_sha256": {
+    "LICENSE": "c95bae1d1ce0235ecccd3560b772ec1efb97f348a79f0fbe0a634f0c2ccefe2c",
+    "NOTICE": "419f6855a07a291506ae0378cdc6878bd097a8fc8297784ad31df8381a576540",
+    "runner/gaac_eval_runner.py": "1b826a0d986533106ce0b48675a6d021f2806d6569450e9195c60c972119a6d4",
+    "runner/gaac_canary.py": "0463218947f736773a04a7d57b3bae1bd388686fa4b6696dce44e4072d263005",
+    "runner/gaac_stats.py": "222493ae934d9f4439f16b4269b43b4fa7a1d9ead9ccdaba0af41ea628d890e1",
+    "runner/gaac_egress.py": "825ddf49382d882dbeb406f60ae877add9848e4ab6443a12453dfe4679a6e7d4",
+    "edgepod/gateway/gaac_gateway.py": "c791239c7069c8fab7eb64ade6889937175d8b5c5f78baa83d9c6846dc519325",
+    "edgepod/gateway/gaac_peer.py": "97cdb7e735c59da85aebccc78a90a7591e1d96702b9c82d8e3a33a48e1060111",
+    "edgepod/gateway/gaac_search_mcp.py": "fe00df18168b50aa72d9f0505d480670b52f7c0ce5e3ef314d3ea010a8ffa66e",
+    "edgepod/ops-suite/lib/common.py": "72099a2c7d46aea5e82a554aa5c5ed2132dbc1f36eddbecab7c614d73c41f0ca",
+    "trace_quality/tools/tq_rules.py": "d78ea03d0d17511e24068b410f89871ec6eb47548e01e7233ab52670f8d6225c",
+    "trace_quality/tools/tq_content.py": "06671857fb349cc8829a5429ef3c82ebcfbde36609e727ed27149396042d1af0",
+    "trace_quality/config/rules-0.3.2.json": "e3e2e6f3bec033cb1576bb07ae1cbc66f1a06845df0b931bef668b2fe9372b66",
+    "workload/tools/gaac_workload.py": "573cfb879b3e9119023e129b231f34c04a41722c3c2d44bf6ad54c062063b1c7",
+    "workload/tools/make_arrivals.py": "3ce8899f51f45b4819f08cd9fc6dd74f445adc482f6e6a63113def7473aad40e",
+    "scorecard/tools/scorecard.py": "c4a4d5cb0c2c1a56d8963a153014d23c5e2c80ec3f62da40efa1f5b8f4a67289"
+  }
+}

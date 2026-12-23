@@ -1,0 +1,18 @@
+{
+  "schema": "gaac-task/1",
+  "task_id": "deep-research-bb-03",
+  "track": "deep-research",
+  "task_set": "practice",
+  "version": "bb-pilot-1",
+  "needs_search": false,
+  "time_limit_s": 120,
+  "inputs": [],
+  "prompt": "{\"title\": \"取伞通知\", \"text\": \"4月18日，晴滨站的失物招领处收到一把深绿色的伞。伞柄上刻着一只小猫。请失主在17:30之前到东口领取。请注意，领取地点已从西口改到东口。\", \"target\": \"ja\", \"style\": \"faithful\", \"glossary\": {\"晴滨站\": \"晴浜駅\", \"东口\": \"東口\", \"西口\": \"西口\"}, \"chunk_chars\": 500}",
+  "deliverables": [
+    {
+      "path": "translation.md",
+      "kind": "md",
+      "min_bytes": 1
+    }
+  ]
+}

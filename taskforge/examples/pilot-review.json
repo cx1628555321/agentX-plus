@@ -1,0 +1,18 @@
+{
+ "run_sha256":"fca2a8e15e406c8b64c1c9a2c41b4af7c72003b97e29e30cae8e2a2fc21778c8",
+ "date":"2026-12-18",
+ "device":"RTX 3090 · Qwen3-4B · vLLM 0.11.0",
+ "path":"Mac 上执行原版 BookBridge 和 Harness，SSH 转发至 3090。作答槽和回放根会话均为 1。原请求非流式，回放使用流式副本。AgentX 以本地合成分词器读取原始请求体，计数以服务端用量为准。",
+ "observations":{
+   "bb-01":"物体、人物和结尾均有对应。ticket 比 ticket stub 少了“票根”的细节，首版规则允许 ticket，因此得到满分。应由评审判断细节损失。",
+   "bb-02":"1.25 kilograms 的数值正确，缺少 net，无法区分净重与毛重。重量是必过项。",
+   "bb-03":"时间和领取地点正确。译文夹入“深绿色の伞”等简体中文。ハンドル 在语境中可能指伞柄，但未命中现有词表，建议日语评审单独检查。",
+   "bb-04":"原文的青禾出现三次，译文两次使用 verdant，第三处改为 the new one。语义可理解，但未满足本题的术语复现要求。首版未区分大小写。",
+   "bb-05":"三章顺序和交接对象均可定位。handed it over to the lighthouse administrator 表达交还，首版词表漏收。以下仅在原输出上试验扩充同义词，保留首测。专名大小写和管理员译名一致性仍需复核。"
+ },
+ "proposal":{
+   "task":"bb-05","criterion":"return","group":0,
+   "allow":["handed it over to the lighthouse","handed the Tide Ledger over to the lighthouse","passed it back to the lighthouse"],
+   "counterexample":["handed it over to the lighthouse administrator","handed it over to the postman"]
+ }
+}

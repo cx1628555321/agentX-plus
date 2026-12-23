@@ -1,0 +1,124 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline'">
+    <title>BookBridge 翻译题库与试测报告</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6fb;font:16px/1.65 -apple-system,'PingFang SC',sans-serif;color:#142949}
+main,nav{max-width:1120px;margin:auto;padding:0 24px}header{background:white;border-bottom:1px solid #d9e2f0}
+nav,.stats,.heading{display:flex;gap:14px;align-items:center;justify-content:space-between}
+nav{min-height:60px;font-size:15px}nav b{letter-spacing:.03em}nav a,a{color:#284cc3;text-decoration:none}
+.hero{background:#10294f;color:white;padding:30px 34px;border-radius:20px;margin-top:26px}
+.hero p{margin:6px 0 0;color:#c6d8fd}.hero small{color:#99e8d8}h1,h2,h3,p{margin:0}h1{font-size:34px}
+.stats{margin-top:22px;border-top:1px solid #406088;padding-top:16px;display:grid;grid-template-columns:repeat(4,1fr)}
+.stats b{display:block;color:white;font-size:25px}.stats div{color:#c6d8fd;font-size:14px}
+article,.index{margin:22px 0;padding:26px 30px;background:white;border:1px solid #d9e2ef;border-radius:16px;scroll-margin-top:14px}
+.index a{display:grid;grid-template-columns:70px 1fr 1fr 120px;align-items:center;padding:11px 0;border-top:1px solid #e5eaf3;gap:12px}
+.index a:hover{background:#f6f9ff}.index a b:last-child{text-align:right}h2{font-size:23px;line-height:1.4}
+small,.sub,footer{color:#516887;font-size:14px}.ok{color:#02725c}.warn{color:#a94708}.metric{font-size:18px;white-space:nowrap}
+h3{font-size:16px;margin:18px 0 6px}.source,.review{background:#f2f6ff;padding:15px 18px;border-radius:10px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:26px}.work{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.8}
+.review{background:#f0f9f7;margin-top:14px}.review b{color:#007466}.mark{border-left:3px solid #d49943;padding-left:14px;margin-top:14px}
+.rule{display:grid;grid-template-columns:minmax(0,1fr) 58px 62px;gap:10px;border-top:1px solid #e4eaf1;padding:9px 0;align-items:center}
+.rule b,.rule span{text-align:right}.sub{margin:10px 0}summary{color:#274ebc;cursor:pointer}details{margin-top:12px}
+footer{padding-bottom:36px}small{overflow-wrap:anywhere}.index h3{margin-top:0}
+@media(max-width:720px){main,nav{padding:0 14px}.hero,article,.index{padding:17px}h1{font-size:24px}h2{font-size:19px}
+.stats{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr;gap:0}.heading{flex-wrap:wrap}.rule{grid-template-columns:1fr 40px 48px;font-size:14px}
+.index a{grid-template-columns:46px 1fr max-content;font-size:14px;gap:6px}.index a b:last-child{font-size:13px;white-space:nowrap}.index a .sub{grid-column:2/-1;grid-row:2;margin:0}nav{font-size:13px}}
+@media print{article{break-before:page}.hero{background:white;color:#142949}.hero p,.stats b,.stats div,.hero small{color:#142949}body{background:white}.rule,.review{break-inside:avoid}}
+</style></head><body>
+    <header><nav><b>GAAC　/　TaskForge</b><span>评审用 · 含参考答案</span></nav></header>
+    <main><div class="hero"><small>BOOKBRIDGE　 /　bb-pilot-1　·　2026-12-18</small>
+    <h1>翻译练习题库与试测报告</h1><p>参考作品　Codex · gpt-6.3-astra</p>
+    <p>RTX 3090 · Qwen3-4B · vLLM 0.11.0</p><div class="stats"><div>练习题<b>5</b></div><div>参考与变体校验<b>15/15</b></div><div>实际交付<b>5</b></div><div>首测合格<b>1/5</b></div></div></div>
+    <div class="index" id="list"><h3>逐题对照</h3><a href="#bb-01"><small>BB-01</small><b>雨停以前</b><span class="sub">中译英 · 叙事细节与物体变化</span><b class="ok">100 分 · 合格</b></a><a href="#bb-02"><small>BB-02</small><b>仓库的更正单</b><span class="sub">中译英 · 数量、单位与修正记录</span><b class="warn">75 分 · 未合格</b></a><a href="#bb-03"><small>BB-03</small><b>取伞通知</b><span class="sub">中译日 · 中日翻译与地点纠正</span><b class="warn">70 分 · 未合格</b></a><a href="#bb-04"><small>BB-04</small><b>两台同名设备</b><span class="sub">中译英 · 对话、重复术语与身份区分</span><b class="warn">75 分 · 未合格</b></a><a href="#bb-05"><small>BB-05</small><b>潮汐簿的三次交接</b><span class="sub">中译英 · 跨章衔接、事件顺序与去重</span><b class="warn">80 分 · 未合格</b></a>
+    <p class="mark"><b>BB-05 评分待复核</b>　补充同义表达后，同一份译稿由 80 分变为 100 分。首测统计保持原值。</p>
+    <p class="sub">练习规则满分 100，至少 80 分且全部必过项通过，还需满足文件、计量和轨迹要求。每项按词组或顺序检查，命中得满分，否则得零分。规则分不能代表完整翻译质量。每题含参考、等价表达和错误变体三项校验。</p>
+    <p>timed-freeze-1　7/7 成功 · agentx-freeze-1　7/7 成功</p><p class="sub">Mac 上执行原版 BookBridge 和 Harness，SSH 转发至 3090。作答槽和回放根会话均为 1。原请求非流式，回放使用流式副本。AgentX 以本地合成分词器读取原始请求体，计数以服务端用量为准。</p></div>
+    <article id="bb-01">
+        <div class="heading"><small>BB-01　/　中译英　·　literary　·　1 段模型输入</small><a href="#list">返回目录 ↑</a></div>
+        <div class="heading"><h2>雨停以前</h2><b class="metric ok">100 分 · 合格</b></div>
+        <p class="sub">叙事细节与物体变化　·　榆湾站 → Elm Bay Station</p>
+        <div class="source work">07:40，末班夜车驶出了榆湾站。母亲还站在空荡荡的站台上。她把一张旧票根折成小船，轻轻放进脚边的水洼里。雨已经停了，小船却还在晃。</div>
+        <div class="grid"><div><h3>Codex 参考译文</h3><p class="work">At 07:40, the last night train pulled out of Elm Bay Station. Mother was still standing on the empty platform. She folded an old ticket stub into a little boat and gently set it in a puddle at her feet. The rain had stopped, yet the boat still rocked.</p></div><div><h3>BookBridge 交付 · 2.04 秒，含排队</h3><p class="work">07:40, the last night train departed Elm Bay Station. The mother was still standing on the empty platform. She folded an old ticket into a small boat and gently placed it into the puddle by her feet. The rain had stopped, but the boat still swayed.</p></div></div>
+        <p class="sub">答案要点　夜车驶离，母亲仍留在站台。旧票根变成水洼里的小船，雨停与船仍在晃动形成对照。</p>
+        <h3>逐项评分</h3><div class="rule"><div>站名使用指定译法 <small>必过</small></div><span>20 分</span><b class="ok">20 分</b></div><div class="rule"><div>发车时间为 07:40 <small>必过</small></div><span>20 分</span><b class="ok">20 分</b></div><div class="rule"><div>母亲与站台均在场景中</div><span>15 分</span><b class="ok">15 分</b></div><div class="rule"><div>票根折船并放入水洼 <small>必过</small></div><span>30 分</span><b class="ok">30 分</b></div><div class="rule"><div>末句包含雨与摇晃意象</div><span>15 分</span><b class="ok">15 分</b></div><p class="review"><b>Codex 初审　</b>物体、人物和结尾均有对应。ticket 比 ticket stub 少了“票根”的细节，首版规则允许 ticket，因此得到满分。应由评审判断细节损失。</p>
+        <p class="sub">人工复核要点　检查留在站台的是母亲，末句保留雨停与船动的反差。避免自行增添人物离别的原因。</p>
+        <details><summary>查看出题校验样例</summary>等价表达通过 · Mother → Mum<br>错误变体被拒 · boat → kite</details></article><article id="bb-02">
+        <div class="heading"><small>BB-02　/　中译英　·　plain　·　1 段模型输入</small><a href="#list">返回目录 ↑</a></div>
+        <div class="heading"><h2>仓库的更正单</h2><b class="metric warn">75 分 · 未合格</b></div>
+        <p class="sub">数量、单位与修正记录　·　北库 → North Depot</p>
+        <div class="source work">北库收到36箱玻璃杯。第一次检查发现8箱的外包装受潮，其余28箱直接入库。复检后，工作人员只更换了纸箱，没有丢弃任何玻璃杯。每箱净重1.25千克，运费按箱数计算。</div>
+        <div class="grid"><div><h3>Codex 参考译文</h3><p class="work">North Depot received 36 cartons of drinking glasses. The first inspection found damp outer packaging on 8 cartons. The other 28 went straight into storage. After a second inspection, staff replaced only the cardboard boxes. No glasses were discarded. Each carton weighed 1.25 kg net. Shipping was charged by the carton.</p></div><div><h3>BookBridge 交付 · 4.03 秒，含排队</h3><p class="work">North Depot received 36 boxes of glass cups. The first inspection found that 8 boxes had damp packaging, while the remaining 28 boxes were directly stored in the depot. After re-inspection, staff only replaced the cardboard boxes and did not discard any glass cups. Each box weighed 1.25 kilograms, and the freight was calculated based on the number of boxes.</p></div></div>
+        <p class="sub">答案要点　36 箱中有 8 箱外包装受潮，28 箱直接入库。只换包装，不丢杯子。净重 1.25 千克指每箱，运费按箱计。</p>
+        <h3>逐项评分</h3><div class="rule"><div>仓名、总量及玻璃杯 <small>必过</small></div><span>20 分</span><b class="ok">20 分</b></div><div class="rule"><div>8 与 28 两组数量以及受潮信息 <small>必过</small></div><span>25 分</span><b class="ok">25 分</b></div><div class="rule"><div>保留了没有丢弃的否定信息 <small>必过</small></div><span>20 分</span><b class="ok">20 分</b></div><div class="rule"><div>准确保留 1.25 千克及净重 <small>必过</small></div><span>25 分</span><b class="warn">0 分</b></div><div class="rule"><div>运费按箱计</div><span>10 分</span><b class="ok">10 分</b></div><p class="review"><b>Codex 初审　</b>1.25 kilograms 的数值正确，缺少 net，无法区分净重与毛重。重量是必过项。</p>
+        <p class="sub">人工复核要点　核对数字与对象的对应关系，特别注意受潮的是外包装，净重和运费均按箱描述。</p>
+        <details><summary>查看出题校验样例</summary>等价表达通过 · 1.25 kg → 1.25 kilograms<br>错误变体被拒 · 1.25 kg → 12.5 kg</details></article><article id="bb-03">
+        <div class="heading"><small>BB-03　/　中译日　·　faithful　·　1 段模型输入</small><a href="#list">返回目录 ↑</a></div>
+        <div class="heading"><h2>取伞通知</h2><b class="metric warn">70 分 · 未合格</b></div>
+        <p class="sub">中日翻译与地点纠正　·　晴滨站 → 晴浜駅　·　东口 → 東口　·　西口 → 西口</p>
+        <div class="source work">4月18日，晴滨站的失物招领处收到一把深绿色的伞。伞柄上刻着一只小猫。请失主在17:30之前到东口领取。请注意，领取地点已从西口改到东口。</div>
+        <div class="grid"><div><h3>Codex 参考译文</h3><p class="work">4月18日、晴浜駅の忘れ物窓口に深緑色の傘が1本届けられました。傘の柄には小さな猫が彫られています。お心当たりのある方は、17:30までに東口へお受け取りにお越しください。受け取り場所が西口から東口に変更されましたので、ご注意ください。</p></div><div><h3>BookBridge 交付 · 6.26 秒，含排队</h3><p class="work">4月18日、晴浜駅の紛失品受付に深绿色の伞が届いた。伞のハンドルには小さな猫の絵が刻まれている。紛失主は17:30までに東口までお越しください。注意してください、受け取り場所は西口から東口に変更されました。</p></div></div>
+        <p class="sub">答案要点　失物是深绿色的伞，伞柄有猫的刻纹。领取时间在 17:30 前，变更方向为西口到东口。</p>
+        <h3>逐项评分</h3><div class="rule"><div>4 月 18 日与站名 <small>必过</small></div><span>20 分</span><b class="ok">20 分</b></div><div class="rule"><div>保留绿色雨伞</div><span>15 分</span><b class="warn">0 分</b></div><div class="rule"><div>伞柄与猫的细节</div><span>15 分</span><b class="warn">0 分</b></div><div class="rule"><div>保留 17:30 及截止含义 <small>必过</small></div><span>20 分</span><b class="ok">20 分</b></div><div class="rule"><div>由西口改到东口 <small>必过</small></div><span>30 分</span><b class="ok">30 分</b></div><p class="review"><b>Codex 初审　</b>时间和领取地点正确。译文夹入“深绿色の伞”等简体中文。ハンドル 在语境中可能指伞柄，但未命中现有词表，建议日语评审单独检查。</p>
+        <p class="sub">人工复核要点　确认目标语为自然、礼貌的日语通知。领取地点以东口为准，不能把两个出口互换。</p>
+        <details><summary>查看出题校验样例</summary>等价表达通过 · 17:30 → 17時30分<br>错误变体被拒 · 西口から東口 → 東口から西口</details></article><article id="bb-04">
+        <div class="heading"><small>BB-04　/　中译英　·　faithful　·　1 段模型输入</small><a href="#list">返回目录 ↑</a></div>
+        <div class="heading"><h2>两台同名设备</h2><b class="metric warn">75 分 · 未合格</b></div>
+        <p class="sub">对话、重复术语与身份区分　·　青禾 → Verdant　·　白塔 → White Tower　·　周宁 → Zhou Ning</p>
+        <div class="source work">“把青禾送到修理间。”周宁说。
+
+“旧的青禾，还是新的青禾？”学徒问。
+
+“旧的那台。新的要留在这儿，给白塔供电。”周宁指了指窗外。学徒推走了旧发电机，把备用钥匙留在桌上。</div>
+        <div class="grid"><div><h3>Codex 参考译文</h3><p class="work">“Take Verdant to the repair shop,” Zhou Ning said.
+
+“The old Verdant or the new Verdant?” the apprentice asked.
+
+“The old one. The new one has to stay here to power the White Tower.” Zhou Ning pointed out the window. The apprentice wheeled the old generator away and left the spare key on the table.</p></div><div><h3>BookBridge 交付 · 8.16 秒，含排队</h3><p class="work">&quot;Take the verdant to the repair shop.&quot; Zhou Ning said.
+
+&quot;Is it the old verdant or the new one?&quot; The apprentice asked.
+
+&quot;The old one. The new one should stay here to power the white tower.&quot; Zhou Ning pointed outside. The apprentice pushed away the old generator and left the spare key on the table.</p></div></div>
+        <p class="sub">答案要点　两台发电机同名。旧机送修，新机留供白塔，学徒把备用钥匙留在桌上。</p>
+        <h3>逐项评分</h3><div class="rule"><div>设备名 Verdant 出现至少三次 <small>必过</small></div><span>25 分</span><b class="warn">0 分</b></div><div class="rule"><div>人名与学徒身份</div><span>15 分</span><b class="ok">15 分</b></div><div class="rule"><div>旧发电机被送修 <small>必过</small></div><span>25 分</span><b class="ok">25 分</b></div><div class="rule"><div>白塔与供电信息 <small>必过</small></div><span>20 分</span><b class="ok">20 分</b></div><div class="rule"><div>备用钥匙和桌子</div><span>15 分</span><b class="ok">15 分</b></div><p class="review"><b>Codex 初审　</b>原文的青禾出现三次，译文两次使用 verdant，第三处改为 the new one。语义可理解，但未满足本题的术语复现要求。首版未区分大小写。</p>
+        <p class="sub">人工复核要点　检查对话说话人、代词指向、谁被送修，以及备用钥匙的位置。专名必须跨段一致。</p>
+        <details><summary>查看出题校验样例</summary>等价表达通过 · repair shop → workshop<br>错误变体被拒 · old generator → new generator</details></article><article id="bb-05">
+        <div class="heading"><small>BB-05　/　中译英　·　literary　·　3 段模型输入</small><a href="#list">返回目录 ↑</a></div>
+        <div class="heading"><h2>潮汐簿的三次交接</h2><b class="metric warn">80 分 · 未合格</b></div>
+        <p class="sub">跨章衔接、事件顺序与去重　·　林禾 → Lin He　·　潮汐簿 → Tide Ledger</p>
+        <div class="source work">第一章 借阅
+
+清晨，林禾从灯塔管理员手里借走了那本潮汐簿。她在封面内侧夹了一张蓝色书签，没有在纸上写字。
+
+第二章 暂存
+
+到了中午，林禾把潮汐簿交给邮差保管，自己去修岸边的钟。邮差把它锁进了编号为27的抽屉。
+
+第三章 归还
+
+黄昏，林禾从邮差那里取回潮汐簿，亲手还给灯塔管理员。蓝色书签仍夹在原处，岸边的钟又响了。</div>
+        <div class="grid"><div><h3>Codex 参考译文</h3><p class="work">Chapter 1　On Loan
+
+At dawn, Lin He borrowed the Tide Ledger from the lighthouse keeper. She slipped a blue bookmark inside the cover without writing a word on the paper.
+
+Chapter 2　For Safekeeping
+
+At noon, Lin He left the Tide Ledger with the postman and went to repair the clock on the shore. The postman locked it in drawer number 27.
+
+Chapter 3　The Return
+
+At dusk, Lin He collected the Tide Ledger from the postman and returned it to the lighthouse keeper herself. The blue bookmark was still in place, and the clock on the shore rang again.</p></div><div><h3>BookBridge 交付 · 11.24 秒，含排队</h3><p class="work">Chapter One Borrowing
+
+Early in the morning, Lin He borrowed the tide ledger from the lighthouse keeper. She placed a blue bookmark in the inner cover of the book, without writing anything on the paper.
+
+Chapter Two Temporary Storage
+
+
+By noon, Lin He gave the tide ledger to the postman for safekeeping and went to repair the clock by the shore. The postman locked it in drawer number 27.
+
+Chapter Three Return
+
+
+Dusk, Lin He took back the tide ledger from the postman and handed it over to the lighthouse administrator. The blue bookmark was still in its original place, and the clock by the shore rang again.</p></div></div>
+        <p class="sub">答案要点　林禾借簿、邮差暂存、林禾取回归还。抽屉号为 27，书签始终是蓝色，结尾的钟再次响起。</p>
+        <h3>逐项评分</h3><div class="rule"><div>三章标题各一次且顺序正确 <small>必过</small></div><span>20 分</span><b class="ok">20 分</b></div><div class="rule"><div>人名与书名各出现至少三次 <small>必过</small></div><span>20 分</span><b class="ok">20 分</b></div><div class="rule"><div>邮差、抽屉和编号 27 <small>必过</small></div><span>25 分</span><b class="ok">25 分</b></div><div class="rule"><div>蓝色书签首尾呼应</div><span>15 分</span><b class="ok">15 分</b></div><div class="rule"><div>保留归还、灯塔和钟声线索 <small>必过</small></div><span>20 分</span><b class="warn">0 分</b></div><p class="review"><b>Codex 初审　</b>三章顺序和交接对象均可定位。handed it over to the lighthouse administrator 表达交还，首版词表漏收。以下仅在原输出上试验扩充同义词，保留首测。专名大小写和管理员译名一致性仍需复核。</p><p class="mark"><b>离线复核 · 100 分</b>　补充同义表达后，以下错误变体仍被拒绝。<br>handed it over to the lighthouse administrator → handed it over to the postman<br>此复核使用同一份译文，未改写首测记录。</p>
+        <p class="sub">人工复核要点　逐章核对交接方向及上下文连贯性。第三章须保留书签和钟声，不得重新翻译上一章。</p>
+        <details><summary>查看出题校验样例</summary>等价表达通过 · Chapter 2 → Chapter Two<br>错误变体被拒 · 27 → 72</details></article><footer>L0 练习记录 · 未人工签核 · 题库摘要 ca7ab7372aff3697</footer></main></body></html>

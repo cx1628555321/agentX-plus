@@ -1,0 +1,6 @@
+{
+ "kv_words": 2580, "kv_tokens": 160, "kv_max_workers": 3,
+ "kv_threshold": 0.86, "load_words": 80, "load_tokens": 135,
+ "load_max_workers": 5, "max_prompt_words": 3400,
+ "max_temp_c": 80, "client_limit": 8, "max_cycles": 15
+}

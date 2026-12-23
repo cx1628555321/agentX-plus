@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 447" role="img" aria-labelledby="ga4t ga4d">
+<title id="ga4t">Trace · 两种来源与两种回放引擎</title><desc id="ga4d">原始作答或独立归档经会话和请求核验后，选择 AgentX 或 timed。每个请求由 Meter 转发并记账，只重放模型请求。</desc>
+<defs>
+<marker id="ga4m0" viewBox="0 0 9 10" refX="8" refY="5" markerWidth="9" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L9 5L0 10L2 5Z" fill="#2553d9"/></marker>
+<marker id="ga4m1" viewBox="0 0 9 10" refX="8" refY="5" markerWidth="9" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L9 5L0 10L2 5Z" fill="#007964"/></marker>
+<marker id="ga4m2" viewBox="0 0 9 10" refX="8" refY="5" markerWidth="9" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L9 5L0 10L2 5Z" fill="#6844c4"/></marker>
+<marker id="ga4m3" viewBox="0 0 9 10" refX="8" refY="5" markerWidth="9" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L9 5L0 10L2 5Z" fill="#994500"/></marker>
+<marker id="ga4m4" viewBox="0 0 9 10" refX="8" refY="5" markerWidth="9" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L9 5L0 10L2 5Z" fill="#506789"/></marker>
+<pattern id="ga4g" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="0.85" fill="#e1e8f3"/></pattern></defs>
+<rect x="0" y="0" width="1120" height="447" rx="0" fill="#f8faff" stroke="none" stroke-width="1.3"/>
+<rect x="0" y="0" width="1120" height="447" rx="0" fill="url(#ga4g)" stroke="none" stroke-width="1.3"/>
+<text x="25" y="33" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="16" font-weight="680" fill="#2553d9">01   选择来源</text>
+<text x="293" y="33" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="16" font-weight="680" fill="#2553d9">02   核对并冻结</text>
+<text x="560" y="33" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="16" font-weight="680" fill="#2553d9">03   选择回放方式</text>
+<text x="850" y="33" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="16" font-weight="680" fill="#2553d9">04   独立流式计量</text>
+<rect x="24" y="62" width="215" height="86" rx="13" fill="white" stroke="#cbd9eb" stroke-width="1.3"/>
+<rect x="25" y="76" width="4" height="58" rx="2" fill="#2553d9" stroke="none" stroke-width="1.3"/>
+<text x="131.5" y="99.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" font-weight="680" fill="#122950">本轮作答</text>
+<text x="131.5" y="124.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14.5" font-weight="500" fill="#506789">answer → freeze</text>
+<rect x="24" y="206" width="215" height="86" rx="13" fill="white" stroke="#cbd9eb" stroke-width="1.3"/>
+<rect x="25" y="220" width="4" height="58" rx="2" fill="#2553d9" stroke="none" stroke-width="1.3"/>
+<text x="131.5" y="243.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" font-weight="680" fill="#122950">统一参考样本</text>
+<text x="131.5" y="268.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14.5" font-weight="500" fill="#506789">frozen_traces → reference</text>
+<path d="M239 105H265V249H239" stroke="#2553d9" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none" marker-end="none" marker-start="none"/>
+<path d="M265 177H291" stroke="#2553d9" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none" marker-end="url(#ga4m0)" marker-start="none"/>
+<rect x="293" y="62" width="214" height="230" rx="13" fill="white" stroke="#cbd9eb" stroke-width="1.3"/>
+<text x="400" y="98" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-size="18" font-weight="650" fill="#122950">replay.freeze</text>
+<text x="400" y="132" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" font-weight="500" fill="#233d64">会话与请求 ID 对齐</text>
+<text x="400" y="162" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" font-weight="500" fill="#233d64">校验终态、正文与时间</text>
+<text x="400" y="192" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" font-weight="500" fill="#233d64">只保留模型请求</text>
+<text x="400" y="222" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" font-weight="500" fill="#233d64">核对模型与单路流式</text>
+<rect x="311.0" y="244" width="178" height="27" rx="7" fill="#f3efff" stroke="none" stroke-width="1.3"/>
+<text x="400" y="263" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="650" fill="#6844c4">原文与副本分别取摘要</text>
+<path d="M507 177H534V105H558" stroke="#2553d9" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none" marker-end="url(#ga4m0)" marker-start="none"/>
+<path d="M534 177V249H558" stroke="#2553d9" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none" marker-end="url(#ga4m0)" marker-start="none"/>
+<rect x="560" y="62" width="236" height="86" rx="13" fill="#122950" stroke="#122950" stroke-width="1.3"/>
+<rect x="561" y="76" width="4" height="58" rx="2" fill="#82c6ff" stroke="none" stroke-width="1.3"/>
+<text x="678.0" y="99.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" font-weight="680" fill="white">AgentX · AIPerf</text>
+<text x="678.0" y="124.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14.5" font-weight="500" fill="#c4dbff">原始请求体 · 多轮会话</text>
+<rect x="560" y="206" width="236" height="86" rx="13" fill="white" stroke="#cbd9eb" stroke-width="1.3"/>
+<rect x="561" y="220" width="4" height="58" rx="2" fill="#2553d9" stroke="none" stroke-width="1.3"/>
+<text x="678.0" y="243.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" font-weight="680" fill="#122950">timed · 时序对照</text>
+<text x="678.0" y="268.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14.5" font-weight="500" fill="#506789">保留录制的等待与重叠</text>
+<path d="M796 105H824V249H796" stroke="#2553d9" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none" marker-end="none" marker-start="none"/>
+<path d="M824 177H848" stroke="#2553d9" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none" marker-end="url(#ga4m0)" marker-start="none"/>
+<rect x="850" y="62" width="246" height="230" rx="13" fill="white" stroke="#cbd9eb" stroke-width="1.3"/>
+<text x="973" y="97" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-size="19" font-weight="670" fill="#122950">wire.Meter</text>
+<rect x="870" y="112" width="206" height="35" rx="7" fill="#e7f8f3" stroke="none" stroke-width="1.3"/>
+<text x="973" y="135" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-size="15" font-weight="650" fill="#007964">sent.jsonl</text>
+<path d="M973 147v17" stroke="#007964" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none" marker-end="url(#ga4m1)" marker-start="none"/>
+<rect x="870" y="167" width="206" height="35" rx="7" fill="#edf3ff" stroke="none" stroke-width="1.3"/>
+<text x="973" y="190" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" font-weight="650" fill="#2553d9">推理服务 · 流式响应</text>
+<path d="M973 202v17" stroke="#007964" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none" marker-end="url(#ga4m1)" marker-start="none"/>
+<rect x="870" y="222" width="206" height="35" rx="7" fill="#e7f8f3" stroke="none" stroke-width="1.3"/>
+<text x="973" y="245" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-size="15" font-weight="650" fill="#007964">terminal.jsonl</text>
+<text x="973" y="281" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="640" fill="#007964">按 ID 对账</text>
+<path d="M973 292V332" stroke="#007964" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none" marker-end="url(#ga4m1)" marker-start="none"/>
+<rect x="24" y="334" width="1072" height="88" rx="13" fill="#122950" stroke="none" stroke-width="1.3"/>
+<text x="158" y="367" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-size="16" font-weight="700" fill="#9fd6ff">INF-1</text>
+<text x="158" y="396" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" font-weight="650" fill="white">请求成功率</text>
+<text x="426" y="367" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-size="16" font-weight="700" fill="#9fd6ff">INF-2</text>
+<text x="426" y="396" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" font-weight="650" fill="white">首响 TTFT · P95</text>
+<rect x="292" y="353" width="1" height="50" rx="13" fill="#476087" stroke="none" stroke-width="1.3"/>
+<text x="694" y="367" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-size="16" font-weight="700" fill="#9fd6ff">INF-7</text>
+<text x="694" y="396" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" font-weight="650" fill="white">每 Token 耗时 · P90</text>
+<rect x="560" y="353" width="1" height="50" rx="13" fill="#476087" stroke="none" stroke-width="1.3"/>
+<text x="962" y="367" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-size="16" font-weight="700" fill="#9fd6ff">INF-6</text>
+<text x="962" y="396" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" font-weight="650" fill="white">达标吞吐 · 请求/s</text>
+<rect x="828" y="353" width="1" height="50" rx="13" fill="#476087" stroke="none" stroke-width="1.3"/>
+</svg>

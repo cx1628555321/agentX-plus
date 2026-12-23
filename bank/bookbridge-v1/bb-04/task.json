@@ -1,0 +1,18 @@
+{
+  "schema": "gaac-task/1",
+  "task_id": "deep-research-bb-04",
+  "track": "deep-research",
+  "task_set": "practice",
+  "version": "bb-pilot-1",
+  "needs_search": false,
+  "time_limit_s": 120,
+  "inputs": [],
+  "prompt": "{\"title\": \"两台同名设备\", \"text\": \"“把青禾送到修理间。”周宁说。\\n\\n“旧的青禾，还是新的青禾？”学徒问。\\n\\n“旧的那台。新的要留在这儿，给白塔供电。”周宁指了指窗外。学徒推走了旧发电机，把备用钥匙留在桌上。\", \"target\": \"en\", \"style\": \"faithful\", \"glossary\": {\"青禾\": \"Verdant\", \"白塔\": \"White Tower\", \"周宁\": \"Zhou Ning\"}, \"chunk_chars\": 500}",
+  "deliverables": [
+    {
+      "path": "translation.md",
+      "kind": "md",
+      "min_bytes": 1
+    }
+  ]
+}

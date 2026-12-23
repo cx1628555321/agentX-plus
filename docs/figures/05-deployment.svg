@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 458" role="img" aria-labelledby="ga5t ga5d">
+<title id="ga5t">部署拓扑 · 选择一种运行位置</title><desc id="ga5d">日常练习可在 Mac 运行控制器和作答程序，连接已开放的推理服务。需要本机显卡观测及缓存控制时在已准备好的 GPU 测试主机运行实验。</desc>
+<defs>
+<marker id="ga5m0" viewBox="0 0 9 10" refX="8" refY="5" markerWidth="9" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L9 5L0 10L2 5Z" fill="#2553d9"/></marker>
+<marker id="ga5m1" viewBox="0 0 9 10" refX="8" refY="5" markerWidth="9" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L9 5L0 10L2 5Z" fill="#007964"/></marker>
+<marker id="ga5m2" viewBox="0 0 9 10" refX="8" refY="5" markerWidth="9" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L9 5L0 10L2 5Z" fill="#6844c4"/></marker>
+<marker id="ga5m3" viewBox="0 0 9 10" refX="8" refY="5" markerWidth="9" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L9 5L0 10L2 5Z" fill="#994500"/></marker>
+<marker id="ga5m4" viewBox="0 0 9 10" refX="8" refY="5" markerWidth="9" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L9 5L0 10L2 5Z" fill="#506789"/></marker>
+<pattern id="ga5g" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="0.85" fill="#e1e8f3"/></pattern></defs>
+<rect x="0" y="0" width="1120" height="458" rx="0" fill="#f8faff" stroke="none" stroke-width="1.3"/>
+<rect x="0" y="0" width="1120" height="458" rx="0" fill="url(#ga5g)" stroke="none" stroke-width="1.3"/>
+<rect x="22" y="21" width="1076" height="191" rx="13" fill="white" stroke="#cbd9eb" stroke-width="1.3"/>
+<text x="44" y="53" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="16" font-weight="680" fill="#2553d9">A    日常接入   /   Mac 或 Linux</text>
+<rect x="44" y="81" width="210" height="91" rx="13" fill="#122950" stroke="#122950" stroke-width="1.3"/>
+<rect x="45" y="95" width="4" height="63" rx="2" fill="#82c6ff" stroke="none" stroke-width="1.3"/>
+<text x="149.0" y="120.5" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" font-weight="680" fill="white">项目虚拟环境</text>
+<text x="149.0" y="145.5" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14.5" font-weight="500" fill="#c4dbff">Python 3.11–3.13</text>
+<rect x="302" y="81" width="223" height="91" rx="13" fill="white" stroke="#cbd9eb" stroke-width="1.3"/>
+<rect x="303" y="95" width="4" height="63" rx="2" fill="#2553d9" stroke="none" stroke-width="1.3"/>
+<text x="413.5" y="120.5" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" font-weight="680" fill="#122950">控制器与作答进程</text>
+<text x="413.5" y="145.5" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14.5" font-weight="500" fill="#506789">Harness + 仓内 BookBridge</text>
+<rect x="571" y="81" width="193" height="91" rx="13" fill="white" stroke="#cbd9eb" stroke-width="1.3"/>
+<rect x="572" y="95" width="4" height="63" rx="2" fill="#2553d9" stroke="none" stroke-width="1.3"/>
+<text x="667.5" y="120.5" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" font-weight="680" fill="#122950">本机试次网关</text>
+<text x="667.5" y="145.5" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14.5" font-weight="500" fill="#506789">127.0.0.1 · 动态端口</text>
+<rect x="835" y="81" width="239" height="91" rx="13" fill="white" stroke="#cbd9eb" stroke-width="1.3"/>
+<rect x="836" y="95" width="4" height="63" rx="2" fill="#007964" stroke="none" stroke-width="1.3"/>
+<text x="954.5" y="120.5" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" font-weight="680" fill="#122950">已有模型服务</text>
+<text x="954.5" y="145.5" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14.5" font-weight="500" fill="#506789">可达的 Chat Completions</text>
+<path d="M254 127H300" stroke="#2553d9" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none" marker-end="url(#ga5m0)" marker-start="none"/>
+<path d="M525 127H569" stroke="#2553d9" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none" marker-end="url(#ga5m0)" marker-start="none"/>
+<path d="M764 127H833" stroke="#007964" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none" marker-end="url(#ga5m1)" marker-start="url(#ga5m1)"/>
+<rect x="767.5" y="83" width="63" height="27" rx="7" fill="#e7f8f3" stroke="none" stroke-width="1.3"/>
+<text x="799" y="102" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="650" fill="#007964">HTTP</text>
+<text x="44" y="197" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" font-weight="500" fill="#233d64">模型地址写入 upstream。网关将试次专用地址交给作答进程。结果保留在控制器所在机器。</text>
+<rect x="22" y="237" width="1076" height="199" rx="13" fill="white" stroke="#cbd9eb" stroke-width="1.3"/>
+<text x="44" y="270" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="16" font-weight="680" fill="#6844c4">B    3090 专项实验   /   已准备好的 Linux 主机</text>
+<rect x="44" y="296" width="210" height="91" rx="13" fill="white" stroke="#cbd9eb" stroke-width="1.3"/>
+<rect x="45" y="310" width="4" height="63" rx="2" fill="#6844c4" stroke="none" stroke-width="1.3"/>
+<text x="149.0" y="335.5" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" font-weight="680" fill="#122950">实验启动器</text>
+<text x="149.0" y="360.5" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14.5" font-weight="500" fill="#506789">tools.lab.run</text>
+<rect x="302" y="296" width="223" height="91" rx="13" fill="#122950" stroke="#122950" stroke-width="1.3"/>
+<rect x="303" y="310" width="4" height="63" rx="2" fill="#82c6ff" stroke="none" stroke-width="1.3"/>
+<text x="413.5" y="335.5" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" font-weight="680" fill="white">本机 Harness</text>
+<text x="413.5" y="360.5" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14.5" font-weight="500" fill="#c4dbff">按场景装配工具与配置</text>
+<rect x="571" y="296" width="193" height="91" rx="13" fill="white" stroke="#cbd9eb" stroke-width="1.3"/>
+<rect x="572" y="310" width="4" height="63" rx="2" fill="#007964" stroke="none" stroke-width="1.3"/>
+<text x="667.5" y="335.5" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" font-weight="680" fill="#122950">本机 vLLM</text>
+<text x="667.5" y="360.5" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14.5" font-weight="500" fill="#506789">127.0.0.1:18080</text>
+<rect x="835" y="296" width="239" height="91" rx="13" fill="white" stroke="#cbd9eb" stroke-width="1.3"/>
+<rect x="836" y="310" width="4" height="63" rx="2" fill="#007964" stroke="none" stroke-width="1.3"/>
+<text x="954.5" y="335.5" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" font-weight="680" fill="#122950">RTX 3090</text>
+<text x="954.5" y="360.5" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14.5" font-weight="500" fill="#506789">nvidia-smi · 温度与进程</text>
+<path d="M254 341H300" stroke="#6844c4" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none" marker-end="url(#ga5m2)" marker-start="none"/>
+<path d="M525 341H569" stroke="#007964" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none" marker-end="url(#ga5m1)" marker-start="url(#ga5m1)"/>
+<path d="M764 341H833" stroke="#007964" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none" marker-end="url(#ga5m1)" marker-start="url(#ga5m1)"/>
+<text x="44" y="415" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" font-weight="500" fill="#233d64">示例服务名 gaac-qwen3-4b。启动器要求服务已就绪，显卡空闲且满足温控条件。切换缓存另需 switch.py。</text>
+</svg>

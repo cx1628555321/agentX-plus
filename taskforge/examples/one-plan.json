@@ -1,0 +1,6 @@
+{
+  "version": "handoff-1",
+  "goals": [
+    {"id":"notice-01","focus":"场馆时间变更，保留例外条件和否定信息","target":"en","style":"plain","chunks":1}
+  ]
+}

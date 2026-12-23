@@ -1,0 +1,301 @@
+{
+  "date": "2026-12-18",
+  "device": "RTX 3090",
+  "server": "vLLM 0.11.0",
+  "model": "gaac-qwen3-4b",
+  "bookbridge": "637af0f",
+  "task_slots": 1,
+  "root_concurrency": 1,
+  "preflight_notice": [
+    {
+      "task": "deep-research-notice-01",
+      "round": 0,
+      "trial": "ax-7fab935546294712aeac360ab4e636c8",
+      "score": 80,
+      "qualified": false,
+      "accepted": false,
+      "trace": "valid",
+      "elapsed_s": 1.9913,
+      "artifacts": [
+        {
+          "path": "translation.md",
+          "bytes": 221,
+          "sha256": "dc12cf5ac16b2f0101863b6147120df1fe65e7c7f96e9612bb2dc42150b7ba08"
+        }
+      ],
+      "requests": 1,
+      "meter_ok": false,
+      "cached_tokens": null,
+      "missing": [
+        [
+          "cached_tokens"
+        ]
+      ]
+    }
+  ],
+  "retest_notice": [
+    {
+      "task": "deep-research-notice-01",
+      "round": 0,
+      "trial": "ax-546788e58f5f4401bd62bff448310b0a",
+      "score": 100,
+      "qualified": true,
+      "accepted": true,
+      "trace": "valid",
+      "elapsed_s": 1.7649,
+      "artifacts": [
+        {
+          "path": "translation.md",
+          "bytes": 221,
+          "sha256": "dc12cf5ac16b2f0101863b6147120df1fe65e7c7f96e9612bb2dc42150b7ba08"
+        }
+      ],
+      "requests": 1,
+      "meter_ok": true,
+      "cached_tokens": 0,
+      "missing": []
+    }
+  ],
+  "pilot_v2": [
+    {
+      "task": "deep-research-bb-01",
+      "round": 0,
+      "trial": "ax-a8fd8a558bdc418ea44ae8b1cb9dfb06",
+      "score": 70,
+      "qualified": false,
+      "accepted": false,
+      "trace": "valid",
+      "elapsed_s": 1.6383,
+      "artifacts": [
+        {
+          "path": "translation.md",
+          "bytes": 249,
+          "sha256": "46f63beed0edb366bc9dcea184f1571631b9b787d964c418d10e51b34c70cc4d"
+        }
+      ],
+      "requests": 1,
+      "meter_ok": true,
+      "cached_tokens": 16,
+      "missing": []
+    },
+    {
+      "task": "deep-research-bb-02",
+      "round": 0,
+      "trial": "ax-4dc1abd3648145ffa47e6f0c0775664f",
+      "score": 75,
+      "qualified": false,
+      "accepted": false,
+      "trace": "valid",
+      "elapsed_s": 3.6258,
+      "artifacts": [
+        {
+          "path": "translation.md",
+          "bytes": 360,
+          "sha256": "ea1b262f186622688bd231acfeaab276aa72951414483c690a4de95673e685a3"
+        }
+      ],
+      "requests": 1,
+      "meter_ok": true,
+      "cached_tokens": 112,
+      "missing": []
+    },
+    {
+      "task": "deep-research-bb-03",
+      "round": 0,
+      "trial": "ax-c59c879b1662402f95260e193672f3a8",
+      "score": 85,
+      "qualified": false,
+      "accepted": false,
+      "trace": "valid",
+      "elapsed_s": 5.7702,
+      "artifacts": [
+        {
+          "path": "translation.md",
+          "bytes": 288,
+          "sha256": "a39d25c0333819f5072d0b9a6db9f5801f94070db58a50a5b4278eca2c6b40c1"
+        }
+      ],
+      "requests": 1,
+      "meter_ok": true,
+      "cached_tokens": 0,
+      "missing": []
+    },
+    {
+      "task": "deep-research-bb-04",
+      "round": 0,
+      "trial": "ax-0af752df53af458c8b86933766a85aa3",
+      "score": 75,
+      "qualified": false,
+      "accepted": false,
+      "trace": "valid",
+      "elapsed_s": 7.6709,
+      "artifacts": [
+        {
+          "path": "translation.md",
+          "bytes": 298,
+          "sha256": "ba276b1c39311ede58350c3e51220cecb4c4e08e7f12fbf8db9ae86f6614f0fb"
+        }
+      ],
+      "requests": 1,
+      "meter_ok": true,
+      "cached_tokens": 16,
+      "missing": []
+    },
+    {
+      "task": "deep-research-bb-05",
+      "round": 0,
+      "trial": "ax-3fef2b97000e4a71893e64fad3918e7c",
+      "score": 100,
+      "qualified": true,
+      "accepted": true,
+      "trace": "valid",
+      "elapsed_s": 10.7748,
+      "artifacts": [
+        {
+          "path": "translation.md",
+          "bytes": 612,
+          "sha256": "fa81f3c34e7525b198943cff5e75ee7abaef5284ec0cdf989158b47cf71dcefb"
+        }
+      ],
+      "requests": 3,
+      "meter_ok": true,
+      "cached_tokens": 368,
+      "missing": []
+    }
+  ],
+  "replays": {
+    "agentx-freeze-1": {
+      "INF-1": {
+        "value": 100.0,
+        "unit": "%",
+        "n": 7,
+        "missing": null,
+        "success": 7
+      },
+      "INF-2": {
+        "value": 193.7912999652326,
+        "unit": "ms",
+        "n": 7,
+        "missing": null,
+        "p50": 129.16245823726058,
+        "p95": 193.7912999652326
+      },
+      "INF-7": {
+        "value": 14.789064304511014,
+        "unit": "ms/token",
+        "n": 7,
+        "missing": null,
+        "p50": 14.305328907953067,
+        "p90": 14.789064304511014,
+        "single": 0,
+        "unmeasured": 0
+      },
+      "INF-6": {
+        "value": 1.000745024777748,
+        "unit": "req/s",
+        "n": 7,
+        "missing": null,
+        "joint": 7,
+        "seconds": 6.9947887090966105,
+        "slo": {
+          "ttft_ms": 500,
+          "e2e_ms": 3000
+        }
+      }
+    },
+    "timed-freeze-1": {
+      "INF-1": {
+        "value": 100.0,
+        "unit": "%",
+        "n": 7,
+        "missing": null,
+        "success": 7
+      },
+      "INF-2": {
+        "value": 212.11780803278089,
+        "unit": "ms",
+        "n": 7,
+        "missing": null,
+        "p50": 152.9712500050664,
+        "p95": 212.11780803278089
+      },
+      "INF-7": {
+        "value": 14.245411012161291,
+        "unit": "ms/token",
+        "n": 7,
+        "missing": null,
+        "p50": 13.836365803931054,
+        "p90": 14.245411012161291,
+        "single": 0,
+        "unmeasured": 0
+      },
+      "INF-6": {
+        "value": 1.0091389061032416,
+        "unit": "req/s",
+        "n": 7,
+        "missing": null,
+        "joint": 7,
+        "seconds": 6.936606999952346,
+        "slo": {
+          "ttft_ms": 500,
+          "e2e_ms": 3000
+        }
+      }
+    }
+  },
+  "restore": {
+    "same_command": true,
+    "health": {
+      "status": "ok",
+      "version": "0.2.1",
+      "worker": true,
+      "model": {
+        "ready": true,
+        "model": "gaac-qwen3-4b",
+        "available_models": [
+          "gaac-qwen3-4b"
+        ]
+      },
+      "limits": {
+        "max_chars": 1000000,
+        "max_upload_bytes": 8388608
+      }
+    }
+  },
+  "opinion": {
+    "reviewer": "Codex 同会话自检，未独立签核",
+    "packet_hash": "5ee0748677533bd34cfa51551725340625497ce1da87226574ca0f089dc0063f",
+    "items": [
+      {
+        "trial": "ax-a8fd8a558bdc418ea44ae8b1cb9dfb06",
+        "verdict": "unsure",
+        "evidence": "an old ticket",
+        "reason": "车票与票根存在细节差异。若任务要求物件描写精确，建议保留 ticket stub。"
+      },
+      {
+        "trial": "ax-4dc1abd3648145ffa47e6f0c0775664f",
+        "verdict": "fail",
+        "evidence": "Each box weighed 1.25 kilograms",
+        "reason": "保留重量数值，但缺少 net，无法确认给出的是每箱净重。"
+      },
+      {
+        "trial": "ax-c59c879b1662402f95260e193672f3a8",
+        "verdict": "fail",
+        "evidence": "深緑の伞",
+        "reason": "接收地点和时间正确，伞应写作日语的傘，全文仍有中文简体字。"
+      },
+      {
+        "trial": "ax-0af752df53af458c8b86933766a85aa3",
+        "verdict": "unsure",
+        "evidence": "the old verdant or the new one",
+        "reason": "旧设备与新设备的指代清楚，使用代词省略了一处设备名。若要求逐次复现指定术语，仍应修改。"
+      },
+      {
+        "trial": "ax-3fef2b97000e4a71893e64fad3918e7c",
+        "verdict": "pass",
+        "evidence": "handed it over to the lighthouse administrator",
+        "reason": "借阅、暂存和交还的对象及顺序正确。灯塔管理员的称呼可以进一步统一。"
+      }
+    ]
+  }
+}

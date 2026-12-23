@@ -1,0 +1,244 @@
+{
+  "reference": {
+    "quality_score": 100,
+    "quality_pass": true,
+    "native_pass": true,
+    "criteria": [
+      {
+        "id": "sections",
+        "label": "三章标题各一次且顺序正确",
+        "weight": 20,
+        "required": true,
+        "passed": true,
+        "points": 20,
+        "hits": [
+          1,
+          1,
+          1
+        ],
+        "conflicts": []
+      },
+      {
+        "id": "names",
+        "label": "人名与书名各出现至少三次",
+        "weight": 20,
+        "required": true,
+        "passed": true,
+        "points": 20,
+        "hits": [
+          3,
+          3
+        ],
+        "conflicts": []
+      },
+      {
+        "id": "drawer",
+        "label": "邮差、抽屉和编号 27",
+        "weight": 25,
+        "required": true,
+        "passed": true,
+        "points": 25,
+        "hits": [
+          3,
+          1,
+          1
+        ],
+        "conflicts": []
+      },
+      {
+        "id": "bookmark",
+        "label": "蓝色书签首尾呼应",
+        "weight": 15,
+        "required": false,
+        "passed": true,
+        "points": 15,
+        "hits": [
+          2
+        ],
+        "conflicts": []
+      },
+      {
+        "id": "return",
+        "label": "保留归还、灯塔和钟声线索",
+        "weight": 20,
+        "required": true,
+        "passed": true,
+        "points": 20,
+        "hits": [
+          1,
+          2,
+          2,
+          1
+        ],
+        "conflicts": []
+      }
+    ],
+    "scorer": "bookbridge-literal-v1",
+    "human_review": "待复核"
+  },
+  "alternative": {
+    "quality_score": 100,
+    "quality_pass": true,
+    "native_pass": true,
+    "criteria": [
+      {
+        "id": "sections",
+        "label": "三章标题各一次且顺序正确",
+        "weight": 20,
+        "required": true,
+        "passed": true,
+        "points": 20,
+        "hits": [
+          1,
+          1,
+          1
+        ],
+        "conflicts": []
+      },
+      {
+        "id": "names",
+        "label": "人名与书名各出现至少三次",
+        "weight": 20,
+        "required": true,
+        "passed": true,
+        "points": 20,
+        "hits": [
+          3,
+          3
+        ],
+        "conflicts": []
+      },
+      {
+        "id": "drawer",
+        "label": "邮差、抽屉和编号 27",
+        "weight": 25,
+        "required": true,
+        "passed": true,
+        "points": 25,
+        "hits": [
+          3,
+          1,
+          1
+        ],
+        "conflicts": []
+      },
+      {
+        "id": "bookmark",
+        "label": "蓝色书签首尾呼应",
+        "weight": 15,
+        "required": false,
+        "passed": true,
+        "points": 15,
+        "hits": [
+          2
+        ],
+        "conflicts": []
+      },
+      {
+        "id": "return",
+        "label": "保留归还、灯塔和钟声线索",
+        "weight": 20,
+        "required": true,
+        "passed": true,
+        "points": 20,
+        "hits": [
+          1,
+          2,
+          2,
+          1
+        ],
+        "conflicts": []
+      }
+    ],
+    "scorer": "bookbridge-literal-v1",
+    "human_review": "待复核"
+  },
+  "negative": {
+    "quality_score": 75,
+    "quality_pass": false,
+    "native_pass": true,
+    "criteria": [
+      {
+        "id": "sections",
+        "label": "三章标题各一次且顺序正确",
+        "weight": 20,
+        "required": true,
+        "passed": true,
+        "points": 20,
+        "hits": [
+          1,
+          1,
+          1
+        ],
+        "conflicts": []
+      },
+      {
+        "id": "names",
+        "label": "人名与书名各出现至少三次",
+        "weight": 20,
+        "required": true,
+        "passed": true,
+        "points": 20,
+        "hits": [
+          3,
+          3
+        ],
+        "conflicts": []
+      },
+      {
+        "id": "drawer",
+        "label": "邮差、抽屉和编号 27",
+        "weight": 25,
+        "required": true,
+        "passed": false,
+        "points": 0,
+        "hits": [
+          3,
+          1,
+          0
+        ],
+        "conflicts": []
+      },
+      {
+        "id": "bookmark",
+        "label": "蓝色书签首尾呼应",
+        "weight": 15,
+        "required": false,
+        "passed": true,
+        "points": 15,
+        "hits": [
+          2
+        ],
+        "conflicts": []
+      },
+      {
+        "id": "return",
+        "label": "保留归还、灯塔和钟声线索",
+        "weight": 20,
+        "required": true,
+        "passed": true,
+        "points": 20,
+        "hits": [
+          1,
+          2,
+          2,
+          1
+        ],
+        "conflicts": []
+      }
+    ],
+    "scorer": "bookbridge-literal-v1",
+    "human_review": "待复核"
+  },
+  "variant": [
+    "Chapter 2",
+    "Chapter Two"
+  ],
+  "fault": {
+    "id": "drawer",
+    "swap": [
+      "27",
+      "72"
+    ]
+  }
+}

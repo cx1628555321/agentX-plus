@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 553" role="img" aria-labelledby="ga3t ga3d">
+<title id="ga3t">基准作答 · 请求与文件时序</title><desc id="ga3d">从上至下读取。控制器为试次启动网关与作答子进程，作答者通过网关使用模型，写出作品。进程退出后评审读取作品与轨迹。</desc>
+<defs>
+<marker id="ga3m0" viewBox="0 0 9 10" refX="8" refY="5" markerWidth="9" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L9 5L0 10L2 5Z" fill="#2553d9"/></marker>
+<marker id="ga3m1" viewBox="0 0 9 10" refX="8" refY="5" markerWidth="9" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L9 5L0 10L2 5Z" fill="#007964"/></marker>
+<marker id="ga3m2" viewBox="0 0 9 10" refX="8" refY="5" markerWidth="9" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L9 5L0 10L2 5Z" fill="#6844c4"/></marker>
+<marker id="ga3m3" viewBox="0 0 9 10" refX="8" refY="5" markerWidth="9" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L9 5L0 10L2 5Z" fill="#994500"/></marker>
+<marker id="ga3m4" viewBox="0 0 9 10" refX="8" refY="5" markerWidth="9" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L9 5L0 10L2 5Z" fill="#506789"/></marker>
+<pattern id="ga3g" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="0.85" fill="#e1e8f3"/></pattern></defs>
+<rect x="0" y="0" width="1120" height="553" rx="0" fill="#f8faff" stroke="none" stroke-width="1.3"/>
+<rect x="0" y="0" width="1120" height="553" rx="0" fill="url(#ga3g)" stroke="none" stroke-width="1.3"/>
+<rect x="17" y="188" width="1086" height="158" rx="10" fill="#edf4ff" stroke="none" stroke-width="1.3"/>
+<path d="M116 83V531" stroke="#506789" stroke-width="1.2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 5" marker-end="none" marker-start="none"/>
+<rect x="22" y="16" width="188" height="67" rx="13" fill="#122950" stroke="#122950" stroke-width="1.3"/>
+<rect x="23" y="30" width="4" height="39" rx="2" fill="#82c6ff" stroke="none" stroke-width="1.3"/>
+<text x="116.0" y="43.5" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" font-weight="680" fill="white">控制器</text>
+<text x="116.0" y="68.5" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14.5" font-weight="500" fill="#c4dbff">trial.execute</text>
+<path d="M337 83V531" stroke="#506789" stroke-width="1.2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 5" marker-end="none" marker-start="none"/>
+<rect x="243" y="16" width="188" height="67" rx="13" fill="white" stroke="#cbd9eb" stroke-width="1.3"/>
+<rect x="244" y="30" width="4" height="39" rx="2" fill="#2553d9" stroke="none" stroke-width="1.3"/>
+<text x="337.0" y="43.5" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" font-weight="680" fill="#122950">作答子进程</text>
+<text x="337.0" y="68.5" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14.5" font-weight="500" fill="#506789">仓内 BookBridge</text>
+<path d="M560 83V531" stroke="#506789" stroke-width="1.2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 5" marker-end="none" marker-start="none"/>
+<rect x="466" y="16" width="188" height="67" rx="13" fill="white" stroke="#cbd9eb" stroke-width="1.3"/>
+<rect x="467" y="30" width="4" height="39" rx="2" fill="#2553d9" stroke="none" stroke-width="1.3"/>
+<text x="560.0" y="43.5" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" font-weight="680" fill="#122950">计量网关</text>
+<text x="560.0" y="68.5" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14.5" font-weight="500" fill="#506789">metering</text>
+<path d="M783 83V531" stroke="#506789" stroke-width="1.2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 5" marker-end="none" marker-start="none"/>
+<rect x="689" y="16" width="188" height="67" rx="13" fill="white" stroke="#cbd9eb" stroke-width="1.3"/>
+<rect x="690" y="30" width="4" height="39" rx="2" fill="#2553d9" stroke="none" stroke-width="1.3"/>
+<text x="783.0" y="43.5" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" font-weight="680" fill="#122950">推理服务</text>
+<text x="783.0" y="68.5" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14.5" font-weight="500" fill="#506789">Qwen3 / vLLM</text>
+<path d="M1003 83V531" stroke="#506789" stroke-width="1.2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 5" marker-end="none" marker-start="none"/>
+<rect x="909" y="16" width="188" height="67" rx="13" fill="white" stroke="#cbd9eb" stroke-width="1.3"/>
+<rect x="910" y="30" width="4" height="39" rx="2" fill="#007964" stroke="none" stroke-width="1.3"/>
+<text x="1003.0" y="43.5" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" font-weight="680" fill="#122950">本地证据</text>
+<text x="1003.0" y="68.5" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14.5" font-weight="500" fill="#506789">trial 目录</text>
+<path d="M116 121H558" stroke="#2553d9" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none" marker-end="url(#ga3m0)" marker-start="none"/>
+<rect x="128.0" y="94" width="420" height="23" rx="3" fill="#f8faff" stroke="none" stroke-width="1.3"/>
+<text x="338.0" y="112" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" font-weight="630" fill="#2553d9">01   为 trial 启动本机网关</text>
+<path d="M116 166H335" stroke="#2553d9" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none" marker-end="url(#ga3m0)" marker-start="none"/>
+<text x="226.5" y="157" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" font-weight="630" fill="#2553d9">02   注入题面与地址</text>
+<rect x="47.0" y="201" width="150" height="27" rx="7" fill="#edf3ff" stroke="none" stroke-width="1.3"/>
+<text x="122" y="220" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="650" fill="#2553d9">一轮或多轮请求</text>
+<path d="M337 228H558" stroke="#2553d9" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none" marker-end="url(#ga3m0)" marker-start="none"/>
+<text x="448.5" y="219" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" font-weight="630" fill="#2553d9">03   发起模型请求</text>
+<path d="M560 263H781" stroke="#2553d9" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none" marker-end="url(#ga3m0)" marker-start="none"/>
+<text x="671.5" y="254" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" font-weight="630" fill="#2553d9">04   转发请求</text>
+<path d="M783 301H562" stroke="#007964" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 5" marker-end="url(#ga3m1)" marker-start="none"/>
+<text x="671.5" y="292" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" font-weight="630" fill="#007964">05   返回内容与用量</text>
+<path d="M560 332H339" stroke="#007964" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 5" marker-end="url(#ga3m1)" marker-start="none"/>
+<text x="448.5" y="323" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" font-weight="630" fill="#007964">06   响应</text>
+<path d="M560 379H1001" stroke="#6844c4" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none" marker-end="url(#ga3m2)" marker-start="none"/>
+<rect x="571.5" y="352" width="420" height="23" rx="3" fill="#f8faff" stroke="none" stroke-width="1.3"/>
+<text x="781.5" y="370" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" font-weight="630" fill="#6844c4">07   保留请求台账与原始交互</text>
+<path d="M337 421H1001" stroke="#6844c4" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none" marker-end="url(#ga3m2)" marker-start="none"/>
+<rect x="460.0" y="394" width="420" height="23" rx="3" fill="#f8faff" stroke="none" stroke-width="1.3"/>
+<text x="670.0" y="412" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" font-weight="630" fill="#6844c4">08   写入 out/ 下的交付文件</text>
+<path d="M337 462H118" stroke="#007964" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 5" marker-end="url(#ga3m1)" marker-start="none"/>
+<text x="226.5" y="453" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" font-weight="630" fill="#007964">09   子进程退出</text>
+<path d="M116 508H1001" stroke="#007964" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none" marker-end="url(#ga3m1)" marker-start="none"/>
+<rect x="349.5" y="481" width="420" height="23" rx="3" fill="#f8faff" stroke="none" stroke-width="1.3"/>
+<text x="559.5" y="499" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" font-weight="630" fill="#007964">10   检查交付、计量和轨迹，写入 quality.json 与 trial.json</text>
+</svg>

@@ -1,0 +1,18 @@
+{
+  "schema": "gaac-task/1",
+  "task_id": "deep-research-bb-01",
+  "track": "deep-research",
+  "task_set": "practice",
+  "version": "bb-pilot-1",
+  "needs_search": false,
+  "time_limit_s": 120,
+  "inputs": [],
+  "prompt": "{\"title\": \"雨停以前\", \"text\": \"07:40，末班夜车驶出了榆湾站。母亲还站在空荡荡的站台上。她把一张旧票根折成小船，轻轻放进脚边的水洼里。雨已经停了，小船却还在晃。\", \"target\": \"en\", \"style\": \"literary\", \"glossary\": {\"榆湾站\": \"Elm Bay Station\"}, \"chunk_chars\": 500}",
+  "deliverables": [
+    {
+      "path": "translation.md",
+      "kind": "md",
+      "min_bytes": 1
+    }
+  ]
+}

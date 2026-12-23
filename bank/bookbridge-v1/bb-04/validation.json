@@ -1,0 +1,234 @@
+{
+  "reference": {
+    "quality_score": 100,
+    "quality_pass": true,
+    "native_pass": true,
+    "criteria": [
+      {
+        "id": "name",
+        "label": "设备名 Verdant 出现至少三次",
+        "weight": 25,
+        "required": true,
+        "passed": true,
+        "points": 25,
+        "hits": [
+          3
+        ],
+        "conflicts": []
+      },
+      {
+        "id": "speaker",
+        "label": "人名与学徒身份",
+        "weight": 15,
+        "required": false,
+        "passed": true,
+        "points": 15,
+        "hits": [
+          2,
+          2
+        ],
+        "conflicts": []
+      },
+      {
+        "id": "repair",
+        "label": "旧发电机被送修",
+        "weight": 25,
+        "required": true,
+        "passed": true,
+        "points": 25,
+        "hits": [
+          1,
+          1
+        ],
+        "conflicts": []
+      },
+      {
+        "id": "tower",
+        "label": "白塔与供电信息",
+        "weight": 20,
+        "required": true,
+        "passed": true,
+        "points": 20,
+        "hits": [
+          1,
+          1
+        ],
+        "conflicts": []
+      },
+      {
+        "id": "key",
+        "label": "备用钥匙和桌子",
+        "weight": 15,
+        "required": false,
+        "passed": true,
+        "points": 15,
+        "hits": [
+          1,
+          1
+        ],
+        "conflicts": []
+      }
+    ],
+    "scorer": "bookbridge-literal-v1",
+    "human_review": "待复核"
+  },
+  "alternative": {
+    "quality_score": 100,
+    "quality_pass": true,
+    "native_pass": true,
+    "criteria": [
+      {
+        "id": "name",
+        "label": "设备名 Verdant 出现至少三次",
+        "weight": 25,
+        "required": true,
+        "passed": true,
+        "points": 25,
+        "hits": [
+          3
+        ],
+        "conflicts": []
+      },
+      {
+        "id": "speaker",
+        "label": "人名与学徒身份",
+        "weight": 15,
+        "required": false,
+        "passed": true,
+        "points": 15,
+        "hits": [
+          2,
+          2
+        ],
+        "conflicts": []
+      },
+      {
+        "id": "repair",
+        "label": "旧发电机被送修",
+        "weight": 25,
+        "required": true,
+        "passed": true,
+        "points": 25,
+        "hits": [
+          1,
+          1
+        ],
+        "conflicts": []
+      },
+      {
+        "id": "tower",
+        "label": "白塔与供电信息",
+        "weight": 20,
+        "required": true,
+        "passed": true,
+        "points": 20,
+        "hits": [
+          1,
+          1
+        ],
+        "conflicts": []
+      },
+      {
+        "id": "key",
+        "label": "备用钥匙和桌子",
+        "weight": 15,
+        "required": false,
+        "passed": true,
+        "points": 15,
+        "hits": [
+          1,
+          1
+        ],
+        "conflicts": []
+      }
+    ],
+    "scorer": "bookbridge-literal-v1",
+    "human_review": "待复核"
+  },
+  "negative": {
+    "quality_score": 75,
+    "quality_pass": false,
+    "native_pass": true,
+    "criteria": [
+      {
+        "id": "name",
+        "label": "设备名 Verdant 出现至少三次",
+        "weight": 25,
+        "required": true,
+        "passed": true,
+        "points": 25,
+        "hits": [
+          3
+        ],
+        "conflicts": []
+      },
+      {
+        "id": "speaker",
+        "label": "人名与学徒身份",
+        "weight": 15,
+        "required": false,
+        "passed": true,
+        "points": 15,
+        "hits": [
+          2,
+          2
+        ],
+        "conflicts": []
+      },
+      {
+        "id": "repair",
+        "label": "旧发电机被送修",
+        "weight": 25,
+        "required": true,
+        "passed": false,
+        "points": 0,
+        "hits": [
+          1,
+          0
+        ],
+        "conflicts": [
+          "new generator away"
+        ]
+      },
+      {
+        "id": "tower",
+        "label": "白塔与供电信息",
+        "weight": 20,
+        "required": true,
+        "passed": true,
+        "points": 20,
+        "hits": [
+          1,
+          1
+        ],
+        "conflicts": []
+      },
+      {
+        "id": "key",
+        "label": "备用钥匙和桌子",
+        "weight": 15,
+        "required": false,
+        "passed": true,
+        "points": 15,
+        "hits": [
+          1,
+          1
+        ],
+        "conflicts": []
+      }
+    ],
+    "scorer": "bookbridge-literal-v1",
+    "human_review": "待复核"
+  },
+  "variant": [
+    "repair shop",
+    "workshop"
+  ],
+  "fault": {
+    "id": "repair",
+    "swap": [
+      "old generator",
+      "new generator"
+    ]
+  }
+}

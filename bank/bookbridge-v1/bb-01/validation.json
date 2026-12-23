@@ -1,0 +1,232 @@
+{
+  "reference": {
+    "quality_score": 100,
+    "quality_pass": true,
+    "native_pass": true,
+    "criteria": [
+      {
+        "id": "place",
+        "label": "站名使用指定译法",
+        "weight": 20,
+        "required": true,
+        "passed": true,
+        "points": 20,
+        "hits": [
+          1
+        ],
+        "conflicts": []
+      },
+      {
+        "id": "time",
+        "label": "发车时间为 07:40",
+        "weight": 20,
+        "required": true,
+        "passed": true,
+        "points": 20,
+        "hits": [
+          1
+        ],
+        "conflicts": []
+      },
+      {
+        "id": "mother",
+        "label": "母亲与站台均在场景中",
+        "weight": 15,
+        "required": false,
+        "passed": true,
+        "points": 15,
+        "hits": [
+          1,
+          1
+        ],
+        "conflicts": []
+      },
+      {
+        "id": "boat",
+        "label": "票根折船并放入水洼",
+        "weight": 30,
+        "required": true,
+        "passed": true,
+        "points": 30,
+        "hits": [
+          1,
+          2,
+          1
+        ],
+        "conflicts": []
+      },
+      {
+        "id": "ending",
+        "label": "末句包含雨与摇晃意象",
+        "weight": 15,
+        "required": false,
+        "passed": true,
+        "points": 15,
+        "hits": [
+          1,
+          1
+        ],
+        "conflicts": []
+      }
+    ],
+    "scorer": "bookbridge-literal-v1",
+    "human_review": "待复核"
+  },
+  "alternative": {
+    "quality_score": 100,
+    "quality_pass": true,
+    "native_pass": true,
+    "criteria": [
+      {
+        "id": "place",
+        "label": "站名使用指定译法",
+        "weight": 20,
+        "required": true,
+        "passed": true,
+        "points": 20,
+        "hits": [
+          1
+        ],
+        "conflicts": []
+      },
+      {
+        "id": "time",
+        "label": "发车时间为 07:40",
+        "weight": 20,
+        "required": true,
+        "passed": true,
+        "points": 20,
+        "hits": [
+          1
+        ],
+        "conflicts": []
+      },
+      {
+        "id": "mother",
+        "label": "母亲与站台均在场景中",
+        "weight": 15,
+        "required": false,
+        "passed": true,
+        "points": 15,
+        "hits": [
+          1,
+          1
+        ],
+        "conflicts": []
+      },
+      {
+        "id": "boat",
+        "label": "票根折船并放入水洼",
+        "weight": 30,
+        "required": true,
+        "passed": true,
+        "points": 30,
+        "hits": [
+          1,
+          2,
+          1
+        ],
+        "conflicts": []
+      },
+      {
+        "id": "ending",
+        "label": "末句包含雨与摇晃意象",
+        "weight": 15,
+        "required": false,
+        "passed": true,
+        "points": 15,
+        "hits": [
+          1,
+          1
+        ],
+        "conflicts": []
+      }
+    ],
+    "scorer": "bookbridge-literal-v1",
+    "human_review": "待复核"
+  },
+  "negative": {
+    "quality_score": 70,
+    "quality_pass": false,
+    "native_pass": true,
+    "criteria": [
+      {
+        "id": "place",
+        "label": "站名使用指定译法",
+        "weight": 20,
+        "required": true,
+        "passed": true,
+        "points": 20,
+        "hits": [
+          1
+        ],
+        "conflicts": []
+      },
+      {
+        "id": "time",
+        "label": "发车时间为 07:40",
+        "weight": 20,
+        "required": true,
+        "passed": true,
+        "points": 20,
+        "hits": [
+          1
+        ],
+        "conflicts": []
+      },
+      {
+        "id": "mother",
+        "label": "母亲与站台均在场景中",
+        "weight": 15,
+        "required": false,
+        "passed": true,
+        "points": 15,
+        "hits": [
+          1,
+          1
+        ],
+        "conflicts": []
+      },
+      {
+        "id": "boat",
+        "label": "票根折船并放入水洼",
+        "weight": 30,
+        "required": true,
+        "passed": false,
+        "points": 0,
+        "hits": [
+          1,
+          0,
+          1
+        ],
+        "conflicts": []
+      },
+      {
+        "id": "ending",
+        "label": "末句包含雨与摇晃意象",
+        "weight": 15,
+        "required": false,
+        "passed": true,
+        "points": 15,
+        "hits": [
+          1,
+          1
+        ],
+        "conflicts": []
+      }
+    ],
+    "scorer": "bookbridge-literal-v1",
+    "human_review": "待复核"
+  },
+  "variant": [
+    "Mother",
+    "Mum"
+  ],
+  "fault": {
+    "id": "boat",
+    "swap": [
+      "boat",
+      "kite"
+    ]
+  }
+}

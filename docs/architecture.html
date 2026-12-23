@@ -1,0 +1,759 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data: blob:; base-uri 'none'; form-action 'none'">
+<title>GAAC AgentX Plus · 测试架构与部署指南</title>
+<style>:root{--ink:#122950;--sub:#506487;--blue:#2553d9;--teal:#047660;--line:#dae3f0;--muted:#f5f8fc;color:var(--ink);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.68;background:#fff}
+*{box-sizing:border-box}body,h1,h2,h3,p,figure,pre{margin:0}a,button{color:var(--blue);text-decoration:none}a:hover,button:hover{text-decoration:underline}button,select{cursor:pointer;font:inherit}button{padding:0;background:none;border:0;font-weight:600}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #85a6ff;outline-offset:3px}code,pre{font-family:"SFMono-Regular",Consolas,Menlo,monospace}code{font-size:.92em;color:#2245a6;overflow-wrap:anywhere}p,td,.refs{overflow-wrap:anywhere}
+.wrap{width:min(1152px,91.5%);margin:auto}
+header{position:sticky;top:0;z-index:4;background:rgba(255,255,255,.97);border-bottom:1px solid var(--line)}
+.bar,.brand,nav,.intro,figcaption,figcaption div,footer,.controls{display:flex;align-items:center}
+.bar,.intro,figcaption,footer{justify-content:space-between}
+.bar{min-height:68px;gap:18px}.brand{font-size:19px;letter-spacing:-.4px;color:var(--ink);font-weight:850;gap:9px;white-space:nowrap}.brand svg{width:31px}.brand span{font-size:15px;line-height:1;font-weight:630;border-left:1px solid var(--line);padding-left:10px}
+nav{gap:clamp(15px,2.15vw,34px)}nav a{font-size:14px;font-weight:580;color:var(--sub);line-height:66px;border-bottom:3px solid transparent}nav [aria-current]{border-color:var(--blue);color:var(--blue)}
+.primary{padding:8px 17px;border-radius:10px;background:var(--blue);font-weight:650;color:white;font-size:14px;white-space:nowrap}.primary span{margin-left:6px}.primary:hover{background:#1543bd;text-decoration:none}
+section{scroll-margin-top:66px;padding:52px 0;border-top:1px solid var(--line)}
+#architecture{border:none;padding-top:38px}.eyebrow{color:var(--blue);font-size:13px;letter-spacing:.04em;font-weight:690;margin-bottom:9px}
+h1,h2{letter-spacing:-.04em;line-height:1.23}h1{font-size:clamp(33px,3.2vw,44px)}h2{font-size:clamp(27px,2.45vw,35px)}.report{font-size:14px;font-weight:600;align-self:flex-end;padding-bottom:4px}
+.lead{color:var(--sub);margin:13px 0 24px;font-size:17px;max-width:64em}
+figure{border:1px solid #d6e2f3;border-radius:16px;overflow:hidden;box-shadow:0 6px 18px #15347807}
+.picture{overflow-x:auto;background:#f8faff}.picture svg{display:block;width:100%;min-width:850px}.js .picture svg{cursor:zoom-in}
+figcaption{padding:10px 20px;border-top:1px solid var(--line);color:var(--sub);font-size:14px;gap:10px}figcaption div{gap:22px;font-weight:600}
+.read{display:grid;grid-template-columns:repeat(3,1fr);gap:3%;margin:24px 0 0}
+.read div{border-left:3px solid #829ffb;padding-left:17px}.read div:nth-child(2){border-color:#9476dc}.read div:last-child{border-color:#43b69d}
+.read b{font-size:17px}.read p,.step p,.explorer p,.fine{font-size:15px;color:var(--sub);margin-top:6px}
+.refs,.fine{color:var(--sub);font-size:13px;margin-top:20px}.refs a{font-weight:580}
+.step,.matrix,.explorer{border:1px solid var(--line);border-radius:16px;padding:24px 26px;margin-top:18px}
+h3{display:flex;align-items:center;gap:10px;font-size:20px;line-height:1.42;flex-wrap:wrap;margin-bottom:12px}h3 em{border-radius:8px;font-style:normal;background:#e9efff;color:var(--blue);font-size:16px;line-height:30px;min-width:30px;text-align:center}
+.flag{font-size:13px;border-radius:6px;padding:4px 9px;background:#e6f6f1;color:#016654;margin-left:auto}.flag.live{color:#984700;background:#fff4e1}
+pre{position:relative;white-space:pre-wrap;overflow-wrap:anywhere;background:#11294a;padding:17px 84px 17px 19px;border-radius:10px;font-size:15px;line-height:1.78;margin:14px 0}
+pre code{color:#e9f3ff}.copy{position:absolute;right:11px;top:12px;background:#28466a;color:#f2f7ff;padding:4px 9px;border-radius:6px;font-size:13px}
+details{border-top:1px solid var(--line);margin-top:18px;padding-top:14px}summary{color:var(--blue);font-weight:600;cursor:pointer;font-size:15px}
+.callout{margin-top:20px;background:#eef4ff;border-radius:12px;padding:16px 21px;color:#284b80;font-size:15px}
+.enhanced{display:none}.js .enhanced{display:block}
+.chooser{display:grid;grid-template-columns:1fr 1fr;gap:20px}.chooser label{font-size:14px;color:var(--sub);font-weight:600;min-width:0}
+select{display:block;width:100%;background:white;border:1px solid #b5c5e2;border-radius:9px;padding:10px;color:var(--ink);font-size:16px;margin-top:6px}
+.dynamic{margin-top:20px}#graph>div{display:grid;grid-template-columns:72px 1fr;gap:12px;border-bottom:1px solid var(--line);padding:10px 0;align-items:center}
+#graph b{font-size:14px;color:var(--blue)}#graph div div{display:flex;gap:7px;flex-wrap:wrap;min-width:0}#graph span{font-size:14px;font-weight:610;background:#edf3ff;padding:7px 12px;border-radius:8px;overflow-wrap:anywhere}#graph small{display:block;color:var(--sub);font-size:12px;font-weight:500}
+#graph>div:nth-child(2) span{background:#f3effd}#graph>div:nth-child(3) span{background:#e7f7f4}
+table{border-collapse:collapse;width:100%;font-size:15px;text-align:left}th,td{padding:12px 14px;vertical-align:top}th{color:var(--sub);background:var(--muted);font-size:14px}td{border-bottom:1px solid var(--line);color:var(--sub)}td:first-child{color:var(--ink);font-weight:630;width:19%}td:nth-child(2){color:var(--blue);width:23%}tr:last-child td{border:0}
+.filemap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}.filemap>div{background:var(--muted);border-radius:12px;padding:17px;position:relative}
+.filemap>div+div:before{content:"→";position:absolute;left:-18px;top:40%;color:#6d8ed5}
+.filemap strong,.filemap small,.filemap code{display:block}.filemap strong{margin-bottom:7px}.filemap small{margin-top:6px;color:var(--sub)}.filemap code{font-size:14px}
+footer{padding:24px 0 40px;color:var(--sub);font-size:14px;border-top:1px solid var(--line)}
+dialog{padding:0;border:0;border-radius:14px;color:var(--ink);width:96vw;max-width:96vw;max-height:95dvh}dialog::backdrop{background:#0c2039b8}.controls{gap:18px;padding:10px 20px;font-size:15px}.controls strong{margin-right:auto}.controls button{min-height:38px}.viewport{overflow:auto;max-height:calc(92dvh - 62px)}.viewport img{display:block}
+@media(max-width:970px){.wrap{width:94%}.bar{gap:10px}nav{gap:16px}.brand span{font-size:13px}.filemap{grid-template-columns:repeat(2,minmax(0,1fr))}.filemap>div:before{display:none}}
+@media(max-width:860px){
+.bar{display:grid;grid-template-columns:1fr auto;gap:3px;padding-top:9px}.primary{grid-area:1/2;padding:7px 12px}nav{grid-column:1/-1;justify-content:space-between;gap:6px}nav a{line-height:42px;font-size:14px}
+section{scroll-margin-top:97px;padding:36px 0}.intro{display:block}.report{display:inline-block;margin-top:10px;padding:0}
+.read{grid-template-columns:1fr;gap:16px}.read>div{padding-left:12px}.picture::before{display:block;content:"左右滑动查看完整图形";padding:10px 12px 0;font-size:12px;color:var(--sub)}
+figcaption{flex-wrap:wrap;padding:10px 15px;gap:4px}figcaption div{gap:20px}figcaption button,figcaption a{line-height:40px}
+.chooser{grid-template-columns:1fr;gap:10px}}
+@media(max-width:620px){
+.wrap{width:calc(100% - 32px)}.brand{font-size:17px;gap:6px}.brand svg{width:25px}.brand span{font-size:12px;padding-left:6px}.primary{font-size:13px;padding:7px 10px}.primary span{margin:0}
+#architecture{padding-top:24px}.lead{font-size:15px;margin:10px 0 16px}h1{font-size:30px}h2{font-size:25px}h3{font-size:18px}
+.step,.matrix,.explorer{padding:16px 14px;border-radius:12px}pre{font-size:14px;padding:14px}.js pre{padding-top:49px}.copy{top:8px;right:8px;padding:4px 12px}
+table,tbody,tr,td{display:block}thead{display:none}tr{padding:10px 0;border-top:1px solid var(--line)}td:first-child,td:nth-child(2),td{width:auto;padding:2px;border:0}td br{display:none}td br:after{content:" "}
+.filemap{grid-template-columns:1fr;gap:10px}.filemap>div{padding:13px 15px}.flag{margin:0}#graph>div{grid-template-columns:1fr;gap:3px}.controls{gap:13px;padding:7px 11px}
+}
+@media(max-width:365px){.primary span{display:none}.brand{font-size:16px}nav a{font-size:13px}h1{font-size:27px}.brand span{font-size:11px}.primary{padding:7px 8px}}
+@media print{
+@page{size:A4 landscape;margin:10mm}
+header,footer,figcaption div,.report,.copy,.explorer,dialog,.picture:before{display:none!important}
+*{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+.wrap{width:100%}section,#architecture{break-before:page;padding:0;border:none}#architecture{break-before:auto}
+h1,h2{font-size:25px}.eyebrow{font-size:11px;margin-bottom:4px}.lead{font-size:14px;margin:5px 0 10px}.read{margin-top:12px;gap:15px;grid-template-columns:repeat(3,1fr)}
+.picture svg{width:100%;min-width:0;max-height:397px}.picture{overflow:visible}figcaption{padding:4px 14px;font-size:12px}.read b{font-size:14px}.read p,.step p,.refs,.fine,.callout,table,th,summary{font-size:12px;line-height:1.5}.refs,.fine{margin-top:9px}
+.step,.matrix{padding:13px 17px;margin-top:12px;break-inside:avoid}h3{font-size:16px;margin-bottom:6px}pre{margin:7px 0;padding:9px 13px!important;font-size:13px;line-height:1.48}.flag{font-size:11px}
+details{padding-top:7px;margin-top:8px}details::details-content{content-visibility:visible!important;height:auto!important}th,td{padding:8px 12px}.filemap{grid-template-columns:repeat(4,minmax(0,1fr))}.filemap>div{padding:10px 12px}.filemap code{font-size:12px}.filemap strong{font-size:14px}.filemap small{font-size:11px}
+}
+.compact{display:none}
+.static-plan{font-size:14px;color:var(--sub)}
+@media screen{.js .static-plan{display:none}}
+@media print{
+.pdf{display:none}.static-plan{font-size:12px}
+#live .lead{max-width:none}
+#live .step{padding:8px 14px;margin-top:8px}
+#live pre{padding:6px 12px!important;line-height:1.35;margin:5px 0}
+#live details{padding-top:4px;margin-top:5px}
+#live p:not(.lead){font-size:12px;line-height:1.45;margin-top:4px}
+}
+@media screen and (max-width:700px){
+.compact{display:block;margin:0;list-style:none;background:#f6f9ff;padding:19px 16px}
+.compact li{display:grid;grid-template-columns:66px 1fr;align-items:center;gap:14px;position:relative;font-size:14px;line-height:1.55}
+.compact li+li{margin-top:19px}.compact li+li::before{content:"↓";position:absolute;bottom:100%;left:27px;line-height:19px;color:#6382d4}
+.compact b{border-radius:8px;padding:7px 0;text-align:center;background:#e4edff;color:#214cbb}
+.compact li:last-child b,.compact.c05 li:nth-child(3) b{background:#dbf3ed;color:#006b58}
+.compact li:first-child b,.compact.c05 li:nth-child(4) b{background:#152d57;color:white}
+.compact.c05 li:nth-child(4){border-top:1px dashed #adbed5;padding-top:16px;margin-top:16px}
+.compact.c05 li:nth-child(4)::before{display:none}
+.js .picture{display:none}
+.enlarge{background:#eaf1ff;padding:0 12px;border-radius:8px}
+figcaption{padding:12px 14px;gap:9px;font-size:13px}figcaption div{width:100%;justify-content:space-between}
+figcaption button,figcaption a{line-height:44px}
+}
+</style>
+</head>
+<body id="top">
+<header><div class="wrap bar">
+<a class="brand" href="#top"><svg viewBox="0 0 38 34" aria-hidden="true"><path fill="#324ee8" d="M0 29 14 4h8L8 29z"/><path fill="#607aff" d="M12 29 24 8l4 7-8 14z"/><path fill="#12ab91" d="m24 29 6-10 6 10z"/></svg>GAAC <span>AgentX Plus</span></a>
+<nav aria-label="图解目录"><a href="#architecture">架构</a><a href="#control">流程</a><a href="#runtime">时序</a><a href="#trace">回放</a><a href="#deployment">部署</a><a href="#goals">目标依赖</a></nav>
+<a class="primary" href="#start">快速开始 <span>↗</span></a>
+</div></header>
+<main class="wrap">
+<section id="architecture">
+<div class="intro"><div><div class="eyebrow">工程指南　/　v0.1　·　2026.12.18</div>
+<h1>测试 Agent 如何工作</h1></div>
+<a href="../reports/GAAC-3090-20261218.html" class="report local">查看 3090 实测报告 ↗</a></div>
+<p class="lead">你指定评测目标，Harness 选择工具、跟踪证据。被测 Agent 交付作品，回放引擎用录下的模型请求测性能。</p>
+<figure>
+    <ol class="compact c01"><li><b>输入</b><span>评测目标与配置</span></li><li><b>控制器</b><span>展开依赖 → 选择工具</span></li><li><b>执行</b><span>作答、回放或专项实验</span></li><li><b>反馈</b><span>记录结果，继续选择</span></li><li><b>汇总</b><span>质量与性能报告 → 人工复核</span></li></ol>
+    <div class="picture"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 478" role="img" aria-labelledby="ga1t ga1d">
+<title id="ga1t">系统架构 · 评测者与作答者分离</title><desc id="ga1d">测试目标进入 Harness。控制器每次选择一个就绪工具。工具调用被测 Agent 或回放推理请求，保存证据并汇总成报告。</desc>
+<defs>
+<marker id="ga1m0" viewBox="0 0 9 10" refX="8" refY="5" markerWidth="9" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L9 5L0 10L2 5Z" fill="#2553d9"/></marker>
+<marker id="ga1m1" viewBox="0 0 9 10" refX="8" refY="5" markerWidth="9" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L9 5L0 10L2 5Z" fill="#007964"/></marker>
+<marker id="ga1m2" viewBox="0 0 9 10" refX="8" refY="5" markerWidth="9" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L9 5L0 10L2 5Z" fill="#6844c4"/></marker>
+<marker id="ga1m3" viewBox="0 0 9 10" refX="8" refY="5" markerWidth="9" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L9 5L0 10L2 5Z" fill="#994500"/></marker>
+<marker id="ga1m4" viewBox="0 0 9 10" refX="8" refY="5" markerWidth="9" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L9 5L0 10L2 5Z" fill="#506789"/></marker>
+<pattern id="ga1g" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="0.85" fill="#e1e8f3"/></pattern></defs>
+<rect x="0" y="0" width="1120" height="478" rx="0" fill="#f8faff" stroke="none" stroke-width="1.3"/>
+<rect x="0" y="0" width="1120" height="478" rx="0" fill="url(#ga1g)" stroke="none" stroke-width="1.3"/>
+<text x="25" y="33" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="16" font-weight="680" fill="#506789">01   输入与策略</text>
+<text x="281" y="33" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="16" font-weight="680" fill="#2553d9">02   测试 Agent</text>
+<text x="584" y="33" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="16" font-weight="680" fill="#2553d9">03   执行工具</text>
+<text x="882" y="33" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="16" font-weight="680" fill="#007964">04   证据与输出</text>
+<rect x="24" y="57" width="206" height="195" rx="13" fill="white" stroke="#cbd9eb" stroke-width="1.3"/>
+<text x="44" y="92" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="19" font-weight="700" fill="#122950">运行目标</text>
+<text x="44" y="125" text-anchor="start" font-family="Menlo, Consolas, monospace" font-size="16" font-weight="650" fill="#2553d9">--goals</text>
+<text x="44" y="151" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" font-weight="500" fill="#233d64">任务、指标或场景</text>
+<text x="44" y="193" text-anchor="start" font-family="Menlo, Consolas, monospace" font-size="16" font-weight="650" fill="#2553d9">--config</text>
+<text x="44" y="219" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" font-weight="500" fill="#233d64">题目、服务与适配器</text>
+<rect x="24" y="300" width="206" height="88" rx="13" fill="white" stroke="#cbd9eb" stroke-width="1.3"/>
+<rect x="25" y="314" width="4" height="60" rx="2" fill="#6844c4" stroke="none" stroke-width="1.3"/>
+<text x="127.0" y="338.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" font-weight="680" fill="#122950">可选规划模型</text>
+<text x="127.0" y="363.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14.5" font-weight="500" fill="#506789">只从就绪工具中选一项</text>
+<text x="128" y="419" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14.5" font-weight="600" fill="#6844c4">失败时回到本地策略</text>
+<path d="M230 154H278" stroke="#2553d9" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none" marker-end="url(#ga1m0)" marker-start="none"/>
+<path d="M230 344H255V226H278" stroke="#6844c4" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 5" marker-end="url(#ga1m2)" marker-start="url(#ga1m2)"/>
+<rect x="280" y="57" width="242" height="378" rx="13" fill="#122950" stroke="none" stroke-width="1.3"/>
+<text x="401" y="94" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="21" font-weight="700" fill="white">Harness 控制器</text>
+<text x="401" y="119" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-size="14" font-weight="500" fill="#b1cbfc">axplus/agent.py</text>
+<rect x="297" y="141" width="208" height="45" rx="7" fill="#244271" stroke="none" stroke-width="1.3"/>
+<text x="310" y="169" text-anchor="start" font-family="Menlo, Consolas, monospace" font-size="15" font-weight="650" fill="#92daff">plan</text>
+<text x="489" y="169" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="16" font-weight="600" fill="white">展开依赖</text>
+<rect x="297" y="201" width="208" height="45" rx="7" fill="#244271" stroke="none" stroke-width="1.3"/>
+<text x="310" y="229" text-anchor="start" font-family="Menlo, Consolas, monospace" font-size="15" font-weight="650" fill="#92daff">choose</text>
+<text x="489" y="229" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="16" font-weight="600" fill="white">选择工具</text>
+<rect x="297" y="261" width="208" height="45" rx="7" fill="#244271" stroke="none" stroke-width="1.3"/>
+<text x="310" y="289" text-anchor="start" font-family="Menlo, Consolas, monospace" font-size="15" font-weight="650" fill="#92daff">invoke</text>
+<text x="489" y="289" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="16" font-weight="600" fill="white">执行动作</text>
+<rect x="297" y="321" width="208" height="45" rx="7" fill="#244271" stroke="none" stroke-width="1.3"/>
+<text x="310" y="349" text-anchor="start" font-family="Menlo, Consolas, monospace" font-size="15" font-weight="650" fill="#92daff">note</text>
+<text x="489" y="349" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="16" font-weight="600" fill="white">记录观测</text>
+<text x="401" y="406" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" font-weight="540" fill="#d1e2ff">据已测项和缺口再次选择</text>
+<path d="M522 283H552V110H582" stroke="#2553d9" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none" marker-end="url(#ga1m0)" marker-start="none"/>
+<path d="M552 242H582" stroke="#2553d9" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none" marker-end="url(#ga1m0)" marker-start="none"/>
+<path d="M552 283V381H582" stroke="#2553d9" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none" marker-end="url(#ga1m0)" marker-start="none"/>
+<rect x="584" y="57" width="242" height="107" rx="13" fill="white" stroke="#cbd9eb" stroke-width="1.3"/>
+<text x="604" y="88" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" font-weight="700" fill="#2553d9">作答与交付</text>
+<text x="604" y="115" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" font-weight="550" fill="#233d64">BookBridge 等被测 Agent</text>
+<text x="604" y="139" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14.5" font-weight="500" fill="#506789">计量网关 → 模型与工具</text>
+<path d="M826 110H878" stroke="#007964" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none" marker-end="url(#ga1m1)" marker-start="none"/>
+<rect x="584" y="189" width="242" height="107" rx="13" fill="white" stroke="#cbd9eb" stroke-width="1.3"/>
+<text x="604" y="220" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" font-weight="700" fill="#2553d9">Trace 回放</text>
+<text x="604" y="247" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" font-weight="550" fill="#233d64">AgentX 或 timed</text>
+<text x="604" y="271" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14.5" font-weight="500" fill="#506789">流式计量 → 模型服务</text>
+<path d="M826 242H878" stroke="#007964" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none" marker-end="url(#ga1m1)" marker-start="none"/>
+<rect x="584" y="328" width="242" height="107" rx="13" fill="white" stroke="#cbd9eb" stroke-width="1.3"/>
+<text x="604" y="359" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" font-weight="700" fill="#6844c4">专项实验与核算</text>
+<text x="604" y="386" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" font-weight="550" fill="#233d64">缓存、压力、故障恢复</text>
+<text x="604" y="410" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14.5" font-weight="500" fill="#506789">状态检查与资源凭证</text>
+<path d="M826 381H878" stroke="#007964" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none" marker-end="url(#ga1m1)" marker-start="none"/>
+<rect x="880" y="57" width="216" height="378" rx="13" fill="white" stroke="#cbd9eb" stroke-width="1.3"/>
+<text x="988" y="93" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="17" font-weight="660" fill="#122950">作品与轨迹</text>
+<text x="988" y="117" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-size="14" font-weight="500" fill="#506789">quality.py</text>
+<text x="988" y="169" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="17" font-weight="660" fill="#122950">指标与样本</text>
+<text x="988" y="193" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-size="14" font-weight="500" fill="#506789">metrics.py</text>
+<text x="988" y="245" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="17" font-weight="660" fill="#122950">缺失证据诊断</text>
+<text x="988" y="269" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-size="14" font-weight="500" fill="#506789">review.py</text>
+<path d="M988 285V311" stroke="#007964" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none" marker-end="url(#ga1m1)" marker-start="none"/>
+<rect x="897" y="319" width="182" height="96" rx="13" fill="#e7f8f3" stroke="none" stroke-width="1.3"/>
+<text x="988" y="347" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-size="18" font-weight="700" fill="#007964">report.html</text>
+<text x="988" y="372" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" font-weight="550" fill="#007964">质量 / 性能 JSON</text>
+<text x="988" y="395" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="600" fill="#007964">人工复核</text>
+<path d="M706 435V457H402V437" stroke="#6844c4" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 5" marker-end="url(#ga1m2)" marker-start="none"/>
+<rect x="467.0" y="443" width="172" height="27" rx="7" fill="#f3efff" stroke="none" stroke-width="1.3"/>
+<text x="553" y="462" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="650" fill="#6844c4">每个动作返回观测</text>
+</svg></div>
+    <figcaption><span>图 01　·　系统架构 · 评测者与作答者分离</span>
+    <div><button type="button" class="enlarge enhanced">放大查看 ↗</button>
+    <a class="download" href="figures/01-architecture.svg" download="01-architecture.svg">保存 SVG ↓</a></div></figcaption>
+    </figure>
+<div class="read"><div><b>谁做决定</b><p>控制器根据依赖和观测选择下一项。默认采用本地策略，接入规划模型后仍由本地代码决定参数和评分。</p></div>
+<div><b>谁接受测试</b><p>仓内 BookBridge 默认负责翻译练习。可指定其他程序作答。模型服务提供推理，AgentX 负责回放。</p></div>
+<div><b>从哪里开始</b><p>先<a href="#start">离线跑通一个示例</a>，再<a href="#live">接入单题练习</a>。需要更多指标时，按<a href="#goals">目标检查依赖</a>。</p></div></div>
+<div class="refs">控制器 <a href="../axplus/agent.py">axplus/agent.py</a>　命令入口 <a href="../axplus/__main__.py">axplus/__main__.py</a></div>
+</section>
+<section id="control">
+<div class="eyebrow">02　/　程序流程</div>
+<h2>一次选择一个工具，按结果继续</h2>
+<p class="lead"><code>plan</code> 只展开依赖和检查部分配置。显式执行 <code>run</code> 后才会启动控制循环，同一运行目录只允许一个控制器持锁。</p>
+<figure>
+    <ol class="compact c02"><li><b>准备</b><span>展开计划，核验已有记录</span></li><li><b>检查</b><span>缺前置则阻塞，有 STOP 则汇总</span></li><li><b>选择</b><span>本地策略或可选规划模型</span></li><li><b>执行</b><span>运行一项工具并保存观测</span></li><li><b>循环</b><span>回到检查，完成后汇总</span></li></ol>
+    <div class="picture"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 544" role="img" aria-labelledby="ga2t ga2d">
+<title id="ga2t">控制循环 · 一个动作结束后再决策</title><desc id="ga2d">恢复时先核验运行指纹与结果。循环检查停止信号和依赖。就绪工具由可选模型或本地策略选择，保存结果后重新检查。</desc>
+<defs>
+<marker id="ga2m0" viewBox="0 0 9 10" refX="8" refY="5" markerWidth="9" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L9 5L0 10L2 5Z" fill="#2553d9"/></marker>
+<marker id="ga2m1" viewBox="0 0 9 10" refX="8" refY="5" markerWidth="9" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L9 5L0 10L2 5Z" fill="#007964"/></marker>
+<marker id="ga2m2" viewBox="0 0 9 10" refX="8" refY="5" markerWidth="9" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L9 5L0 10L2 5Z" fill="#6844c4"/></marker>
+<marker id="ga2m3" viewBox="0 0 9 10" refX="8" refY="5" markerWidth="9" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L9 5L0 10L2 5Z" fill="#994500"/></marker>
+<marker id="ga2m4" viewBox="0 0 9 10" refX="8" refY="5" markerWidth="9" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L9 5L0 10L2 5Z" fill="#506789"/></marker>
+<pattern id="ga2g" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="0.85" fill="#e1e8f3"/></pattern></defs>
+<rect x="0" y="0" width="1120" height="544" rx="0" fill="#f8faff" stroke="none" stroke-width="1.3"/>
+<rect x="0" y="0" width="1120" height="544" rx="0" fill="url(#ga2g)" stroke="none" stroke-width="1.3"/>
+<rect x="24" y="25" width="188" height="76" rx="13" fill="#122950" stroke="#122950" stroke-width="1.3"/>
+<rect x="25" y="39" width="4" height="48" rx="2" fill="#82c6ff" stroke="none" stroke-width="1.3"/>
+<text x="118.0" y="57.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" font-weight="680" fill="white">读取运行参数</text>
+<text x="118.0" y="82.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14.5" font-weight="500" fill="#c4dbff">run · 目标与配置</text>
+<rect x="264" y="25" width="210" height="76" rx="13" fill="white" stroke="#cbd9eb" stroke-width="1.3"/>
+<rect x="265" y="39" width="4" height="48" rx="2" fill="#2553d9" stroke="none" stroke-width="1.3"/>
+<text x="369.0" y="57.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" font-weight="680" fill="#122950">展开目标依赖</text>
+<text x="369.0" y="82.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14.5" font-weight="500" fill="#506789">plan → 工具清单</text>
+<rect x="527" y="25" width="247" height="76" rx="13" fill="white" stroke="#cbd9eb" stroke-width="1.3"/>
+<rect x="528" y="39" width="4" height="48" rx="2" fill="#2553d9" stroke="none" stroke-width="1.3"/>
+<text x="650.5" y="57.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" font-weight="680" fill="#122950">锁定输出目录</text>
+<text x="650.5" y="82.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14.5" font-weight="500" fill="#506789">校验指纹与已有结果</text>
+<rect x="847" y="25" width="248" height="76" rx="13" fill="white" stroke="#cbd9eb" stroke-width="1.3"/>
+<rect x="848" y="39" width="4" height="48" rx="2" fill="#994500" stroke="none" stroke-width="1.3"/>
+<text x="971.0" y="57.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" font-weight="680" fill="#122950">拒绝继续</text>
+<text x="971.0" y="82.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14.5" font-weight="500" fill="#506789">配置变化或结果被改写</text>
+<path d="M212 63H262" stroke="#2553d9" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none" marker-end="url(#ga2m0)" marker-start="none"/>
+<path d="M474 63H525" stroke="#2553d9" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none" marker-end="url(#ga2m0)" marker-start="none"/>
+<path d="M774 63H845" stroke="#994500" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 5" marker-end="url(#ga2m3)" marker-start="none"/>
+<rect x="779.5" y="25" width="61" height="27" rx="7" fill="#fff4de" stroke="none" stroke-width="1.3"/>
+<text x="810" y="44" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="650" fill="#994500">异常</text>
+<path d="M650 101V133" stroke="#2553d9" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none" marker-end="url(#ga2m0)" marker-start="none"/>
+<path d="M650 135L783 201L650 267L517 201Z" fill="#edf3ff" stroke="#87abfb" stroke-width="1.7"/>
+<text x="650" y="197" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" font-weight="680" fill="#2553d9">继续调度？</text>
+<text x="650" y="220" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="520" fill="#2553d9">有剩余且允许执行</text>
+<path d="M783 201H845" stroke="#007964" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none" marker-end="url(#ga2m1)" marker-start="none"/>
+<rect x="793.5" y="163" width="39" height="27" rx="7" fill="#e7f8f3" stroke="none" stroke-width="1.3"/>
+<text x="813" y="182" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="650" fill="#007964">否</text>
+<rect x="847" y="162" width="248" height="78" rx="13" fill="white" stroke="#cbd9eb" stroke-width="1.3"/>
+<rect x="848" y="176" width="4" height="50" rx="2" fill="#007964" stroke="none" stroke-width="1.3"/>
+<text x="971.0" y="195.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" font-weight="680" fill="#122950">统一汇总</text>
+<text x="971.0" y="220.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14.5" font-weight="500" fill="#506789">缺项诊断 · 三份 JSON¹</text>
+<path d="M971 240V282" stroke="#007964" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none" marker-end="url(#ga2m1)" marker-start="none"/>
+<rect x="847" y="284" width="248" height="78" rx="13" fill="white" stroke="#cbd9eb" stroke-width="1.3"/>
+<rect x="848" y="298" width="4" height="50" rx="2" fill="#007964" stroke="none" stroke-width="1.3"/>
+<text x="971.0" y="317.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" font-weight="680" fill="#122950">生成 report.html</text>
+<text x="971.0" y="342.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14.5" font-weight="500" fill="#506789">等待人工复核</text>
+<rect x="847" y="397" width="248" height="116" rx="13" fill="#fff4de" stroke="none" stroke-width="1.3"/>
+<text x="866" y="426" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="16" font-weight="700" fill="#994500">停止调度的条件</text>
+<text x="866" y="451" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13.6" font-weight="500" fill="#994500">清单已处理完，或发现 STOP</text>
+<text x="866" y="473" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13.6" font-weight="500" fill="#994500">缓存恢复失败也会中止调度</text>
+<text x="866" y="495" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13.6" font-weight="500" fill="#994500">¹ 质量、性能、复核另附上下文</text>
+<path d="M517 201H476" stroke="#2553d9" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none" marker-end="url(#ga2m0)" marker-start="none"/>
+<rect x="474.0" y="163" width="38" height="27" rx="7" fill="#edf3ff" stroke="none" stroke-width="1.3"/>
+<text x="493" y="182" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="650" fill="#2553d9">是</text>
+<rect x="264" y="162" width="210" height="78" rx="13" fill="white" stroke="#cbd9eb" stroke-width="1.3"/>
+<rect x="265" y="176" width="4" height="50" rx="2" fill="#2553d9" stroke="none" stroke-width="1.3"/>
+<text x="369.0" y="195.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" font-weight="680" fill="#122950">筛选可执行工具</text>
+<text x="369.0" y="220.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14.5" font-weight="500" fill="#506789">依赖已完成或有部分结果</text>
+<path d="M264 201H214" stroke="#994500" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 5" marker-end="url(#ga2m3)" marker-start="none"/>
+<rect x="24" y="162" width="188" height="78" rx="13" fill="white" stroke="#cbd9eb" stroke-width="1.3"/>
+<rect x="25" y="176" width="4" height="50" rx="2" fill="#994500" stroke="none" stroke-width="1.3"/>
+<text x="118.0" y="195.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" font-weight="680" fill="#122950">记录 blocked</text>
+<text x="118.0" y="220.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14.5" font-weight="500" fill="#506789">缺配置或前置失败</text>
+<path d="M117 162V131H369V160" stroke="#994500" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 5" marker-end="url(#ga2m3)" marker-start="none"/>
+<rect x="164.0" y="117" width="156" height="27" rx="7" fill="#fff4de" stroke="none" stroke-width="1.3"/>
+<text x="242" y="136" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="650" fill="#994500">继续检查其余目标</text>
+<path d="M369 240V298" stroke="#2553d9" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none" marker-end="url(#ga2m0)" marker-start="none"/>
+<rect x="264" y="300" width="210" height="78" rx="13" fill="white" stroke="#cbd9eb" stroke-width="1.3"/>
+<rect x="265" y="314" width="4" height="50" rx="2" fill="#6844c4" stroke="none" stroke-width="1.3"/>
+<text x="369.0" y="333.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" font-weight="680" fill="#122950">选择一项</text>
+<text x="369.0" y="358.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14.5" font-weight="500" fill="#506789">本地策略或规划模型</text>
+<rect x="24" y="300" width="188" height="78" rx="13" fill="white" stroke="#cbd9eb" stroke-width="1.3"/>
+<rect x="25" y="314" width="4" height="50" rx="2" fill="#6844c4" stroke="none" stroke-width="1.3"/>
+<text x="118.0" y="333.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" font-weight="680" fill="#122950">退回本地策略</text>
+<text x="118.0" y="358.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14.5" font-weight="500" fill="#506789">模型异常或越权</text>
+<path d="M212 339H262" stroke="#6844c4" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 5" marker-end="url(#ga2m2)" marker-start="url(#ga2m2)"/>
+<path d="M369 378V433" stroke="#2553d9" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none" marker-end="url(#ga2m0)" marker-start="none"/>
+<rect x="264" y="435" width="210" height="78" rx="13" fill="#122950" stroke="#122950" stroke-width="1.3"/>
+<rect x="265" y="449" width="4" height="50" rx="2" fill="#82c6ff" stroke="none" stroke-width="1.3"/>
+<text x="369.0" y="468.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" font-weight="680" fill="white">运行工具</text>
+<text x="369.0" y="493.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14.5" font-weight="500" fill="#c4dbff">running → invoke</text>
+<path d="M474 474H525" stroke="#2553d9" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none" marker-end="url(#ga2m0)" marker-start="none"/>
+<rect x="527" y="435" width="247" height="78" rx="13" fill="white" stroke="#cbd9eb" stroke-width="1.3"/>
+<rect x="528" y="449" width="4" height="50" rx="2" fill="#007964" stroke="none" stroke-width="1.3"/>
+<text x="650.5" y="468.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" font-weight="680" fill="#122950">保存观测与状态</text>
+<text x="650.5" y="493.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14.5" font-weight="500" fill="#506789">complete / partial / failed</text>
+<path d="M650 435V269" stroke="#007964" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none" marker-end="url(#ga2m1)" marker-start="none"/>
+<rect x="583.0" y="360" width="134" height="27" rx="7" fill="#e7f8f3" stroke="none" stroke-width="1.3"/>
+<text x="650" y="379" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="650" fill="#007964">更新 memory</text>
+<rect x="583.0" y="316" width="134" height="27" rx="7" fill="#e7f8f3" stroke="none" stroke-width="1.3"/>
+<text x="650" y="335" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="650" fill="#007964">重新检查</text>
+<rect x="24" y="432" width="188" height="82" rx="13" fill="#edf3ff" stroke="none" stroke-width="1.3"/>
+<text x="118" y="464" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" font-weight="650" fill="#2553d9">每次只调度一项</text>
+<text x="118" y="489" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="500" fill="#2553d9">工具内部可并发</text>
+</svg></div>
+    <figcaption><span>图 02　·　控制循环 · 一个动作结束后再决策</span>
+    <div><button type="button" class="enlarge enhanced">放大查看 ↗</button>
+    <a class="download" href="figures/02-control.svg" download="02-control.svg">保存 SVG ↓</a></div></figcaption>
+    </figure>
+<div class="read"><div><b>选择策略</b><p>本地优先覆盖未测指标，再比较下游依赖数、所需配置数。规划模型只可选一个就绪工具，错误会记入事件日志。</p></div>
+<div><b>完成与合格分开</b><p><code>complete</code> 表示工具所需指标无缺项，零分也可以完成。<code>partial</code> 仍能作为后续工具的输入。</p></div>
+<div><b>中断保护</b><p>重启发现遗留的 <code>running</code> 会标成 <code>interrupted</code>，不自动重做。缓存恢复未获确认时先检查 <code>cache/evidence/restore.json</code>。</p></div></div>
+<div class="refs">调度与恢复 <a href="../axplus/agent.py">plan · choose · Harness._loop</a>　缺项诊断 <a href="../axplus/review.py">review.py</a>　<a href="#ops">查看暂停和恢复命令 ↓</a></div>
+</section>
+<section id="runtime">
+<div class="eyebrow">03　/　运行时序</div>
+<h2>一份作品如何留下可核对的证据</h2>
+<p class="lead">从上到下读一次正常作答。每个试次有自己的 ID 和本机网关。同轮统一发题，排队也占用时限。图中交互记录按逻辑分组，实际随请求写入。</p>
+<figure>
+    <ol class="compact c03"><li><b>控制器</b><span>启动网关，向子进程发题</span></li><li><b>作答者</b><span>仓内 BookBridge 通过网关请求推理</span></li><li><b>服务</b><span>返回内容与用量，网关记账</span></li><li><b>作答者</b><span>交付文件并退出</span></li><li><b>评审</b><span>核对作品、计量与轨迹</span></li></ol>
+    <div class="picture"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 553" role="img" aria-labelledby="ga3t ga3d">
+<title id="ga3t">基准作答 · 请求与文件时序</title><desc id="ga3d">从上至下读取。控制器为试次启动网关与作答子进程，作答者通过网关使用模型，写出作品。进程退出后评审读取作品与轨迹。</desc>
+<defs>
+<marker id="ga3m0" viewBox="0 0 9 10" refX="8" refY="5" markerWidth="9" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L9 5L0 10L2 5Z" fill="#2553d9"/></marker>
+<marker id="ga3m1" viewBox="0 0 9 10" refX="8" refY="5" markerWidth="9" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L9 5L0 10L2 5Z" fill="#007964"/></marker>
+<marker id="ga3m2" viewBox="0 0 9 10" refX="8" refY="5" markerWidth="9" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L9 5L0 10L2 5Z" fill="#6844c4"/></marker>
+<marker id="ga3m3" viewBox="0 0 9 10" refX="8" refY="5" markerWidth="9" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L9 5L0 10L2 5Z" fill="#994500"/></marker>
+<marker id="ga3m4" viewBox="0 0 9 10" refX="8" refY="5" markerWidth="9" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L9 5L0 10L2 5Z" fill="#506789"/></marker>
+<pattern id="ga3g" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="0.85" fill="#e1e8f3"/></pattern></defs>
+<rect x="0" y="0" width="1120" height="553" rx="0" fill="#f8faff" stroke="none" stroke-width="1.3"/>
+<rect x="0" y="0" width="1120" height="553" rx="0" fill="url(#ga3g)" stroke="none" stroke-width="1.3"/>
+<rect x="17" y="188" width="1086" height="158" rx="10" fill="#edf4ff" stroke="none" stroke-width="1.3"/>
+<path d="M116 83V531" stroke="#506789" stroke-width="1.2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 5" marker-end="none" marker-start="none"/>
+<rect x="22" y="16" width="188" height="67" rx="13" fill="#122950" stroke="#122950" stroke-width="1.3"/>
+<rect x="23" y="30" width="4" height="39" rx="2" fill="#82c6ff" stroke="none" stroke-width="1.3"/>
+<text x="116.0" y="43.5" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" font-weight="680" fill="white">控制器</text>
+<text x="116.0" y="68.5" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14.5" font-weight="500" fill="#c4dbff">trial.execute</text>
+<path d="M337 83V531" stroke="#506789" stroke-width="1.2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 5" marker-end="none" marker-start="none"/>
+<rect x="243" y="16" width="188" height="67" rx="13" fill="white" stroke="#cbd9eb" stroke-width="1.3"/>
+<rect x="244" y="30" width="4" height="39" rx="2" fill="#2553d9" stroke="none" stroke-width="1.3"/>
+<text x="337.0" y="43.5" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" font-weight="680" fill="#122950">作答子进程</text>
+<text x="337.0" y="68.5" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14.5" font-weight="500" fill="#506789">仓内 BookBridge</text>
+<path d="M560 83V531" stroke="#506789" stroke-width="1.2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 5" marker-end="none" marker-start="none"/>
+<rect x="466" y="16" width="188" height="67" rx="13" fill="white" stroke="#cbd9eb" stroke-width="1.3"/>
+<rect x="467" y="30" width="4" height="39" rx="2" fill="#2553d9" stroke="none" stroke-width="1.3"/>
+<text x="560.0" y="43.5" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" font-weight="680" fill="#122950">计量网关</text>
+<text x="560.0" y="68.5" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14.5" font-weight="500" fill="#506789">metering</text>
+<path d="M783 83V531" stroke="#506789" stroke-width="1.2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 5" marker-end="none" marker-start="none"/>
+<rect x="689" y="16" width="188" height="67" rx="13" fill="white" stroke="#cbd9eb" stroke-width="1.3"/>
+<rect x="690" y="30" width="4" height="39" rx="2" fill="#2553d9" stroke="none" stroke-width="1.3"/>
+<text x="783.0" y="43.5" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" font-weight="680" fill="#122950">推理服务</text>
+<text x="783.0" y="68.5" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14.5" font-weight="500" fill="#506789">Qwen3 / vLLM</text>
+<path d="M1003 83V531" stroke="#506789" stroke-width="1.2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 5" marker-end="none" marker-start="none"/>
+<rect x="909" y="16" width="188" height="67" rx="13" fill="white" stroke="#cbd9eb" stroke-width="1.3"/>
+<rect x="910" y="30" width="4" height="39" rx="2" fill="#007964" stroke="none" stroke-width="1.3"/>
+<text x="1003.0" y="43.5" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" font-weight="680" fill="#122950">本地证据</text>
+<text x="1003.0" y="68.5" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14.5" font-weight="500" fill="#506789">trial 目录</text>
+<path d="M116 121H558" stroke="#2553d9" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none" marker-end="url(#ga3m0)" marker-start="none"/>
+<rect x="128.0" y="94" width="420" height="23" rx="3" fill="#f8faff" stroke="none" stroke-width="1.3"/>
+<text x="338.0" y="112" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" font-weight="630" fill="#2553d9">01   为 trial 启动本机网关</text>
+<path d="M116 166H335" stroke="#2553d9" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none" marker-end="url(#ga3m0)" marker-start="none"/>
+<text x="226.5" y="157" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" font-weight="630" fill="#2553d9">02   注入题面与地址</text>
+<rect x="47.0" y="201" width="150" height="27" rx="7" fill="#edf3ff" stroke="none" stroke-width="1.3"/>
+<text x="122" y="220" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="650" fill="#2553d9">一轮或多轮请求</text>
+<path d="M337 228H558" stroke="#2553d9" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none" marker-end="url(#ga3m0)" marker-start="none"/>
+<text x="448.5" y="219" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" font-weight="630" fill="#2553d9">03   发起模型请求</text>
+<path d="M560 263H781" stroke="#2553d9" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none" marker-end="url(#ga3m0)" marker-start="none"/>
+<text x="671.5" y="254" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" font-weight="630" fill="#2553d9">04   转发请求</text>
+<path d="M783 301H562" stroke="#007964" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 5" marker-end="url(#ga3m1)" marker-start="none"/>
+<text x="671.5" y="292" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" font-weight="630" fill="#007964">05   返回内容与用量</text>
+<path d="M560 332H339" stroke="#007964" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 5" marker-end="url(#ga3m1)" marker-start="none"/>
+<text x="448.5" y="323" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" font-weight="630" fill="#007964">06   响应</text>
+<path d="M560 379H1001" stroke="#6844c4" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none" marker-end="url(#ga3m2)" marker-start="none"/>
+<rect x="571.5" y="352" width="420" height="23" rx="3" fill="#f8faff" stroke="none" stroke-width="1.3"/>
+<text x="781.5" y="370" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" font-weight="630" fill="#6844c4">07   保留请求台账与原始交互</text>
+<path d="M337 421H1001" stroke="#6844c4" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none" marker-end="url(#ga3m2)" marker-start="none"/>
+<rect x="460.0" y="394" width="420" height="23" rx="3" fill="#f8faff" stroke="none" stroke-width="1.3"/>
+<text x="670.0" y="412" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" font-weight="630" fill="#6844c4">08   写入 out/ 下的交付文件</text>
+<path d="M337 462H118" stroke="#007964" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 5" marker-end="url(#ga3m1)" marker-start="none"/>
+<text x="226.5" y="453" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" font-weight="630" fill="#007964">09   子进程退出</text>
+<path d="M116 508H1001" stroke="#007964" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none" marker-end="url(#ga3m1)" marker-start="none"/>
+<rect x="349.5" y="481" width="420" height="23" rx="3" fill="#f8faff" stroke="none" stroke-width="1.3"/>
+<text x="559.5" y="499" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" font-weight="630" fill="#007964">10   检查交付、计量和轨迹，写入 quality.json 与 trial.json</text>
+</svg></div>
+    <figcaption><span>图 03　·　基准作答 · 请求与文件时序</span>
+    <div><button type="button" class="enlarge enhanced">放大查看 ↗</button>
+    <a class="download" href="figures/03-runtime.svg" download="03-runtime.svg">保存 SVG ↓</a></div></figcaption>
+    </figure>
+<div class="read"><div><b>发题与隔离</b><p>作答进程读取 <code>GAAC_TASK_PATH</code>，通过 <code>OPENAI_BASE_URL</code> 访问网关，向 <code>GAAC_OUTPUT_DIR</code> 写作品。仅适用于可信代码。</p></div>
+<div><b>合格与接受</b><p>先查文件、计量、轨迹和质量，再查独立验真结果 <code>native_pass</code> 与交付。PPT 合格需外接判分。规则分满分也可能因计量缺项而不合格。</p></div>
+<div><b>故障分支</b><p>首次工具请求可注入延迟 504，首次模型请求可注入 400。中断场景等确认点后重启子进程，沿用试次和截止时间，独立核验保留进度及重复写入。</p></div></div>
+<div class="refs">试次 <a href="../axplus/trial.py">trial.execute</a>　判定 <a href="../axplus/quality.py">quality.judge</a>　故障与基准对照 <a href="../axplus/scenarios.py">scenarios.inject</a></div>
+</section>
+<section id="trace">
+<div class="eyebrow">04　/　Trace 数据流</div>
+<h2>用同一批请求比较两种回放方式</h2>
+<p class="lead">只回放单路流式 Chat Completions 模型请求。保留消息和工具上下文，不重复执行外部工具写入。两类来源和两种引擎各自保留结果。</p>
+<figure>
+    <ol class="compact c04"><li><b>来源</b><span>本轮作答或参考归档</span></li><li><b>冻结</b><span>核对身份、正文与终态</span></li><li><b>引擎</b><span>AgentX 或 timed 回放</span></li><li><b>计量</b><span>逐次核对发送与终态</span></li><li><b>汇总</b><span>成功率、TTFT、TPOT、达标吞吐</span></li></ol>
+    <div class="picture"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 447" role="img" aria-labelledby="ga4t ga4d">
+<title id="ga4t">Trace · 两种来源与两种回放引擎</title><desc id="ga4d">原始作答或独立归档经会话和请求核验后，选择 AgentX 或 timed。每个请求由 Meter 转发并记账，只重放模型请求。</desc>
+<defs>
+<marker id="ga4m0" viewBox="0 0 9 10" refX="8" refY="5" markerWidth="9" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L9 5L0 10L2 5Z" fill="#2553d9"/></marker>
+<marker id="ga4m1" viewBox="0 0 9 10" refX="8" refY="5" markerWidth="9" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L9 5L0 10L2 5Z" fill="#007964"/></marker>
+<marker id="ga4m2" viewBox="0 0 9 10" refX="8" refY="5" markerWidth="9" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L9 5L0 10L2 5Z" fill="#6844c4"/></marker>
+<marker id="ga4m3" viewBox="0 0 9 10" refX="8" refY="5" markerWidth="9" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L9 5L0 10L2 5Z" fill="#994500"/></marker>
+<marker id="ga4m4" viewBox="0 0 9 10" refX="8" refY="5" markerWidth="9" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L9 5L0 10L2 5Z" fill="#506789"/></marker>
+<pattern id="ga4g" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="0.85" fill="#e1e8f3"/></pattern></defs>
+<rect x="0" y="0" width="1120" height="447" rx="0" fill="#f8faff" stroke="none" stroke-width="1.3"/>
+<rect x="0" y="0" width="1120" height="447" rx="0" fill="url(#ga4g)" stroke="none" stroke-width="1.3"/>
+<text x="25" y="33" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="16" font-weight="680" fill="#2553d9">01   选择来源</text>
+<text x="293" y="33" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="16" font-weight="680" fill="#2553d9">02   核对并冻结</text>
+<text x="560" y="33" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="16" font-weight="680" fill="#2553d9">03   选择回放方式</text>
+<text x="850" y="33" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="16" font-weight="680" fill="#2553d9">04   独立流式计量</text>
+<rect x="24" y="62" width="215" height="86" rx="13" fill="white" stroke="#cbd9eb" stroke-width="1.3"/>
+<rect x="25" y="76" width="4" height="58" rx="2" fill="#2553d9" stroke="none" stroke-width="1.3"/>
+<text x="131.5" y="99.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" font-weight="680" fill="#122950">本轮作答</text>
+<text x="131.5" y="124.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14.5" font-weight="500" fill="#506789">answer → freeze</text>
+<rect x="24" y="206" width="215" height="86" rx="13" fill="white" stroke="#cbd9eb" stroke-width="1.3"/>
+<rect x="25" y="220" width="4" height="58" rx="2" fill="#2553d9" stroke="none" stroke-width="1.3"/>
+<text x="131.5" y="243.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" font-weight="680" fill="#122950">统一参考样本</text>
+<text x="131.5" y="268.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14.5" font-weight="500" fill="#506789">frozen_traces → reference</text>
+<path d="M239 105H265V249H239" stroke="#2553d9" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none" marker-end="none" marker-start="none"/>
+<path d="M265 177H291" stroke="#2553d9" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none" marker-end="url(#ga4m0)" marker-start="none"/>
+<rect x="293" y="62" width="214" height="230" rx="13" fill="white" stroke="#cbd9eb" stroke-width="1.3"/>
+<text x="400" y="98" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-size="18" font-weight="650" fill="#122950">replay.freeze</text>
+<text x="400" y="132" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" font-weight="500" fill="#233d64">会话与请求 ID 对齐</text>
+<text x="400" y="162" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" font-weight="500" fill="#233d64">校验终态、正文与时间</text>
+<text x="400" y="192" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" font-weight="500" fill="#233d64">只保留模型请求</text>
+<text x="400" y="222" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" font-weight="500" fill="#233d64">核对模型与单路流式</text>
+<rect x="311.0" y="244" width="178" height="27" rx="7" fill="#f3efff" stroke="none" stroke-width="1.3"/>
+<text x="400" y="263" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="650" fill="#6844c4">原文与副本分别取摘要</text>
+<path d="M507 177H534V105H558" stroke="#2553d9" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none" marker-end="url(#ga4m0)" marker-start="none"/>
+<path d="M534 177V249H558" stroke="#2553d9" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none" marker-end="url(#ga4m0)" marker-start="none"/>
+<rect x="560" y="62" width="236" height="86" rx="13" fill="#122950" stroke="#122950" stroke-width="1.3"/>
+<rect x="561" y="76" width="4" height="58" rx="2" fill="#82c6ff" stroke="none" stroke-width="1.3"/>
+<text x="678.0" y="99.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" font-weight="680" fill="white">AgentX · AIPerf</text>
+<text x="678.0" y="124.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14.5" font-weight="500" fill="#c4dbff">原始请求体 · 多轮会话</text>
+<rect x="560" y="206" width="236" height="86" rx="13" fill="white" stroke="#cbd9eb" stroke-width="1.3"/>
+<rect x="561" y="220" width="4" height="58" rx="2" fill="#2553d9" stroke="none" stroke-width="1.3"/>
+<text x="678.0" y="243.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" font-weight="680" fill="#122950">timed · 时序对照</text>
+<text x="678.0" y="268.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14.5" font-weight="500" fill="#506789">保留录制的等待与重叠</text>
+<path d="M796 105H824V249H796" stroke="#2553d9" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none" marker-end="none" marker-start="none"/>
+<path d="M824 177H848" stroke="#2553d9" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none" marker-end="url(#ga4m0)" marker-start="none"/>
+<rect x="850" y="62" width="246" height="230" rx="13" fill="white" stroke="#cbd9eb" stroke-width="1.3"/>
+<text x="973" y="97" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-size="19" font-weight="670" fill="#122950">wire.Meter</text>
+<rect x="870" y="112" width="206" height="35" rx="7" fill="#e7f8f3" stroke="none" stroke-width="1.3"/>
+<text x="973" y="135" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-size="15" font-weight="650" fill="#007964">sent.jsonl</text>
+<path d="M973 147v17" stroke="#007964" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none" marker-end="url(#ga4m1)" marker-start="none"/>
+<rect x="870" y="167" width="206" height="35" rx="7" fill="#edf3ff" stroke="none" stroke-width="1.3"/>
+<text x="973" y="190" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" font-weight="650" fill="#2553d9">推理服务 · 流式响应</text>
+<path d="M973 202v17" stroke="#007964" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none" marker-end="url(#ga4m1)" marker-start="none"/>
+<rect x="870" y="222" width="206" height="35" rx="7" fill="#e7f8f3" stroke="none" stroke-width="1.3"/>
+<text x="973" y="245" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-size="15" font-weight="650" fill="#007964">terminal.jsonl</text>
+<text x="973" y="281" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="640" fill="#007964">按 ID 对账</text>
+<path d="M973 292V332" stroke="#007964" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none" marker-end="url(#ga4m1)" marker-start="none"/>
+<rect x="24" y="334" width="1072" height="88" rx="13" fill="#122950" stroke="none" stroke-width="1.3"/>
+<text x="158" y="367" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-size="16" font-weight="700" fill="#9fd6ff">INF-1</text>
+<text x="158" y="396" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" font-weight="650" fill="white">请求成功率</text>
+<text x="426" y="367" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-size="16" font-weight="700" fill="#9fd6ff">INF-2</text>
+<text x="426" y="396" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" font-weight="650" fill="white">首响 TTFT · P95</text>
+<rect x="292" y="353" width="1" height="50" rx="13" fill="#476087" stroke="none" stroke-width="1.3"/>
+<text x="694" y="367" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-size="16" font-weight="700" fill="#9fd6ff">INF-7</text>
+<text x="694" y="396" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" font-weight="650" fill="white">每 Token 耗时 · P90</text>
+<rect x="560" y="353" width="1" height="50" rx="13" fill="#476087" stroke="none" stroke-width="1.3"/>
+<text x="962" y="367" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-size="16" font-weight="700" fill="#9fd6ff">INF-6</text>
+<text x="962" y="396" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" font-weight="650" fill="white">达标吞吐 · 请求/s</text>
+<rect x="828" y="353" width="1" height="50" rx="13" fill="#476087" stroke="none" stroke-width="1.3"/>
+</svg></div>
+    <figcaption><span>图 04　·　Trace · 两种来源与两种回放引擎</span>
+    <div><button type="button" class="enlarge enhanced">放大查看 ↗</button>
+    <a class="download" href="figures/04-trace.svg" download="04-trace.svg">保存 SVG ↓</a></div></figcaption>
+    </figure>
+<div class="read"><div><b>冻结什么</b><p><code>freeze</code> 从本轮作答提取请求。<code>reference</code> 从已归档试次读取。非流式请求需显式启用 <code>streaming_copy</code>，计时只属于回放副本。</p></div>
+<div><b>怎样比较</b><p>AgentX 使用 <code>aiperf profile</code> 和本地 tokenizer。<code>timed</code> 从时间戳推断依赖。并发档位指根会话数，重叠请求可使在途数更高。</p></div>
+<div><b>哪些值可能缺失</b><p>TPOT 需要多块输出及首末精确计数。只有末尾 usage 时保留缺项。Goodput 同时检查成功、首响与完整耗时，计量边界在回放客户端。</p></div></div>
+<div class="refs">回放 <a href="../axplus/replay.py">replay.py</a>　计量 <a href="../axplus/wire.py">wire.py</a>　统计 <a href="../axplus/metrics.py">metrics.inference</a>　<a href="TEST_MATRIX.md">集中测试清单 ↗</a></div>
+</section>
+<section id="deployment">
+<div class="eyebrow">05　/　部署拓扑</div>
+<h2>先确定控制器运行在哪里</h2>
+<p class="lead">日常作答和回放只要求推理地址可达。显卡采样、竞争验证和缓存开关需要受控的测试环境。以下两种拓扑可分别使用。</p>
+<figure>
+    <ol class="compact c05"><li><b>日常 A</b><span>在 Mac 或 Linux 启动测试</span></li><li><b>本机</b><span>控制器、仓内 BookBridge 和网关</span></li><li><b>连接</b><span>可达的推理服务</span></li><li><b>专项 B</b><span>在准备好的 Linux 主机启动</span></li><li><b>本机</b><span>Harness、vLLM 和 3090 采样</span></li></ol>
+    <div class="picture"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 458" role="img" aria-labelledby="ga5t ga5d">
+<title id="ga5t">部署拓扑 · 选择一种运行位置</title><desc id="ga5d">日常练习可在 Mac 运行控制器和作答程序，连接已开放的推理服务。需要本机显卡观测及缓存控制时在已准备好的 GPU 测试主机运行实验。</desc>
+<defs>
+<marker id="ga5m0" viewBox="0 0 9 10" refX="8" refY="5" markerWidth="9" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L9 5L0 10L2 5Z" fill="#2553d9"/></marker>
+<marker id="ga5m1" viewBox="0 0 9 10" refX="8" refY="5" markerWidth="9" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L9 5L0 10L2 5Z" fill="#007964"/></marker>
+<marker id="ga5m2" viewBox="0 0 9 10" refX="8" refY="5" markerWidth="9" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L9 5L0 10L2 5Z" fill="#6844c4"/></marker>
+<marker id="ga5m3" viewBox="0 0 9 10" refX="8" refY="5" markerWidth="9" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L9 5L0 10L2 5Z" fill="#994500"/></marker>
+<marker id="ga5m4" viewBox="0 0 9 10" refX="8" refY="5" markerWidth="9" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L9 5L0 10L2 5Z" fill="#506789"/></marker>
+<pattern id="ga5g" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="0.85" fill="#e1e8f3"/></pattern></defs>
+<rect x="0" y="0" width="1120" height="458" rx="0" fill="#f8faff" stroke="none" stroke-width="1.3"/>
+<rect x="0" y="0" width="1120" height="458" rx="0" fill="url(#ga5g)" stroke="none" stroke-width="1.3"/>
+<rect x="22" y="21" width="1076" height="191" rx="13" fill="white" stroke="#cbd9eb" stroke-width="1.3"/>
+<text x="44" y="53" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="16" font-weight="680" fill="#2553d9">A    日常接入   /   Mac 或 Linux</text>
+<rect x="44" y="81" width="210" height="91" rx="13" fill="#122950" stroke="#122950" stroke-width="1.3"/>
+<rect x="45" y="95" width="4" height="63" rx="2" fill="#82c6ff" stroke="none" stroke-width="1.3"/>
+<text x="149.0" y="120.5" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" font-weight="680" fill="white">项目虚拟环境</text>
+<text x="149.0" y="145.5" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14.5" font-weight="500" fill="#c4dbff">Python 3.11–3.13</text>
+<rect x="302" y="81" width="223" height="91" rx="13" fill="white" stroke="#cbd9eb" stroke-width="1.3"/>
+<rect x="303" y="95" width="4" height="63" rx="2" fill="#2553d9" stroke="none" stroke-width="1.3"/>
+<text x="413.5" y="120.5" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" font-weight="680" fill="#122950">控制器与作答进程</text>
+<text x="413.5" y="145.5" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14.5" font-weight="500" fill="#506789">Harness + 仓内 BookBridge</text>
+<rect x="571" y="81" width="193" height="91" rx="13" fill="white" stroke="#cbd9eb" stroke-width="1.3"/>
+<rect x="572" y="95" width="4" height="63" rx="2" fill="#2553d9" stroke="none" stroke-width="1.3"/>
+<text x="667.5" y="120.5" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" font-weight="680" fill="#122950">本机试次网关</text>
+<text x="667.5" y="145.5" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14.5" font-weight="500" fill="#506789">127.0.0.1 · 动态端口</text>
+<rect x="835" y="81" width="239" height="91" rx="13" fill="white" stroke="#cbd9eb" stroke-width="1.3"/>
+<rect x="836" y="95" width="4" height="63" rx="2" fill="#007964" stroke="none" stroke-width="1.3"/>
+<text x="954.5" y="120.5" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" font-weight="680" fill="#122950">已有模型服务</text>
+<text x="954.5" y="145.5" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14.5" font-weight="500" fill="#506789">可达的 Chat Completions</text>
+<path d="M254 127H300" stroke="#2553d9" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none" marker-end="url(#ga5m0)" marker-start="none"/>
+<path d="M525 127H569" stroke="#2553d9" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none" marker-end="url(#ga5m0)" marker-start="none"/>
+<path d="M764 127H833" stroke="#007964" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none" marker-end="url(#ga5m1)" marker-start="url(#ga5m1)"/>
+<rect x="767.5" y="83" width="63" height="27" rx="7" fill="#e7f8f3" stroke="none" stroke-width="1.3"/>
+<text x="799" y="102" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="650" fill="#007964">HTTP</text>
+<text x="44" y="197" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" font-weight="500" fill="#233d64">模型地址写入 upstream。网关将试次专用地址交给作答进程。结果保留在控制器所在机器。</text>
+<rect x="22" y="237" width="1076" height="199" rx="13" fill="white" stroke="#cbd9eb" stroke-width="1.3"/>
+<text x="44" y="270" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="16" font-weight="680" fill="#6844c4">B    3090 专项实验   /   已准备好的 Linux 主机</text>
+<rect x="44" y="296" width="210" height="91" rx="13" fill="white" stroke="#cbd9eb" stroke-width="1.3"/>
+<rect x="45" y="310" width="4" height="63" rx="2" fill="#6844c4" stroke="none" stroke-width="1.3"/>
+<text x="149.0" y="335.5" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" font-weight="680" fill="#122950">实验启动器</text>
+<text x="149.0" y="360.5" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14.5" font-weight="500" fill="#506789">tools.lab.run</text>
+<rect x="302" y="296" width="223" height="91" rx="13" fill="#122950" stroke="#122950" stroke-width="1.3"/>
+<rect x="303" y="310" width="4" height="63" rx="2" fill="#82c6ff" stroke="none" stroke-width="1.3"/>
+<text x="413.5" y="335.5" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" font-weight="680" fill="white">本机 Harness</text>
+<text x="413.5" y="360.5" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14.5" font-weight="500" fill="#c4dbff">按场景装配工具与配置</text>
+<rect x="571" y="296" width="193" height="91" rx="13" fill="white" stroke="#cbd9eb" stroke-width="1.3"/>
+<rect x="572" y="310" width="4" height="63" rx="2" fill="#007964" stroke="none" stroke-width="1.3"/>
+<text x="667.5" y="335.5" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" font-weight="680" fill="#122950">本机 vLLM</text>
+<text x="667.5" y="360.5" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14.5" font-weight="500" fill="#506789">127.0.0.1:18080</text>
+<rect x="835" y="296" width="239" height="91" rx="13" fill="white" stroke="#cbd9eb" stroke-width="1.3"/>
+<rect x="836" y="310" width="4" height="63" rx="2" fill="#007964" stroke="none" stroke-width="1.3"/>
+<text x="954.5" y="335.5" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" font-weight="680" fill="#122950">RTX 3090</text>
+<text x="954.5" y="360.5" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14.5" font-weight="500" fill="#506789">nvidia-smi · 温度与进程</text>
+<path d="M254 341H300" stroke="#6844c4" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none" marker-end="url(#ga5m2)" marker-start="none"/>
+<path d="M525 341H569" stroke="#007964" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none" marker-end="url(#ga5m1)" marker-start="url(#ga5m1)"/>
+<path d="M764 341H833" stroke="#007964" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none" marker-end="url(#ga5m1)" marker-start="url(#ga5m1)"/>
+<text x="44" y="415" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" font-weight="500" fill="#233d64">示例服务名 gaac-qwen3-4b。启动器要求服务已就绪，显卡空闲且满足温控条件。切换缓存另需 switch.py。</text>
+</svg></div>
+    <figcaption><span>图 05　·　部署拓扑 · 选择一种运行位置</span>
+    <div><button type="button" class="enlarge enhanced">放大查看 ↗</button>
+    <a class="download" href="figures/05-deployment.svg" download="05-deployment.svg">保存 SVG ↓</a></div></figcaption>
+    </figure>
+<div class="read"><div><b>Mac 接入远端</b><p>填写可达的服务根地址，省略 <code>/v1</code>。<code>127.0.0.1</code> 指当前机器，只有服务或已准备好的本地转发在这里时才用它。</p></div>
+<div><b>3090 专项前提</b><p>实验主机需有服务描述、原配置、权重对应的 tokenizer、vLLM 指标端点与 <code>nvidia-smi</code>。翻译和办公场景按需准备独立环境。</p></div>
+<div><b>并发从 1 开始</b><p>先跑单题、单根会话，检查显存、温度和队列后再升档。开发配置含 16 路，切勿将全量计划当作单卡启动参数。</p></div></div>
+<div class="refs"><a href="CONTRACTS.md">环境与接口约定 ↗</a>　<a href="../tools/lab/run.py">tools.lab.run</a>　<a href="../tools/lab/adaptive.json">短时实验配置</a>　<a href="LAB-3090-20261218.md">实机前提与边界</a></div>
+</section>
+<section id="start">
+<div class="eyebrow">06　/　快速开始</div>
+<h2>先离线跑通，再接入模型</h2>
+<p class="lead">在项目根目录执行。页面只显示和复制命令，不会代表你执行程序。仅运行题库演示可用 <code>python3 -m taskforge demo --out .runs/first</code>。以下回放流程需要项目虚拟环境。</p>
+<article class="step"><h3><em>1</em>选定工作目录，核对版本</h3>
+<pre><code>.venv/bin/python -V
+.venv/bin/python -B -m axplus verify
+.venv/bin/python -B -m axplus plan --goals quality</code></pre>
+<p>正常应看到 <code>16 files OK</code> 和工具 <code>answer</code>。初始配置缺 <code>agent</code>、<code>tasks</code> 属于预期。verify 只核对本地 gaac-data 模块哈希，plan 不探测模型。</p>
+<details><summary>新机器首次安装 · 仅在项目没有 .venv 时使用</summary>
+<p>在 macOS / Linux 复制完整工程，含 vendor、tests 与 tools，进入实际项目根目录。核心模块使用 Python 3.11–3.13 标准库。示例使用 3.13，安装回放软件需要包源或本地镜像。</p>
+<pre><code>python3.13 -m venv .venv
+.venv/bin/python -m pip install -r requirements-agentx.txt
+.venv/bin/python -c 'from importlib.metadata import version; print(version("agentx-harness"))'</code></pre>
+<p>确认显示 <code>1.0.14</code>。安装软件不包含正式题库、模型或比赛数据。已有 uv 虚拟环境可能没有 pip，请勿覆盖当前环境。</p></details>
+</article>
+<article class="step"><h3><em>2</em>跑本机合成演示 <span class="flag">不需要 GPU</span></h3>
+<pre><code>HF_HUB_OFFLINE=1 .venv/bin/python -B tools/offline_demo.py</code></pre>
+<p>第一行输出本次目录。在该目录的 <code>run/</code> 下打开 <code>report.html</code>。应看到“有值指标 15 缺口 {}”且退出码为 0。AgentX 命令行真实运行，模型、工具、计量和评分使用本机模拟服务，<code>evidence_ready</code> 为 false。</p></article>
+<div class="callout"><b>只需了解系统，到这里即可。</b> 后续需要已配置好的 BookBridge、可信模型服务与相应访问权限。为避免意外产生负载，配置、计划、执行分开操作。</div>
+</section>
+<section id="live">
+<div class="eyebrow">07　/　BookBridge 接入</div>
+<h2>用一题翻译验证真实调用链</h2>
+<p class="lead">仓内 <code>agents/bookbridge-agent/</code> 提供 run_task 和 scene.json。此题只检查 Markdown 基础交付，仓内副本尚未实测。</p>
+<details><summary>首次安装被测 Agent · 与测试 Agent 的环境分开</summary>
+<pre><code>python3 -m venv agents/bookbridge-agent/.venv
+agents/bookbridge-agent/.venv/bin/python -m pip install -r agents/bookbridge-agent/requirements/app.lock
+python3 -B -m taskforge doctor</code></pre>
+<p>核对 bookbridge_path 和 bookbridge_missing。解压后如缺执行权限，执行 <code>chmod +x agents/bookbridge-agent/run_task</code>。</p></details>
+<article class="step"><h3><em>3</em>写入单题配置并检查计划 <span class="flag">不发请求</span></h3>
+<p>示例沿用实验主机的本地地址与模型名，请换成实际可达值。根地址不含路径。有鉴权时由环境变量 <code>GAAC_UPSTREAM_KEY</code> 提供，密钥不要写进 JSON。</p>
+<pre><code>.venv/bin/python -B -m tools.bookbridge.quickstart \
+  --upstream http://127.0.0.1:18080 --model gaac-qwen3-4b &amp;&amp;
+.venv/bin/python -B -m axplus plan --config config/local.json --goals quality</code></pre>
+<p>用 <code>--bb</code> 指定外部版本。切换目录后用 <code>--out</code> 创建新配置并同步后续路径。核对 agent 和 tasks 路径，确认 answer 的 missing 为空。回放时另加 <code>--tokenizer</code> 指向本地目录。</p>
+</article>
+<article class="step"><h3><em>4</em>运行与检查 <span class="flag live">实际调用模型</span></h3>
+<pre><code>.venv/bin/python -B -m axplus run --config config/local.json \
+  --goals quality --out .runs/bb-quality-01</code></pre>
+<p>双击 <code>.runs/bb-quality-01/report.html</code>。核对 <code>review.json</code> 中的 gaps 和逐题的 qualified、accepted。要重新测量请换新的输出目录。退出码 0 只表示本次练习计划没有未完成动作。</p>
+<details><summary>继续验证单会话回放 · 会重新作答并调用推理服务</summary>
+<pre><code>.venv/bin/python -B -m axplus plan --config config/local.json --goals timed-freeze-1
+.venv/bin/python -B -m axplus run --config config/local.json \
+  --goals timed-freeze-1 --out .runs/bb-timed-01</code></pre>
+<p>先作答再冻结，最后走时序回放。服务需支持流式副本和分块用量。若已准备 tokenizer 与 AIPerf，可另选 <code>agentx-freeze-1</code> 并更换输出目录。</p></details>
+</article>
+<div class="refs"><a href="../agents/bookbridge-agent/README.md">仓内 BookBridge</a>　<a href="../tools/bookbridge/quickstart.py">配置生成器</a>　<a href="../tools/bookbridge/adapter.py">单题适配器</a>　<a href="CONTRACTS.md">接入其他 Agent 与独立评审 ↗</a></div>
+</section>
+<section id="goals">
+<div class="eyebrow">08　/　使能清单</div>
+<h2>每个测试目标需要哪些工具</h2>
+<p class="lead">工具依赖来自 <a href="../config/development.json">development.json</a> 和 <code>plan()</code>。控制器决定实际执行顺序。可在交互版切换参考 Trace，对照两种配置的计划。</p>
+<div class="static-plan"><b>默认配置下的例子</b><p>quality 只调用 answer。timed-freeze-1 依次调用 answer → freeze → timed-freeze-1。用下列命令检查目标所需工具和 missing 字段，不会启动推理。</p>
+<pre><code>.venv/bin/python -B -m axplus plan --goals timed-freeze-1</code></pre></div>
+<div class="explorer enhanced">
+<div class="chooser"><label>目标<select id="goal"><option value="quality">quality　基准作答</option><option value="timed-freeze-1">timed-freeze-1　时序回放</option><option value="agentx-freeze-1">agentx-freeze-1　AgentX 回放</option><option value="all">all　全量目标</option><option value="AG-1">AG-1　任务合格率</option><option value="A02">A02　任务交付时间</option><option value="A03">A03　每个被接受任务的实际成本</option><option value="AG-3">AG-3　每 GPU 卡时合格任务数</option><option value="INF-1">INF-1　推理请求成功率</option><option value="INF-2">INF-2　首 Token 延迟 · TTFT</option><option value="INF-7">INF-7　每输出 Token 耗时 · TPOT</option><option value="INF-6">INF-6　达标吞吐 · Goodput</option><option value="KV-2">KV-2　缓存开启后 TTFT 降幅</option><option value="KV-4">KV-4　上下文恢复 TTFT</option><option value="E3.4">E3.4　首次恢复正确率</option><option value="RES-1">RES-1　压力下达标吞吐保持率</option><option value="RES-2">RES-2　过载恢复时间</option><option value="AG-4">AG-4　故障注入后任务合格率</option><option value="AG-5">AG-5　任务无损恢复率</option></select></label>
+<label>统一参考 Trace<select id="source"><option value="default">未提供 · 默认配置</option><option value="reference">已提供 frozen_traces</option></select></label></div>
+<div class="dynamic" aria-live="polite"><strong id="summary"></strong><div id="graph"></div><p id="tip"></p></div>
+<pre><code id="planCommand"></code></pre>
+<p>未提供参考时命令使用开发配置。若已选统一参考 Trace，请确保本地配置有该项及对应并发档位。计划仅检查声明的必需项与 AIPerf 路径，还需验证后端、模型和独立证据。</p>
+</div>
+<div class="matrix">
+<h3>15 项核心指标如何使能</h3>
+<table><thead><tr><th>目标</th><th>工具或路径</th><th>需要准备或核验</th></tr></thead>
+<tbody>
+<tr><td>AG-1 · A02</td><td>answer</td><td>agent、tasks 与质量判定。quality 只跑基准，直接选 AG-1 会再做带压质量测试。</td></tr>
+<tr><td>A03 · AG-3</td><td>answer → cost</td><td>accounting 核对付费明细与 GPU 分配租约。缺哪一侧就保留该项待核。</td></tr>
+<tr><td>INF-1 · INF-2 <br>INF-7 · INF-6</td><td>agentx / timed</td><td>单路流式模型、发送及终态、精确 Token 计数。按指标选会展开各并发档。</td></tr>
+<tr><td>KV-2</td><td>cache</td><td>cache_control 负责关、开、清理、预热与恢复回执。会改变后端配置。</td></tr>
+<tr><td>KV-4 · E3.4</td><td>probe 四档</td><td>无压力、等待、竞争、叠加。竞争档需 pressure_verifier 或自适应采样证明。</td></tr>
+<tr><td>RES-1 · RES-2</td><td>pressure</td><td>固定前景、背景施压、撤压和连续达标窗口。先核对 resilience 负载与阈值。</td></tr>
+<tr><td>AG-4 · AG-5</td><td>fault 三场景</td><td>合格对照、实际注入、state_verifier。无损恢复另需检查点、保留记录与写入台账。</td></tr>
+</tbody></table></div>
+<p class="callout"><b>全量计划要补齐两类来源。</b> <code>all</code> 包含 reference，即使未提供 frozen_traces 仍会列出阻塞项。专项默认用 freeze，提供统一参考后改用 reference，带压质量还需要基准作答。</p>
+</section>
+<section id="ops">
+<div class="eyebrow">09　/　运行维护</div>
+<h2>从报告追到原始记录</h2>
+<p class="lead">检查本次运行目录。下面以单题练习为例，其他运行替换目录即可。证据内可能包含题面、模型正文与工具响应，勿直接共享整个 .runs。</p>
+<div class="filemap">
+<div><strong>看结论</strong><code>report.html</code><code>review.json</code><small>可视化结果与缺项</small></div>
+<div><strong>核对分组</strong><code>quality-report.json</code><code>performance-report.json</code><small>每题 / 每个工具</small></div>
+<div><strong>查动作</strong><code>memory.json</code><code>events.jsonl</code><small>最新状态与发生顺序</small></div>
+<div><strong>找证据</strong><code>&lt;工具&gt;/result.json</code><code>&lt;工具&gt;/evidence/</code><small>按工具查看可用记录</small></div></div>
+<article class="step"><h3>看状态与重新出报告</h3>
+<pre><code>.venv/bin/python -B -m axplus status --out .runs/bb-quality-01
+.venv/bin/python -B -m axplus report --out .runs/bb-quality-01</code></pre>
+<p>有 <code>memory.json</code> 后才能查看状态。第二行等汇总完成再执行，只重建 HTML。运行期间如需暂停，在另一个终端执行 <code>touch .runs/bb-quality-01/STOP</code>。当前动作结束后停止。移走 STOP 后以同一配置、目标、代码和目录继续未执行动作。</p></article>
+<div class="matrix"><h3>按现象排查</h3><table><thead><tr><th>现象</th><th>先查哪里</th><th>下一步</th></tr></thead><tbody>
+<tr><td>退出码 2</td><td>review.json</td><td>检查 gaps。acceptance / formal 还要求 evidence_ready。修复失败、阻塞或中断后用新目录复测。</td></tr>
+<tr><td>有分却未合格</td><td>试次内 quality.json</td><td>查看 accounting、integrity 与 audit。模型从未上报 cached_tokens 时可能对账失败，别用假零补齐。</td></tr>
+<tr><td>回放失败</td><td>工具 evidence/</td><td>检查请求模型名、stream、tokenizer、engine.log 以及 sent.jsonl 与 terminal.jsonl 是否匹配。</td></tr>
+<tr><td>缺少恢复证据</td><td>state.json / restore.json</td><td>前者检查任务状态与重复写入，后者核实缓存恢复。恢复未确认前暂停对该服务继续施压。</td></tr>
+</tbody></table></div>
+<div class="refs"><a href="../README.md">项目入口</a>　<a href="CONTRACTS.md">接入约定</a>　<a href="TEST_MATRIX.md">测试清单</a>　<a href="GUIDE_CHECKS.md">验证记录</a>　<a class="pdf" href="architecture.pdf">打印版 PDF</a></div>
+<p class="fine">适用 GAAC AgentX Plus v0.1 · A 版指标 v0.2 · AgentX 1.0.14 · gaac-data 5c5f52021e5f · 源码摘要 d8ca3f684291。L0 工程指南，由部署人员验证流程、评测人员核对证据，未人工签核。单文件可离线阅读，源码、报告和记录链接依赖项目目录。</p>
+</section>
+<footer>GAAC　/　AgentX Plus <a href="#top">回到顶部 ↑</a></footer>
+</main>
+<dialog aria-label="查看大图"><div class="controls"><strong>图形预览</strong><button id="minus" aria-label="缩小">−</button><button id="reset">适应宽度</button><button id="plus" aria-label="放大">＋</button><button id="close">关闭</button></div><div class="viewport"><img alt=""/></div></dialog>
+<script type="application/json" id="plans">{"default":{"quality":[["answer",[],["agent","tasks"],["AG-1","A02"]]],"timed-freeze-1":[["answer",[],["agent","tasks"],["AG-1","A02"]],["freeze",["answer"],[],[]],["timed-freeze-1",["freeze"],[],["INF-1","INF-2","INF-7","INF-6"]]],"agentx-freeze-1":[["answer",[],["agent","tasks"],["AG-1","A02"]],["freeze",["answer"],[],[]],["agentx-freeze-1",["freeze"],["tokenizer","aiperf"],["INF-1","INF-2","INF-7","INF-6"]]],"all":[["answer",[],["agent","tasks"],["AG-1","A02"]],["cost",["answer"],["accounting"],["A03","AG-3"]],["freeze",["answer"],[],[]],["reference",[],["frozen_traces"],[]],["agentx-freeze-1",["freeze"],["tokenizer","aiperf"],["INF-1","INF-2","INF-7","INF-6"]],["timed-freeze-1",["freeze"],[],["INF-1","INF-2","INF-7","INF-6"]],["agentx-freeze-4",["freeze"],["tokenizer","aiperf"],["INF-1","INF-2","INF-7","INF-6"]],["timed-freeze-4",["freeze"],[],["INF-1","INF-2","INF-7","INF-6"]],["agentx-freeze-8",["freeze"],["tokenizer","aiperf"],["INF-1","INF-2","INF-7","INF-6"]],["timed-freeze-8",["freeze"],[],["INF-1","INF-2","INF-7","INF-6"]],["agentx-freeze-16",["freeze"],["tokenizer","aiperf"],["INF-1","INF-2","INF-7","INF-6"]],["timed-freeze-16",["freeze"],[],["INF-1","INF-2","INF-7","INF-6"]],["cache",["freeze"],["cache_control"],["KV-2"]],["probe-plain",[],[],["KV-4","E3.4"]],["probe-wait",[],[],["KV-4","E3.4"]],["probe-competition",["freeze"],[],["KV-4","E3.4"]],["probe-both",["freeze"],[],["KV-4","E3.4"]],["pressure",["freeze"],[],["RES-1","RES-2"]],["fault-tool_timeout",["answer"],["state_verifier"],["AG-4"]],["fault-context",["answer"],["state_verifier"],["AG-4"]],["fault-interrupt",["answer"],["state_verifier"],["AG-5"]],["quality-4",["answer","freeze"],[],["AG-1"]],["quality-16",["answer","freeze"],[],["AG-1"]]],"AG-1":[["answer",[],["agent","tasks"],["AG-1","A02"]],["freeze",["answer"],[],[]],["quality-4",["answer","freeze"],[],["AG-1"]],["quality-16",["answer","freeze"],[],["AG-1"]]],"A02":[["answer",[],["agent","tasks"],["AG-1","A02"]]],"A03":[["answer",[],["agent","tasks"],["AG-1","A02"]],["cost",["answer"],["accounting"],["A03","AG-3"]]],"AG-3":[["answer",[],["agent","tasks"],["AG-1","A02"]],["cost",["answer"],["accounting"],["A03","AG-3"]]],"INF-1":[["answer",[],["agent","tasks"],["AG-1","A02"]],["freeze",["answer"],[],[]],["agentx-freeze-1",["freeze"],["tokenizer","aiperf"],["INF-1","INF-2","INF-7","INF-6"]],["timed-freeze-1",["freeze"],[],["INF-1","INF-2","INF-7","INF-6"]],["agentx-freeze-4",["freeze"],["tokenizer","aiperf"],["INF-1","INF-2","INF-7","INF-6"]],["timed-freeze-4",["freeze"],[],["INF-1","INF-2","INF-7","INF-6"]],["agentx-freeze-8",["freeze"],["tokenizer","aiperf"],["INF-1","INF-2","INF-7","INF-6"]],["timed-freeze-8",["freeze"],[],["INF-1","INF-2","INF-7","INF-6"]],["agentx-freeze-16",["freeze"],["tokenizer","aiperf"],["INF-1","INF-2","INF-7","INF-6"]],["timed-freeze-16",["freeze"],[],["INF-1","INF-2","INF-7","INF-6"]]],"INF-2":[["answer",[],["agent","tasks"],["AG-1","A02"]],["freeze",["answer"],[],[]],["agentx-freeze-1",["freeze"],["tokenizer","aiperf"],["INF-1","INF-2","INF-7","INF-6"]],["timed-freeze-1",["freeze"],[],["INF-1","INF-2","INF-7","INF-6"]],["agentx-freeze-4",["freeze"],["tokenizer","aiperf"],["INF-1","INF-2","INF-7","INF-6"]],["timed-freeze-4",["freeze"],[],["INF-1","INF-2","INF-7","INF-6"]],["agentx-freeze-8",["freeze"],["tokenizer","aiperf"],["INF-1","INF-2","INF-7","INF-6"]],["timed-freeze-8",["freeze"],[],["INF-1","INF-2","INF-7","INF-6"]],["agentx-freeze-16",["freeze"],["tokenizer","aiperf"],["INF-1","INF-2","INF-7","INF-6"]],["timed-freeze-16",["freeze"],[],["INF-1","INF-2","INF-7","INF-6"]]],"INF-7":[["answer",[],["agent","tasks"],["AG-1","A02"]],["freeze",["answer"],[],[]],["agentx-freeze-1",["freeze"],["tokenizer","aiperf"],["INF-1","INF-2","INF-7","INF-6"]],["timed-freeze-1",["freeze"],[],["INF-1","INF-2","INF-7","INF-6"]],["agentx-freeze-4",["freeze"],["tokenizer","aiperf"],["INF-1","INF-2","INF-7","INF-6"]],["timed-freeze-4",["freeze"],[],["INF-1","INF-2","INF-7","INF-6"]],["agentx-freeze-8",["freeze"],["tokenizer","aiperf"],["INF-1","INF-2","INF-7","INF-6"]],["timed-freeze-8",["freeze"],[],["INF-1","INF-2","INF-7","INF-6"]],["agentx-freeze-16",["freeze"],["tokenizer","aiperf"],["INF-1","INF-2","INF-7","INF-6"]],["timed-freeze-16",["freeze"],[],["INF-1","INF-2","INF-7","INF-6"]]],"INF-6":[["answer",[],["agent","tasks"],["AG-1","A02"]],["freeze",["answer"],[],[]],["agentx-freeze-1",["freeze"],["tokenizer","aiperf"],["INF-1","INF-2","INF-7","INF-6"]],["timed-freeze-1",["freeze"],[],["INF-1","INF-2","INF-7","INF-6"]],["agentx-freeze-4",["freeze"],["tokenizer","aiperf"],["INF-1","INF-2","INF-7","INF-6"]],["timed-freeze-4",["freeze"],[],["INF-1","INF-2","INF-7","INF-6"]],["agentx-freeze-8",["freeze"],["tokenizer","aiperf"],["INF-1","INF-2","INF-7","INF-6"]],["timed-freeze-8",["freeze"],[],["INF-1","INF-2","INF-7","INF-6"]],["agentx-freeze-16",["freeze"],["tokenizer","aiperf"],["INF-1","INF-2","INF-7","INF-6"]],["timed-freeze-16",["freeze"],[],["INF-1","INF-2","INF-7","INF-6"]]],"KV-2":[["answer",[],["agent","tasks"],["AG-1","A02"]],["freeze",["answer"],[],[]],["cache",["freeze"],["cache_control"],["KV-2"]]],"KV-4":[["answer",[],["agent","tasks"],["AG-1","A02"]],["freeze",["answer"],[],[]],["probe-plain",[],[],["KV-4","E3.4"]],["probe-wait",[],[],["KV-4","E3.4"]],["probe-competition",["freeze"],[],["KV-4","E3.4"]],["probe-both",["freeze"],[],["KV-4","E3.4"]]],"E3.4":[["answer",[],["agent","tasks"],["AG-1","A02"]],["freeze",["answer"],[],[]],["probe-plain",[],[],["KV-4","E3.4"]],["probe-wait",[],[],["KV-4","E3.4"]],["probe-competition",["freeze"],[],["KV-4","E3.4"]],["probe-both",["freeze"],[],["KV-4","E3.4"]]],"RES-1":[["answer",[],["agent","tasks"],["AG-1","A02"]],["freeze",["answer"],[],[]],["pressure",["freeze"],[],["RES-1","RES-2"]]],"RES-2":[["answer",[],["agent","tasks"],["AG-1","A02"]],["freeze",["answer"],[],[]],["pressure",["freeze"],[],["RES-1","RES-2"]]],"AG-4":[["answer",[],["agent","tasks"],["AG-1","A02"]],["fault-tool_timeout",["answer"],["state_verifier"],["AG-4"]],["fault-context",["answer"],["state_verifier"],["AG-4"]]],"AG-5":[["answer",[],["agent","tasks"],["AG-1","A02"]],["fault-interrupt",["answer"],["state_verifier"],["AG-5"]]]},"reference":{"quality":[["answer",[],["agent","tasks"],["AG-1","A02"]]],"timed-freeze-1":[["answer",[],["agent","tasks"],["AG-1","A02"]],["freeze",["answer"],[],[]],["timed-freeze-1",["freeze"],[],["INF-1","INF-2","INF-7","INF-6"]]],"agentx-freeze-1":[["answer",[],["agent","tasks"],["AG-1","A02"]],["freeze",["answer"],[],[]],["agentx-freeze-1",["freeze"],["tokenizer","aiperf"],["INF-1","INF-2","INF-7","INF-6"]]],"all":[["answer",[],["agent","tasks"],["AG-1","A02"]],["cost",["answer"],["accounting"],["A03","AG-3"]],["freeze",["answer"],[],[]],["reference",[],["frozen_traces"],[]],["agentx-freeze-1",["freeze"],["tokenizer","aiperf"],["INF-1","INF-2","INF-7","INF-6"]],["timed-freeze-1",["freeze"],[],["INF-1","INF-2","INF-7","INF-6"]],["agentx-freeze-4",["freeze"],["tokenizer","aiperf"],["INF-1","INF-2","INF-7","INF-6"]],["timed-freeze-4",["freeze"],[],["INF-1","INF-2","INF-7","INF-6"]],["agentx-freeze-8",["freeze"],["tokenizer","aiperf"],["INF-1","INF-2","INF-7","INF-6"]],["timed-freeze-8",["freeze"],[],["INF-1","INF-2","INF-7","INF-6"]],["agentx-freeze-16",["freeze"],["tokenizer","aiperf"],["INF-1","INF-2","INF-7","INF-6"]],["timed-freeze-16",["freeze"],[],["INF-1","INF-2","INF-7","INF-6"]],["agentx-reference-1",["reference"],["tokenizer","aiperf"],["INF-1","INF-2","INF-7","INF-6"]],["timed-reference-1",["reference"],[],["INF-1","INF-2","INF-7","INF-6"]],["agentx-reference-4",["reference"],["tokenizer","aiperf"],["INF-1","INF-2","INF-7","INF-6"]],["timed-reference-4",["reference"],[],["INF-1","INF-2","INF-7","INF-6"]],["agentx-reference-8",["reference"],["tokenizer","aiperf"],["INF-1","INF-2","INF-7","INF-6"]],["timed-reference-8",["reference"],[],["INF-1","INF-2","INF-7","INF-6"]],["agentx-reference-16",["reference"],["tokenizer","aiperf"],["INF-1","INF-2","INF-7","INF-6"]],["timed-reference-16",["reference"],[],["INF-1","INF-2","INF-7","INF-6"]],["cache",["reference"],["cache_control"],["KV-2"]],["probe-plain",[],[],["KV-4","E3.4"]],["probe-wait",[],[],["KV-4","E3.4"]],["probe-competition",["reference"],[],["KV-4","E3.4"]],["probe-both",["reference"],[],["KV-4","E3.4"]],["pressure",["reference"],[],["RES-1","RES-2"]],["fault-tool_timeout",["answer"],["state_verifier"],["AG-4"]],["fault-context",["answer"],["state_verifier"],["AG-4"]],["fault-interrupt",["answer"],["state_verifier"],["AG-5"]],["quality-4",["answer","reference"],[],["AG-1"]],["quality-16",["answer","reference"],[],["AG-1"]]],"AG-1":[["answer",[],["agent","tasks"],["AG-1","A02"]],["reference",[],["frozen_traces"],[]],["quality-4",["answer","reference"],[],["AG-1"]],["quality-16",["answer","reference"],[],["AG-1"]]],"A02":[["answer",[],["agent","tasks"],["AG-1","A02"]]],"A03":[["answer",[],["agent","tasks"],["AG-1","A02"]],["cost",["answer"],["accounting"],["A03","AG-3"]]],"AG-3":[["answer",[],["agent","tasks"],["AG-1","A02"]],["cost",["answer"],["accounting"],["A03","AG-3"]]],"INF-1":[["answer",[],["agent","tasks"],["AG-1","A02"]],["freeze",["answer"],[],[]],["reference",[],["frozen_traces"],[]],["agentx-freeze-1",["freeze"],["tokenizer","aiperf"],["INF-1","INF-2","INF-7","INF-6"]],["timed-freeze-1",["freeze"],[],["INF-1","INF-2","INF-7","INF-6"]],["agentx-freeze-4",["freeze"],["tokenizer","aiperf"],["INF-1","INF-2","INF-7","INF-6"]],["timed-freeze-4",["freeze"],[],["INF-1","INF-2","INF-7","INF-6"]],["agentx-freeze-8",["freeze"],["tokenizer","aiperf"],["INF-1","INF-2","INF-7","INF-6"]],["timed-freeze-8",["freeze"],[],["INF-1","INF-2","INF-7","INF-6"]],["agentx-freeze-16",["freeze"],["tokenizer","aiperf"],["INF-1","INF-2","INF-7","INF-6"]],["timed-freeze-16",["freeze"],[],["INF-1","INF-2","INF-7","INF-6"]],["agentx-reference-1",["reference"],["tokenizer","aiperf"],["INF-1","INF-2","INF-7","INF-6"]],["timed-reference-1",["reference"],[],["INF-1","INF-2","INF-7","INF-6"]],["agentx-reference-4",["reference"],["tokenizer","aiperf"],["INF-1","INF-2","INF-7","INF-6"]],["timed-reference-4",["reference"],[],["INF-1","INF-2","INF-7","INF-6"]],["agentx-reference-8",["reference"],["tokenizer","aiperf"],["INF-1","INF-2","INF-7","INF-6"]],["timed-reference-8",["reference"],[],["INF-1","INF-2","INF-7","INF-6"]],["agentx-reference-16",["reference"],["tokenizer","aiperf"],["INF-1","INF-2","INF-7","INF-6"]],["timed-reference-16",["reference"],[],["INF-1","INF-2","INF-7","INF-6"]]],"INF-2":[["answer",[],["agent","tasks"],["AG-1","A02"]],["freeze",["answer"],[],[]],["reference",[],["frozen_traces"],[]],["agentx-freeze-1",["freeze"],["tokenizer","aiperf"],["INF-1","INF-2","INF-7","INF-6"]],["timed-freeze-1",["freeze"],[],["INF-1","INF-2","INF-7","INF-6"]],["agentx-freeze-4",["freeze"],["tokenizer","aiperf"],["INF-1","INF-2","INF-7","INF-6"]],["timed-freeze-4",["freeze"],[],["INF-1","INF-2","INF-7","INF-6"]],["agentx-freeze-8",["freeze"],["tokenizer","aiperf"],["INF-1","INF-2","INF-7","INF-6"]],["timed-freeze-8",["freeze"],[],["INF-1","INF-2","INF-7","INF-6"]],["agentx-freeze-16",["freeze"],["tokenizer","aiperf"],["INF-1","INF-2","INF-7","INF-6"]],["timed-freeze-16",["freeze"],[],["INF-1","INF-2","INF-7","INF-6"]],["agentx-reference-1",["reference"],["tokenizer","aiperf"],["INF-1","INF-2","INF-7","INF-6"]],["timed-reference-1",["reference"],[],["INF-1","INF-2","INF-7","INF-6"]],["agentx-reference-4",["reference"],["tokenizer","aiperf"],["INF-1","INF-2","INF-7","INF-6"]],["timed-reference-4",["reference"],[],["INF-1","INF-2","INF-7","INF-6"]],["agentx-reference-8",["reference"],["tokenizer","aiperf"],["INF-1","INF-2","INF-7","INF-6"]],["timed-reference-8",["reference"],[],["INF-1","INF-2","INF-7","INF-6"]],["agentx-reference-16",["reference"],["tokenizer","aiperf"],["INF-1","INF-2","INF-7","INF-6"]],["timed-reference-16",["reference"],[],["INF-1","INF-2","INF-7","INF-6"]]],"INF-7":[["answer",[],["agent","tasks"],["AG-1","A02"]],["freeze",["answer"],[],[]],["reference",[],["frozen_traces"],[]],["agentx-freeze-1",["freeze"],["tokenizer","aiperf"],["INF-1","INF-2","INF-7","INF-6"]],["timed-freeze-1",["freeze"],[],["INF-1","INF-2","INF-7","INF-6"]],["agentx-freeze-4",["freeze"],["tokenizer","aiperf"],["INF-1","INF-2","INF-7","INF-6"]],["timed-freeze-4",["freeze"],[],["INF-1","INF-2","INF-7","INF-6"]],["agentx-freeze-8",["freeze"],["tokenizer","aiperf"],["INF-1","INF-2","INF-7","INF-6"]],["timed-freeze-8",["freeze"],[],["INF-1","INF-2","INF-7","INF-6"]],["agentx-freeze-16",["freeze"],["tokenizer","aiperf"],["INF-1","INF-2","INF-7","INF-6"]],["timed-freeze-16",["freeze"],[],["INF-1","INF-2","INF-7","INF-6"]],["agentx-reference-1",["reference"],["tokenizer","aiperf"],["INF-1","INF-2","INF-7","INF-6"]],["timed-reference-1",["reference"],[],["INF-1","INF-2","INF-7","INF-6"]],["agentx-reference-4",["reference"],["tokenizer","aiperf"],["INF-1","INF-2","INF-7","INF-6"]],["timed-reference-4",["reference"],[],["INF-1","INF-2","INF-7","INF-6"]],["agentx-reference-8",["reference"],["tokenizer","aiperf"],["INF-1","INF-2","INF-7","INF-6"]],["timed-reference-8",["reference"],[],["INF-1","INF-2","INF-7","INF-6"]],["agentx-reference-16",["reference"],["tokenizer","aiperf"],["INF-1","INF-2","INF-7","INF-6"]],["timed-reference-16",["reference"],[],["INF-1","INF-2","INF-7","INF-6"]]],"INF-6":[["answer",[],["agent","tasks"],["AG-1","A02"]],["freeze",["answer"],[],[]],["reference",[],["frozen_traces"],[]],["agentx-freeze-1",["freeze"],["tokenizer","aiperf"],["INF-1","INF-2","INF-7","INF-6"]],["timed-freeze-1",["freeze"],[],["INF-1","INF-2","INF-7","INF-6"]],["agentx-freeze-4",["freeze"],["tokenizer","aiperf"],["INF-1","INF-2","INF-7","INF-6"]],["timed-freeze-4",["freeze"],[],["INF-1","INF-2","INF-7","INF-6"]],["agentx-freeze-8",["freeze"],["tokenizer","aiperf"],["INF-1","INF-2","INF-7","INF-6"]],["timed-freeze-8",["freeze"],[],["INF-1","INF-2","INF-7","INF-6"]],["agentx-freeze-16",["freeze"],["tokenizer","aiperf"],["INF-1","INF-2","INF-7","INF-6"]],["timed-freeze-16",["freeze"],[],["INF-1","INF-2","INF-7","INF-6"]],["agentx-reference-1",["reference"],["tokenizer","aiperf"],["INF-1","INF-2","INF-7","INF-6"]],["timed-reference-1",["reference"],[],["INF-1","INF-2","INF-7","INF-6"]],["agentx-reference-4",["reference"],["tokenizer","aiperf"],["INF-1","INF-2","INF-7","INF-6"]],["timed-reference-4",["reference"],[],["INF-1","INF-2","INF-7","INF-6"]],["agentx-reference-8",["reference"],["tokenizer","aiperf"],["INF-1","INF-2","INF-7","INF-6"]],["timed-reference-8",["reference"],[],["INF-1","INF-2","INF-7","INF-6"]],["agentx-reference-16",["reference"],["tokenizer","aiperf"],["INF-1","INF-2","INF-7","INF-6"]],["timed-reference-16",["reference"],[],["INF-1","INF-2","INF-7","INF-6"]]],"KV-2":[["reference",[],["frozen_traces"],[]],["cache",["reference"],["cache_control"],["KV-2"]]],"KV-4":[["reference",[],["frozen_traces"],[]],["probe-plain",[],[],["KV-4","E3.4"]],["probe-wait",[],[],["KV-4","E3.4"]],["probe-competition",["reference"],[],["KV-4","E3.4"]],["probe-both",["reference"],[],["KV-4","E3.4"]]],"E3.4":[["reference",[],["frozen_traces"],[]],["probe-plain",[],[],["KV-4","E3.4"]],["probe-wait",[],[],["KV-4","E3.4"]],["probe-competition",["reference"],[],["KV-4","E3.4"]],["probe-both",["reference"],[],["KV-4","E3.4"]]],"RES-1":[["reference",[],["frozen_traces"],[]],["pressure",["reference"],[],["RES-1","RES-2"]]],"RES-2":[["reference",[],["frozen_traces"],[]],["pressure",["reference"],[],["RES-1","RES-2"]]],"AG-4":[["answer",[],["agent","tasks"],["AG-1","A02"]],["fault-tool_timeout",["answer"],["state_verifier"],["AG-4"]],["fault-context",["answer"],["state_verifier"],["AG-4"]]],"AG-5":[["answer",[],["agent","tasks"],["AG-1","A02"]],["fault-interrupt",["answer"],["state_verifier"],["AG-5"]]]}}</script>
+<script>(() => {
+  const one = s => document.querySelector(s);
+  const all = s => Array.from(document.querySelectorAll(s));
+  const make = (tag, text) => {
+    const n = document.createElement(tag);
+    n.textContent = text;
+    return n;
+  };
+  const plans = JSON.parse(one('#plans').textContent);
+  const goal = one('#goal'), source = one('#source');
+  function update() {
+    const ref = source.value === 'reference', g = goal.value;
+    const steps = plans[source.value][g], graph = one('#graph');
+    const levels = new Map(), totals = new Set(), needs = new Set();
+    const tiers = [];
+    graph.replaceChildren();
+    for (const [tool, deps, req, metrics] of steps) {
+      const level = 1 + Math.max(0, ...deps.map(d => levels.get(d)));
+      levels.set(tool, level);
+      metrics.forEach(m => totals.add(m));
+      req.forEach(r => needs.add(r));
+      if (!tiers[level]) {
+        const row = make('div','');
+        row.append(make('b', '第 ' + level + ' 层'));
+        tiers[level] = make('div','');
+        row.append(tiers[level]);
+        graph.append(row);
+      }
+      const tag = make('span',tool);
+      if (!ref && tool === 'reference') tag.textContent += ' · 缺输入';
+      if (deps.length) tag.append(make('small','依赖 ' + deps.join(' + ')));
+      tiers[level].append(tag);
+    }
+    one('#summary').textContent = steps.length + ' 个工具　/　' + totals.size + ' 项相关指标';
+    one('#tip').textContent = '工具声明的配置项　' + ([...needs].join('、') || '无额外配置项') + '。';
+    one('#planCommand').textContent = '.venv/bin/python -B -m axplus plan ' + (ref ? '--config config/local.json ' : '') + '--goals ' + g;
+  }
+  goal.addEventListener('change', update);
+  source.addEventListener('change', update);
+  update();
+  all('pre').forEach(pre => {
+    const btn = make('button','复制');
+    btn.className = 'copy enhanced';
+    btn.addEventListener('click', async () => {
+      const block = pre.querySelector('code');
+      try {
+        await navigator.clipboard.writeText(block.textContent);
+        btn.textContent = '已复制';
+      } catch {
+        const selection = getSelection(), range = document.createRange();
+        range.selectNodeContents(block);
+        selection.removeAllRanges();
+        selection.addRange(range);
+        btn.textContent = '请手动复制';
+      }
+      setTimeout(() => btn.textContent = '复制',2000);
+    });
+    pre.append(btn);
+  });
+  const modal = one('dialog'), img = one('.viewport img');
+  function zoom(factor) {
+    const width = parseFloat(img.style.width) || 100;
+    img.style.width = (factor ? Math.max(100,Math.min(500,width*factor)) : 100) + '%';
+  }
+  one('#plus').onclick = () => zoom(1.35);
+  one('#minus').onclick = () => zoom(1/1.35);
+  one('#reset').onclick = () => zoom(0);
+  one('#close').onclick = () => modal.close();
+  all('figure').forEach((figure,i) => {
+    const svg = figure.querySelector('svg');
+    const data = new Blob([new XMLSerializer().serializeToString(svg)],{type:'image/svg+xml;charset=utf-8'});
+    const link = figure.querySelector('.download');
+    link.href = URL.createObjectURL(data);
+    function enlarge(){
+      img.src = link.href;
+      img.alt = svg.querySelector('desc').textContent;
+      img.style.width = (window.innerWidth < 700 ? '265%' : '100%');
+      one('.controls strong').textContent = '图 0' + (i+1);
+      modal.showModal();
+      one('.viewport').scrollTo(0,0);
+    }
+    figure.querySelector('.enlarge').onclick = enlarge;
+    svg.addEventListener('click',enlarge);
+  });
+  const items = all('nav a');
+  function active(){
+    let current = items[0];
+    for (const link of items)
+      if (one(link.hash).getBoundingClientRect().top < 160) current = link;
+    if (one('#start').getBoundingClientRect().top<160 && current.hash==='#deployment') current=null;
+    items.forEach(a => a === current ? a.setAttribute('aria-current','location') : a.removeAttribute('aria-current'));
+  }
+  window.addEventListener('scroll',active,{passive:true});
+  window.addEventListener('resize',active);
+  let closed = [];
+  window.addEventListener('beforeprint', () => {
+    closed = all('details:not([open])');
+    closed.forEach(node => node.open = true);
+  });
+  window.addEventListener('afterprint', () => {
+    closed.forEach(node => node.open = false);
+    closed = [];
+  });
+  document.documentElement.classList.add('js');
+  active();
+})();
+</script>
+</body></html>

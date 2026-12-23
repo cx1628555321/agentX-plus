@@ -1,0 +1,114 @@
+{
+  "version": "bb-pilot-1",
+  "profile": "bookbridge-practice",
+  "origin": {
+    "author": "Codex",
+    "model": "gpt-6.3-astra",
+    "origin": "当前 Codex 会话原创中文题面、候选参考译文和评分依据，未使用外部题库",
+    "date": "2026-12-18"
+  },
+  "plan_hash": "5a9c0c9e1785d170850772ba63bb930e2c7c1f398e36a01c766c46556ff48775",
+  "items": [
+    {
+      "id": "bb-01",
+      "focus": "叙事细节与物体变化",
+      "target": "en",
+      "style": "literary",
+      "chunks": 1,
+      "title": "雨停以前",
+      "task_id": "deep-research-bb-01",
+      "task_hash": "79ce9a07b958be43b6ce4e65aad72caaf59d9f818bb07e7f306d151e440fb241",
+      "rubric_hash": "37c4778f67204fb629549028e979b70d2280a1fa4bc68ba1b67858027d65c182",
+      "author_hash": "d0d9b7b2fc9d9553f5eceea43d97ab243289453d72a02e1addee9c7ebb4afc9f",
+      "files": {
+        "rubric.json": "e4c2e7eab099022764ad7061009fd7d0e6acd74194d3b597a0ab58f983a674e9",
+        "rubric.md": "c1f8d8d88f59f080fbbd252e52d6e157ed313b952702c0fc8e879bc7e2bf08f2",
+        "summary.md": "bd45df2d0ee46ada0382c6621d228eaf64c86197054f2d52e961b49d567d5341",
+        "task.json": "987c39c583dd36d66f866dc77e096fdad919eb447126da8c5e07f532aece8fd9",
+        "translation.md": "24e32573fd72284f1672ec170b140cf7dc6374571628876577192e6b16f9bc91",
+        "validation.json": "436e42bc5667f5659ed819d2b25a166607e2014a2eca59abe9294953dc51f2c6"
+      }
+    },
+    {
+      "id": "bb-02",
+      "focus": "数量、单位与修正记录",
+      "target": "en",
+      "style": "plain",
+      "chunks": 1,
+      "title": "仓库的更正单",
+      "task_id": "deep-research-bb-02",
+      "task_hash": "ac79e9d8c2fea05c22653cfcd00153560c088b662bb12cf3a6c784f5a74df9fb",
+      "rubric_hash": "13a37de7e450711220061378b6e224747dc1d3a731f1753fe728843c188880a5",
+      "author_hash": "9c16a058487d83173fc9e9ff0c119379f4b13f9a7917031283845e5ca48624db",
+      "files": {
+        "rubric.json": "1daf3152bb5b384ce6f510c41a31b0d139ae57b3b01e2b3096a2acf11862244d",
+        "rubric.md": "dd1becb47734730653920720d342facc23c97f9d482833827e0fe612d4230def",
+        "summary.md": "5e8a9c0221b770cfd9154f73825f4963dc2c05e8f6ae46d28b1fd841aab87375",
+        "task.json": "d8b19cef44e11275558847ae8acf50c49839d2eb77b804b6b1edde245682ce65",
+        "translation.md": "d5f3b3597a9cce44dc88cd85587431e784cbee64d995c71b2ac2337c4ea59f0f",
+        "validation.json": "80403e3ea12c0063f93966b9e97e98e6c84e515eab499d6227f8c12d5574f61b"
+      }
+    },
+    {
+      "id": "bb-03",
+      "focus": "中日翻译与地点纠正",
+      "target": "ja",
+      "style": "faithful",
+      "chunks": 1,
+      "title": "取伞通知",
+      "task_id": "deep-research-bb-03",
+      "task_hash": "6e9a9459c6dc62a3252bf6893207bfdb524bd3c78fccd355f798f3e68b3a1c0d",
+      "rubric_hash": "ae61bba3121ee2da4b0b04dd918e2a56de29037c196cd5248237617f94072779",
+      "author_hash": "1c625ccff6bbc88ab0620d652df71e50ce71a6a1c6e5bab1a19d7e9307d69d0b",
+      "files": {
+        "rubric.json": "28b15e364d42d14bcee680e286529b9017254df555244d4eb1bc5e4a9b72dc49",
+        "rubric.md": "d6f81081ca0061f21e81d7ae0c3c346304b46aaddf488360c96985fe5d196227",
+        "summary.md": "6998e276af3c6b790c57104097026c8af37b30cb819019c3214980e3bf9702d3",
+        "task.json": "4b4febcb1ba26a55cacc3087a202e733a8f32c9e3300c544298ee37f0298aee5",
+        "translation.md": "34a8495fdab564efde268e4300c1b997fa747f2808793b1a85f29670ad3ecc93",
+        "validation.json": "8bbd44bae9b9f53d40a30a8e9c6ba6c1b1452e1c5588a0e42f2f9ed489605b28"
+      }
+    },
+    {
+      "id": "bb-04",
+      "focus": "对话、重复术语与身份区分",
+      "target": "en",
+      "style": "faithful",
+      "chunks": 1,
+      "title": "两台同名设备",
+      "task_id": "deep-research-bb-04",
+      "task_hash": "2a0dd9ad4dbe44c5176c7eb9c7283366dccdb0aef72b96be24f3e0f8d2b6f12b",
+      "rubric_hash": "020e3ab42f0f7be80da47368dbb08b1b82ca5ec8f5297a6b6593bed48371553b",
+      "author_hash": "a423415323f5ac001917b475681044457f16a74f564656e8e104e92aa1a6f164",
+      "files": {
+        "rubric.json": "ca299b86a398563d9aca327b2f8a2864d10ce8691e2baa3adb42b61c28011d9c",
+        "rubric.md": "0285d29eaecdd746b5010fa90d49dd9b9721f98cac5c424302e47281b6dc2362",
+        "summary.md": "414cebdad7a5ef71ae98787199a6d0e95dfc9552491ceb96bed2b81840bbcebc",
+        "task.json": "aa04676a8d46c71b5fd3b8451f07e1b82550b7370493975f79f871fa1480806a",
+        "translation.md": "5bf0addb48ee8028fa3f8c0c88bd06f70f9d86cb502e366fb8cce28e2370b9ae",
+        "validation.json": "cce8bba3eb92e2963da5b52d1e71a80289b1b5b108148636438b59458724a972"
+      }
+    },
+    {
+      "id": "bb-05",
+      "focus": "跨章衔接、事件顺序与去重",
+      "target": "en",
+      "style": "literary",
+      "chunks": 3,
+      "title": "潮汐簿的三次交接",
+      "task_id": "deep-research-bb-05",
+      "task_hash": "b3103c4bc3497525812e2e9bb011b23d4361c714dcd16e46b7c30d7a0bce8821",
+      "rubric_hash": "0c529d19da7d1a03e796f832bd470a312312a0a1b0a0765d26a2567c8502d578",
+      "author_hash": "94b8170e5609a36d2438b8a5798beab155d028e14ffe21f240408fac12eb03ea",
+      "files": {
+        "rubric.json": "19704d990f377854bd19375c51fdb4b45125774a16722eb138e193e4107673c3",
+        "rubric.md": "01580c62500c4662bbc50b750ae8bed600e66e86abcd18aadbfc2f4b4d90fe39",
+        "summary.md": "598d14f26137deee7e9e788ec64d9a8647fbc9750008c4f5a452d01b9a033ba4",
+        "task.json": "21973569b3b802435ac35b5deae3b80402f224b2d3c0b08956f8464323183d13",
+        "translation.md": "774277fc2db275a99bfabed1670ab05364b4361a1dff6051d662450fa825d677",
+        "validation.json": "0862bff1a0ad12cad01e0b406ac606f642de563fdc5aca6e9a828be137caed19"
+      }
+    }
+  ],
+  "events_hash": "3e255d8cb9b05a073b2d5a9f889941b3200ecc2b7e6c601752ff7ced752b46c0"
+}

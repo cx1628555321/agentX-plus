@@ -1,0 +1,238 @@
+{
+  "reference": {
+    "quality_score": 100,
+    "quality_pass": true,
+    "native_pass": true,
+    "criteria": [
+      {
+        "id": "shipment",
+        "label": "仓名、总量及玻璃杯",
+        "weight": 20,
+        "required": true,
+        "passed": true,
+        "points": 20,
+        "hits": [
+          1,
+          1,
+          2
+        ],
+        "conflicts": []
+      },
+      {
+        "id": "allocation",
+        "label": "8 与 28 两组数量以及受潮信息",
+        "weight": 25,
+        "required": true,
+        "passed": true,
+        "points": 25,
+        "hits": [
+          1,
+          1,
+          1
+        ],
+        "conflicts": []
+      },
+      {
+        "id": "intact",
+        "label": "保留了没有丢弃的否定信息",
+        "weight": 20,
+        "required": true,
+        "passed": true,
+        "points": 20,
+        "hits": [
+          1
+        ],
+        "conflicts": []
+      },
+      {
+        "id": "weight",
+        "label": "准确保留 1.25 千克及净重",
+        "weight": 25,
+        "required": true,
+        "passed": true,
+        "points": 25,
+        "hits": [
+          1,
+          1
+        ],
+        "conflicts": []
+      },
+      {
+        "id": "freight",
+        "label": "运费按箱计",
+        "weight": 10,
+        "required": false,
+        "passed": true,
+        "points": 10,
+        "hits": [
+          1,
+          1
+        ],
+        "conflicts": []
+      }
+    ],
+    "scorer": "bookbridge-literal-v1",
+    "human_review": "待复核"
+  },
+  "alternative": {
+    "quality_score": 100,
+    "quality_pass": true,
+    "native_pass": true,
+    "criteria": [
+      {
+        "id": "shipment",
+        "label": "仓名、总量及玻璃杯",
+        "weight": 20,
+        "required": true,
+        "passed": true,
+        "points": 20,
+        "hits": [
+          1,
+          1,
+          2
+        ],
+        "conflicts": []
+      },
+      {
+        "id": "allocation",
+        "label": "8 与 28 两组数量以及受潮信息",
+        "weight": 25,
+        "required": true,
+        "passed": true,
+        "points": 25,
+        "hits": [
+          1,
+          1,
+          1
+        ],
+        "conflicts": []
+      },
+      {
+        "id": "intact",
+        "label": "保留了没有丢弃的否定信息",
+        "weight": 20,
+        "required": true,
+        "passed": true,
+        "points": 20,
+        "hits": [
+          1
+        ],
+        "conflicts": []
+      },
+      {
+        "id": "weight",
+        "label": "准确保留 1.25 千克及净重",
+        "weight": 25,
+        "required": true,
+        "passed": true,
+        "points": 25,
+        "hits": [
+          1,
+          1
+        ],
+        "conflicts": []
+      },
+      {
+        "id": "freight",
+        "label": "运费按箱计",
+        "weight": 10,
+        "required": false,
+        "passed": true,
+        "points": 10,
+        "hits": [
+          1,
+          1
+        ],
+        "conflicts": []
+      }
+    ],
+    "scorer": "bookbridge-literal-v1",
+    "human_review": "待复核"
+  },
+  "negative": {
+    "quality_score": 75,
+    "quality_pass": false,
+    "native_pass": true,
+    "criteria": [
+      {
+        "id": "shipment",
+        "label": "仓名、总量及玻璃杯",
+        "weight": 20,
+        "required": true,
+        "passed": true,
+        "points": 20,
+        "hits": [
+          1,
+          1,
+          2
+        ],
+        "conflicts": []
+      },
+      {
+        "id": "allocation",
+        "label": "8 与 28 两组数量以及受潮信息",
+        "weight": 25,
+        "required": true,
+        "passed": true,
+        "points": 25,
+        "hits": [
+          1,
+          1,
+          1
+        ],
+        "conflicts": []
+      },
+      {
+        "id": "intact",
+        "label": "保留了没有丢弃的否定信息",
+        "weight": 20,
+        "required": true,
+        "passed": true,
+        "points": 20,
+        "hits": [
+          1
+        ],
+        "conflicts": []
+      },
+      {
+        "id": "weight",
+        "label": "准确保留 1.25 千克及净重",
+        "weight": 25,
+        "required": true,
+        "passed": false,
+        "points": 0,
+        "hits": [
+          0,
+          1
+        ],
+        "conflicts": []
+      },
+      {
+        "id": "freight",
+        "label": "运费按箱计",
+        "weight": 10,
+        "required": false,
+        "passed": true,
+        "points": 10,
+        "hits": [
+          1,
+          1
+        ],
+        "conflicts": []
+      }
+    ],
+    "scorer": "bookbridge-literal-v1",
+    "human_review": "待复核"
+  },
+  "variant": [
+    "1.25 kg",
+    "1.25 kilograms"
+  ],
+  "fault": {
+    "id": "weight",
+    "swap": [
+      "1.25 kg",
+      "12.5 kg"
+    ]
+  }
+}

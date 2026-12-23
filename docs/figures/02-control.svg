@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 544" role="img" aria-labelledby="ga2t ga2d">
+<title id="ga2t">控制循环 · 一个动作结束后再决策</title><desc id="ga2d">恢复时先核验运行指纹与结果。循环检查停止信号和依赖。就绪工具由可选模型或本地策略选择，保存结果后重新检查。</desc>
+<defs>
+<marker id="ga2m0" viewBox="0 0 9 10" refX="8" refY="5" markerWidth="9" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L9 5L0 10L2 5Z" fill="#2553d9"/></marker>
+<marker id="ga2m1" viewBox="0 0 9 10" refX="8" refY="5" markerWidth="9" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L9 5L0 10L2 5Z" fill="#007964"/></marker>
+<marker id="ga2m2" viewBox="0 0 9 10" refX="8" refY="5" markerWidth="9" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L9 5L0 10L2 5Z" fill="#6844c4"/></marker>
+<marker id="ga2m3" viewBox="0 0 9 10" refX="8" refY="5" markerWidth="9" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L9 5L0 10L2 5Z" fill="#994500"/></marker>
+<marker id="ga2m4" viewBox="0 0 9 10" refX="8" refY="5" markerWidth="9" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L9 5L0 10L2 5Z" fill="#506789"/></marker>
+<pattern id="ga2g" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="0.85" fill="#e1e8f3"/></pattern></defs>
+<rect x="0" y="0" width="1120" height="544" rx="0" fill="#f8faff" stroke="none" stroke-width="1.3"/>
+<rect x="0" y="0" width="1120" height="544" rx="0" fill="url(#ga2g)" stroke="none" stroke-width="1.3"/>
+<rect x="24" y="25" width="188" height="76" rx="13" fill="#122950" stroke="#122950" stroke-width="1.3"/>
+<rect x="25" y="39" width="4" height="48" rx="2" fill="#82c6ff" stroke="none" stroke-width="1.3"/>
+<text x="118.0" y="57.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" font-weight="680" fill="white">读取运行参数</text>
+<text x="118.0" y="82.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14.5" font-weight="500" fill="#c4dbff">run · 目标与配置</text>
+<rect x="264" y="25" width="210" height="76" rx="13" fill="white" stroke="#cbd9eb" stroke-width="1.3"/>
+<rect x="265" y="39" width="4" height="48" rx="2" fill="#2553d9" stroke="none" stroke-width="1.3"/>
+<text x="369.0" y="57.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" font-weight="680" fill="#122950">展开目标依赖</text>
+<text x="369.0" y="82.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14.5" font-weight="500" fill="#506789">plan → 工具清单</text>
+<rect x="527" y="25" width="247" height="76" rx="13" fill="white" stroke="#cbd9eb" stroke-width="1.3"/>
+<rect x="528" y="39" width="4" height="48" rx="2" fill="#2553d9" stroke="none" stroke-width="1.3"/>
+<text x="650.5" y="57.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" font-weight="680" fill="#122950">锁定输出目录</text>
+<text x="650.5" y="82.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14.5" font-weight="500" fill="#506789">校验指纹与已有结果</text>
+<rect x="847" y="25" width="248" height="76" rx="13" fill="white" stroke="#cbd9eb" stroke-width="1.3"/>
+<rect x="848" y="39" width="4" height="48" rx="2" fill="#994500" stroke="none" stroke-width="1.3"/>
+<text x="971.0" y="57.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" font-weight="680" fill="#122950">拒绝继续</text>
+<text x="971.0" y="82.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14.5" font-weight="500" fill="#506789">配置变化或结果被改写</text>
+<path d="M212 63H262" stroke="#2553d9" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none" marker-end="url(#ga2m0)" marker-start="none"/>
+<path d="M474 63H525" stroke="#2553d9" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none" marker-end="url(#ga2m0)" marker-start="none"/>
+<path d="M774 63H845" stroke="#994500" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 5" marker-end="url(#ga2m3)" marker-start="none"/>
+<rect x="779.5" y="25" width="61" height="27" rx="7" fill="#fff4de" stroke="none" stroke-width="1.3"/>
+<text x="810" y="44" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="650" fill="#994500">异常</text>
+<path d="M650 101V133" stroke="#2553d9" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none" marker-end="url(#ga2m0)" marker-start="none"/>
+<path d="M650 135L783 201L650 267L517 201Z" fill="#edf3ff" stroke="#87abfb" stroke-width="1.7"/>
+<text x="650" y="197" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" font-weight="680" fill="#2553d9">继续调度？</text>
+<text x="650" y="220" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="520" fill="#2553d9">有剩余且允许执行</text>
+<path d="M783 201H845" stroke="#007964" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none" marker-end="url(#ga2m1)" marker-start="none"/>
+<rect x="793.5" y="163" width="39" height="27" rx="7" fill="#e7f8f3" stroke="none" stroke-width="1.3"/>
+<text x="813" y="182" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="650" fill="#007964">否</text>
+<rect x="847" y="162" width="248" height="78" rx="13" fill="white" stroke="#cbd9eb" stroke-width="1.3"/>
+<rect x="848" y="176" width="4" height="50" rx="2" fill="#007964" stroke="none" stroke-width="1.3"/>
+<text x="971.0" y="195.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" font-weight="680" fill="#122950">统一汇总</text>
+<text x="971.0" y="220.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14.5" font-weight="500" fill="#506789">缺项诊断 · 三份 JSON¹</text>
+<path d="M971 240V282" stroke="#007964" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none" marker-end="url(#ga2m1)" marker-start="none"/>
+<rect x="847" y="284" width="248" height="78" rx="13" fill="white" stroke="#cbd9eb" stroke-width="1.3"/>
+<rect x="848" y="298" width="4" height="50" rx="2" fill="#007964" stroke="none" stroke-width="1.3"/>
+<text x="971.0" y="317.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" font-weight="680" fill="#122950">生成 report.html</text>
+<text x="971.0" y="342.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14.5" font-weight="500" fill="#506789">等待人工复核</text>
+<rect x="847" y="397" width="248" height="116" rx="13" fill="#fff4de" stroke="none" stroke-width="1.3"/>
+<text x="866" y="426" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="16" font-weight="700" fill="#994500">停止调度的条件</text>
+<text x="866" y="451" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13.6" font-weight="500" fill="#994500">清单已处理完，或发现 STOP</text>
+<text x="866" y="473" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13.6" font-weight="500" fill="#994500">缓存恢复失败也会中止调度</text>
+<text x="866" y="495" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13.6" font-weight="500" fill="#994500">¹ 质量、性能、复核另附上下文</text>
+<path d="M517 201H476" stroke="#2553d9" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none" marker-end="url(#ga2m0)" marker-start="none"/>
+<rect x="474.0" y="163" width="38" height="27" rx="7" fill="#edf3ff" stroke="none" stroke-width="1.3"/>
+<text x="493" y="182" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="650" fill="#2553d9">是</text>
+<rect x="264" y="162" width="210" height="78" rx="13" fill="white" stroke="#cbd9eb" stroke-width="1.3"/>
+<rect x="265" y="176" width="4" height="50" rx="2" fill="#2553d9" stroke="none" stroke-width="1.3"/>
+<text x="369.0" y="195.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" font-weight="680" fill="#122950">筛选可执行工具</text>
+<text x="369.0" y="220.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14.5" font-weight="500" fill="#506789">依赖已完成或有部分结果</text>
+<path d="M264 201H214" stroke="#994500" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 5" marker-end="url(#ga2m3)" marker-start="none"/>
+<rect x="24" y="162" width="188" height="78" rx="13" fill="white" stroke="#cbd9eb" stroke-width="1.3"/>
+<rect x="25" y="176" width="4" height="50" rx="2" fill="#994500" stroke="none" stroke-width="1.3"/>
+<text x="118.0" y="195.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" font-weight="680" fill="#122950">记录 blocked</text>
+<text x="118.0" y="220.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14.5" font-weight="500" fill="#506789">缺配置或前置失败</text>
+<path d="M117 162V131H369V160" stroke="#994500" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 5" marker-end="url(#ga2m3)" marker-start="none"/>
+<rect x="164.0" y="117" width="156" height="27" rx="7" fill="#fff4de" stroke="none" stroke-width="1.3"/>
+<text x="242" y="136" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="650" fill="#994500">继续检查其余目标</text>
+<path d="M369 240V298" stroke="#2553d9" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none" marker-end="url(#ga2m0)" marker-start="none"/>
+<rect x="264" y="300" width="210" height="78" rx="13" fill="white" stroke="#cbd9eb" stroke-width="1.3"/>
+<rect x="265" y="314" width="4" height="50" rx="2" fill="#6844c4" stroke="none" stroke-width="1.3"/>
+<text x="369.0" y="333.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" font-weight="680" fill="#122950">选择一项</text>
+<text x="369.0" y="358.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14.5" font-weight="500" fill="#506789">本地策略或规划模型</text>
+<rect x="24" y="300" width="188" height="78" rx="13" fill="white" stroke="#cbd9eb" stroke-width="1.3"/>
+<rect x="25" y="314" width="4" height="50" rx="2" fill="#6844c4" stroke="none" stroke-width="1.3"/>
+<text x="118.0" y="333.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" font-weight="680" fill="#122950">退回本地策略</text>
+<text x="118.0" y="358.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14.5" font-weight="500" fill="#506789">模型异常或越权</text>
+<path d="M212 339H262" stroke="#6844c4" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 5" marker-end="url(#ga2m2)" marker-start="url(#ga2m2)"/>
+<path d="M369 378V433" stroke="#2553d9" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none" marker-end="url(#ga2m0)" marker-start="none"/>
+<rect x="264" y="435" width="210" height="78" rx="13" fill="#122950" stroke="#122950" stroke-width="1.3"/>
+<rect x="265" y="449" width="4" height="50" rx="2" fill="#82c6ff" stroke="none" stroke-width="1.3"/>
+<text x="369.0" y="468.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" font-weight="680" fill="white">运行工具</text>
+<text x="369.0" y="493.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14.5" font-weight="500" fill="#c4dbff">running → invoke</text>
+<path d="M474 474H525" stroke="#2553d9" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none" marker-end="url(#ga2m0)" marker-start="none"/>
+<rect x="527" y="435" width="247" height="78" rx="13" fill="white" stroke="#cbd9eb" stroke-width="1.3"/>
+<rect x="528" y="449" width="4" height="50" rx="2" fill="#007964" stroke="none" stroke-width="1.3"/>
+<text x="650.5" y="468.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="18" font-weight="680" fill="#122950">保存观测与状态</text>
+<text x="650.5" y="493.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14.5" font-weight="500" fill="#506789">complete / partial / failed</text>
+<path d="M650 435V269" stroke="#007964" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none" marker-end="url(#ga2m1)" marker-start="none"/>
+<rect x="583.0" y="360" width="134" height="27" rx="7" fill="#e7f8f3" stroke="none" stroke-width="1.3"/>
+<text x="650" y="379" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="650" fill="#007964">更新 memory</text>
+<rect x="583.0" y="316" width="134" height="27" rx="7" fill="#e7f8f3" stroke="none" stroke-width="1.3"/>
+<text x="650" y="335" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="650" fill="#007964">重新检查</text>
+<rect x="24" y="432" width="188" height="82" rx="13" fill="#edf3ff" stroke="none" stroke-width="1.3"/>
+<text x="118" y="464" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" font-weight="650" fill="#2553d9">每次只调度一项</text>
+<text x="118" y="489" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="500" fill="#2553d9">工具内部可并发</text>
+</svg>

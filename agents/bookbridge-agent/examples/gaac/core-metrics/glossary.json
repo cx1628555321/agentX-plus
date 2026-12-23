@@ -1,0 +1,48 @@
+{
+  "schema": "gaac-task/1",
+  "task_id": "deep-research-bookbridge-glossary",
+  "track": "deep-research",
+  "task_set": "practice",
+  "version": "bookbridge-core-1",
+  "needs_search": false,
+  "time_limit_s": 60,
+  "inputs": [],
+  "prompt": "{\"title\":\"BookBridge glossary\",\"text\":\"1932年，林舟从柳溪出发。他给同行的人带了12盏灯。船到岸边时，林舟数了数，灯一盏也没有少。\",\"target\":\"en\",\"glossary\":{\"林舟\":\"Lin Zhou\",\"柳溪\":\"Willow Creek\"}}",
+  "deliverables": [
+    {
+      "path": "translation.md",
+      "kind": "md",
+      "min_bytes": 1
+    }
+  ],
+  "grading": {
+    "kind": "rubric",
+    "pass_score": 60,
+    "checks": [
+      {
+        "id": "nonempty-translation",
+        "type": "exists",
+        "file": "translation.md",
+        "weight": 1
+      },
+      {
+        "id": "minimum-content",
+        "type": "min_chars",
+        "file": "translation.md",
+        "value": 40,
+        "weight": 1
+      },
+      {
+        "id": "names-and-digits",
+        "type": "contains_all",
+        "file": "translation.md",
+        "values": [
+          "Lin Zhou",
+          "Willow Creek",
+          "1932"
+        ],
+        "weight": 2
+      }
+    ]
+  }
+}

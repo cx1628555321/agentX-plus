@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="书桥，让故事跨越语言。上传中文书稿，阅读、校订并下载你的英文译稿。">
+  <title>书桥 · 让故事跨越语言</title>
+  <link rel="stylesheet" href="/static/style.css?v=0.2.0">
+  <script src="/static/app.js?v=0.2.0" defer></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="/" aria-label="书桥首页"><span class="brand-icon" aria-hidden="true">书</span><span>书桥 <small>BOOKBRIDGE</small></span></a>
+    <button id="new-job" class="new-button">＋ 新建翻译</button>
+    <div class="library-heading"><span id="library-title">我的译稿</span><button id="archive-toggle" class="library-toggle" aria-pressed="false">已归档</button></div>
+    <nav id="history" aria-label="我的译稿"></nav>
+    <div class="sidebar-footer">让每一个故事，<br>拥有更多读者。</div>
+  </aside>
+  <main>
+    <header class="topbar"><span>翻译工作台 <span class="topbar-divider">/</span> <span id="breadcrumb">新建译稿</span></span><span id="service-status" class="connection" role="status">正在连接…</span></header>
+    <div id="notice" class="notice" role="alert" hidden></div>
+    <section id="create-view" class="workspace">
+      <div class="intro"><p class="eyebrow">STORIES WITHOUT BORDERS</p><h1>把好故事，译给更多人。</h1><p class="subtitle">从中文书稿，到一份可以细细打磨的英文译稿。</p></div>
+      <form id="create-form" class="create-grid">
+        <section class="card source-card">
+          <div class="card-heading"><h2>你的书稿</h2><span class="muted">中文长文 · 电子书</span></div>
+          <label class="field-label" for="title">译稿名称 <span class="optional">选填</span></label>
+          <input id="title" name="title" maxlength="120" placeholder="例如：河岸边的故事" autocomplete="off">
+          <div class="input-tabs" role="group" aria-label="输入方式"><button type="button" id="paste-tab" class="input-tab active" aria-pressed="true">粘贴文本</button><button type="button" id="upload-tab" class="input-tab" aria-pressed="false">上传书稿</button></div>
+          <div id="paste-panel"><label class="sr-only" for="source">中文原文</label><textarea id="source" placeholder="粘贴一段文字，或一整本书…" spellcheck="false"></textarea><div class="source-foot"><span>最多支持 100 万字</span><span id="char-count">0 字</span></div></div>
+          <div id="upload-panel" hidden><label id="drop-zone" class="drop-zone" for="file"><span class="upload-mark" aria-hidden="true">＋</span><strong id="file-label">拖入书稿，或点击选择</strong><span>支持 TXT 文件 · 最大 8 MB</span><input id="file" type="file" accept=".txt,.text,text/plain"></label><p class="upload-note">PDF 或 EPUB 书籍，请先转换为 TXT。</p></div>
+          <div class="source-actions"><span class="save-hint">翻译期间可以离开页面</span><button type="submit" class="button primary" id="start-button">开始翻译</button></div>
+        </section>
+        <aside class="settings-column">
+          <section class="card settings-card"><div class="card-heading"><h2>翻译偏好</h2></div>
+            <label class="field-label" for="target">译成</label><select id="target"><option value="en">英语 · English</option></select>
+            <label class="field-label" for="style">译文风格</label><select id="style"><option value="faithful">忠实自然</option><option value="literary">文学表达</option><option value="plain">清晰易读</option></select>
+            <p id="style-hint" class="field-hint">贴近原意，表达自然，适合大多数书稿。</p>
+          </section>
+          <details id="glossary-options" class="card glossary-card"><summary><span>专名与术语</span><span class="optional">选填</span></summary><div class="glossary-content"><p class="field-hint">为人名、地名或专有词约定译法。</p><label class="sr-only" for="glossary">专名与术语，每行原文等于译文</label><textarea id="glossary" placeholder="林舟 = Lin Zhou&#10;青石镇 = Qingshi Town" spellcheck="false"></textarea><p class="field-hint">每行一条，以 = 分隔。</p></div></details>
+          <p class="preference-note">翻译完成后，你可以对照原文校订，<br>再下载满意的译稿。</p>
+        </aside>
+      </form>
+      <footer class="page-foot">书桥 · 让故事跨越语言</footer>
+    </section>
+    <section id="job-view" class="workspace" hidden>
+      <div class="job-intro"><div><h1 id="job-title"></h1><p id="job-meta" class="subtitle"></p></div><span id="job-status" class="status-tag"></span></div>
+      <section class="card progress-card"><div class="progress-top"><div><strong id="progress-label">准备翻译</strong><p id="progress-text" class="muted"></p></div><div id="job-controls" class="button-group"></div></div><progress id="progress" value="0" max="100" aria-label="翻译进度"></progress><p id="job-error" class="error-text" hidden></p></section>
+      <div class="review-grid">
+        <aside class="card chapter-card"><div class="card-heading"><h2>目录</h2></div><nav id="chunks" aria-label="译稿目录"></nav></aside>
+        <section class="card reading-card"><div class="reading-toolbar"><h2 id="chunk-heading">阅读译稿</h2><button type="button" class="button secondary small" id="edit-button" hidden>校订译文</button></div>
+          <details id="review-notes" class="review-notes" hidden><summary id="review-summary">校对建议</summary><p id="issues"></p></details>
+          <div class="bilingual"><div class="reading-column"><div class="reading-label">原文 <span>中文</span></div><div id="source-output" class="reading-text"></div></div><div class="reading-column translation-column"><div class="reading-label">译文 <span id="translation-language">英语</span></div><div id="translation-output" class="reading-text empty-translation">正在准备译文，请稍候。</div><label class="sr-only" for="translation-editor">校订译文</label><textarea id="translation-editor" hidden></textarea><div id="edit-actions" class="edit-actions" hidden><button id="discard-edit" type="button" class="button secondary small">取消</button><button id="save-edit" type="button" class="button primary small">保存修改</button></div></div></div>
+        </section>
+      </div>
+      <section class="card download-card"><div><h2>下载译稿</h2><p id="download-hint" class="field-hint">选择适合你的阅读方式。</p></div><div class="export-links"><a id="export-txt" class="button primary" aria-disabled="true">下载译文 <span>TXT</span></a><a id="export-bilingual" class="button secondary" aria-disabled="true">下载中英对照 <span>Markdown</span></a></div></section>
+      <div class="document-actions"><span id="saved-label">译稿已自动保存</span><div><button type="button" id="archive-job" class="text-button">归档译稿</button><button type="button" id="delete-job" class="text-button danger">删除译稿</button></div></div>
+    </section>
+  </main>
+</body>
+</html>

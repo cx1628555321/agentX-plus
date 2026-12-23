@@ -1,0 +1,110 @@
+{
+  "gaac-v11-lmcache": {
+    "tag": "data-v1.1-thirdparty",
+    "url": "https://github.com/gaac-challenge/gaac-replay/releases/download/data-v1.1-thirdparty/gaac-v11-lmcache.jsonl",
+    "license": "CC-BY-4.0",
+    "sha256": "da3f0a97c293625a8f3aafb283db46ad51becf4ad93a4089ad67c7546b757684",
+    "size": 43090606,
+    "desc": "LMCache agentic traces；请求间隔真实，推理时间合成",
+    "rows": 767
+  },
+  "gaac-v11-openloop-bailian_traceA_b64": {
+    "tag": "data-v1.1-thirdparty",
+    "url": "https://github.com/gaac-challenge/gaac-replay/releases/download/data-v1.1-thirdparty/gaac-v11-openloop-bailian_traceA_b64.jsonl",
+    "license": "Apache-2.0",
+    "sha256": "a7ea0246d013f38647bc404c808f2e78c48931cfa3de03022d413b636660df51",
+    "size": 14239899,
+    "desc": "百炼开环请求流 traceA（mooncake_trace，每行一个请求）",
+    "rows": 43058
+  },
+  "gaac-v11-openloop-bailian_traceB_b64": {
+    "tag": "data-v1.1-thirdparty",
+    "url": "https://github.com/gaac-challenge/gaac-replay/releases/download/data-v1.1-thirdparty/gaac-v11-openloop-bailian_traceB_b64.jsonl",
+    "license": "Apache-2.0",
+    "sha256": "7734b67bc4ccb23969b48373668c836786932ff9a75bf7d7c2167c8d4e553cec",
+    "size": 31635039,
+    "desc": "百炼开环请求流 traceB",
+    "rows": 172800
+  },
+  "drtraj400": {
+    "tag": "data-2026-11-28",
+    "url": "https://github.com/gaac-challenge/gaac-replay/releases/download/data-2026-11-28/drtraj400.jsonl",
+    "license": "MIT",
+    "sha256": "e3cf0ce5a85c03b17016f9e647672a0ce49fa02a48cb7ee71ebe8879a0c4015a",
+    "size": 55749921,
+    "desc": "IPF/DeepResearch-traj 转换，抽样 400，时间为合成值",
+    "rows": 400
+  },
+  "fin_v2": {
+    "tag": "data-2026-11-28",
+    "url": "https://github.com/gaac-challenge/gaac-replay/releases/download/data-2026-11-28/fin_v2.jsonl",
+    "license": "CC-BY-4.0",
+    "sha256": "ce6f3ea073c523cab2a56045887b8aea0be8b30ed0598fcb56e86981501a7785",
+    "size": 55322742,
+    "desc": "财报 XLSX 补录：6 类题型各 5 题，不截断",
+    "rows": 30
+  },
+  "fin_v2_256k": {
+    "tag": "data-2026-11-28",
+    "url": "https://github.com/gaac-challenge/gaac-replay/releases/download/data-2026-11-28/fin_v2_256k.jsonl",
+    "license": "CC-BY-4.0",
+    "sha256": "fd8e5213e6d1b2af09bfa414b03377f083690bb50c79f84fbd7b0db639f9c829",
+    "size": 50289067,
+    "desc": "财报补录，截到 262,144 以内",
+    "rows": 30
+  },
+  "lite": {
+    "tag": "data-2026-11-28",
+    "url": "https://github.com/gaac-challenge/gaac-replay/releases/download/data-2026-11-28/lite.jsonl",
+    "license": "Apache-2.0",
+    "sha256": "3fb50c193bfc5235f2574b80ba344dbdc12c80fa16254f3f429df57e13a4dd52",
+    "size": 2514910,
+    "desc": "LiteResearcher-SFT-Data 转换，抽样 400，时间为合成值",
+    "rows": 400
+  },
+  "own256k": {
+    "tag": "data-2026-11-28",
+    "url": "https://github.com/gaac-challenge/gaac-replay/releases/download/data-2026-11-28/own256k.jsonl",
+    "license": "CC-BY-4.0",
+    "sha256": "36435bb9ff7f7edf27588cbc85d4054809fcceec5b0827dde2e2060236f917fd",
+    "size": 8300917,
+    "desc": "自录：PPT、深度调研、财报各 10 题，截到 262,144 上下文以内",
+    "rows": 30
+  },
+  "ownfull": {
+    "tag": "data-2026-11-28",
+    "url": "https://github.com/gaac-challenge/gaac-replay/releases/download/data-2026-11-28/ownfull.jsonl",
+    "license": "CC-BY-4.0",
+    "sha256": "4395f3ee21e292516069c932b596ccab2434bf70e40502f8c6b7507fb09cc187",
+    "size": 13018802,
+    "desc": "自录 30 题，不截断（单次输入最大 540,118）",
+    "rows": 30
+  },
+  "subagent": {
+    "tag": "data-2026-11-28",
+    "url": "https://github.com/gaac-challenge/gaac-replay/releases/download/data-2026-11-28/subagent.jsonl",
+    "license": "CC-BY-4.0",
+    "sha256": "e0e5662601f945730a79aea0b82adb43fb5a2f14b2cbc50064e19a2e81dd597d",
+    "size": 2030791,
+    "desc": "主 agent 派出子 agent 的会话，74 个子 agent",
+    "rows": 12
+  },
+  "agentx-full": {
+    "tag": "上游 · AgentX",
+    "url": "https://huggingface.co/datasets/semianalysisai/cc-traces-weka-062126/resolve/23f152f6f0f9399a85901b89a6458def0ef16729/traces.jsonl",
+    "license": "Apache-2.0",
+    "sha256": "29b6a19e751ff5230771519aab755f80a0f43a4ba9cf96b72d3a6a437ec99276",
+    "size": 1847151435,
+    "desc": "revision 23f152f6f0f9…",
+    "rows": 393
+  },
+  "agentx-256k": {
+    "tag": "上游 · AgentX",
+    "url": "https://huggingface.co/datasets/semianalysisai/cc-traces-weka-062126-256k/resolve/8fecd2fc56694469f758f0afbbb6335ad3043740/traces.jsonl",
+    "license": "Apache-2.0",
+    "sha256": "e39cd2ff3eba21d4a3664be51da743ac3d2149a1933898cafc7bfeac8147eeef",
+    "size": 568864747,
+    "desc": "revision 8fecd2fc5669…",
+    "rows": 393
+  }
+}

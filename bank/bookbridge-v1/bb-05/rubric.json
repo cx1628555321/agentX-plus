@@ -1,0 +1,106 @@
+{
+  "pass_score": 80,
+  "criteria": [
+    {
+      "id": "sections",
+      "label": "三章标题各一次且顺序正确",
+      "weight": 20,
+      "required": true,
+      "sequence": [
+        [
+          "Chapter 1",
+          "Chapter One",
+          "Chapter I"
+        ],
+        [
+          "Chapter 2",
+          "Chapter Two",
+          "Chapter II"
+        ],
+        [
+          "Chapter 3",
+          "Chapter Three",
+          "Chapter III"
+        ]
+      ]
+    },
+    {
+      "id": "names",
+      "label": "人名与书名各出现至少三次",
+      "weight": 20,
+      "required": true,
+      "all": [
+        [
+          "Lin He"
+        ],
+        [
+          "Tide Ledger"
+        ]
+      ],
+      "times": 3
+    },
+    {
+      "id": "drawer",
+      "label": "邮差、抽屉和编号 27",
+      "weight": 25,
+      "required": true,
+      "all": [
+        [
+          "mailman",
+          "postman",
+          "mail carrier",
+          "postal worker",
+          "letter carrier",
+          "post carrier"
+        ],
+        [
+          "drawer"
+        ],
+        [
+          "27"
+        ]
+      ]
+    },
+    {
+      "id": "bookmark",
+      "label": "蓝色书签首尾呼应",
+      "weight": 15,
+      "all": [
+        [
+          "blue bookmark"
+        ]
+      ],
+      "times": 2
+    },
+    {
+      "id": "return",
+      "label": "保留归还、灯塔和钟声线索",
+      "weight": 20,
+      "required": true,
+      "all": [
+        [
+          "returned",
+          "gave it back",
+          "handed it back",
+          "brought it back",
+          "gave the Tide Ledger back",
+          "handed the Tide Ledger back"
+        ],
+        [
+          "lighthouse"
+        ],
+        [
+          "clock"
+        ],
+        [
+          "rang",
+          "chimed",
+          "ringing",
+          "sounded",
+          "struck"
+        ]
+      ]
+    }
+  ],
+  "manual": "逐章核对交接方向及上下文连贯性。第三章须保留书签和钟声，不得重新翻译上一章。"
+}

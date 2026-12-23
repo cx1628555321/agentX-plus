@@ -1,0 +1,84 @@
+{
+  "python": "3.13.3",
+  "vendor": 16,
+  "practice_items": 5,
+  "cli_executables_only": {
+    "codex": "<installed>/codex",
+    "claude": null,
+    "antigravity": null
+  },
+  "bookbridge_files": false,
+  "aiperf": null,
+  "offline_demo": "ready",
+  "authentication": "not checked"
+}
+{"mode": "synthetic", "tasks": 5, "delivered": 5, "scores": [70, 75, 85, 75, 100], "qualified": 1, "requests": 7, "gaps": {}}
+<workspace>/.runs/first/report.html
+test_cli_export_must_match_the_wire_ids (test_bookbridge.BookBridgeIntegration.test_cli_export_must_match_the_wire_ids) ... ok
+test_committed_translation_recomputed_by_new_job (test_bookbridge.BookBridgeIntegration.test_committed_translation_recomputed_by_new_job) ... ok
+test_entry_and_checks (test_bookbridge.BookBridgeIntegration.test_entry_and_checks) ... ok
+test_fast_server_preserves_only_end_to_start_delay (test_bookbridge.BookBridgeIntegration.test_fast_server_preserves_only_end_to_start_delay) ... ok
+test_interruption_is_not_a_leftover (test_bookbridge.BookBridgeIntegration.test_interruption_is_not_a_leftover) ... ok
+test_nonstream_requires_opt_in_and_leaves_source_untouched (test_bookbridge.BookBridgeIntegration.test_nonstream_requires_opt_in_and_leaves_source_untouched) ... ok
+test_adaptive_selection (test_contracts.Contracts.test_adaptive_selection) ... ok
+test_cache_restore_on_failure (test_contracts.Contracts.test_cache_restore_on_failure) ... ok
+test_fetch_is_opt_in (test_contracts.Contracts.test_fetch_is_opt_in) ... ok
+test_grading_three_tracks (test_contracts.Contracts.test_grading_three_tracks) ... ok
+test_stop_and_diagnose (test_contracts.Contracts.test_stop_and_diagnose) ... ok
+test_all_transports_and_review (test_drivers.Drivers.test_all_transports_and_review) ... ok
+test_call_limit_and_invalid_output (test_drivers.Drivers.test_call_limit_and_invalid_output) ... ok
+test_external_executable_and_incomplete_meter (test_drivers.Drivers.test_external_executable_and_incomplete_meter) ... ok
+test_materials_and_session_workflow (test_drivers.Drivers.test_materials_and_session_workflow) ... ok
+test_private_split_no_answer (test_drivers.Drivers.test_private_split_no_answer) ... ok
+test_transport_timeout_and_exit (test_drivers.Drivers.test_transport_timeout_and_exit) ... ok
+test_real_cli (test_engine.Engine.test_real_cli) ... skipped 'optional real AgentX engine'
+test_current_diagrams_and_local_links (test_guide.Guide.test_current_diagrams_and_local_links) ... ok
+test_dependency_layers (test_guide.Guide.test_dependency_layers) ... ok
+test_cli_on_older_run_without_context (test_html_report.ReportTests.test_cli_on_older_run_without_context) ... ok
+test_counts_and_allowlist (test_html_report.ReportTests.test_counts_and_allowlist) ... ok
+test_incomplete_duplicate_or_unknown_transactions (test_lab.Billing.test_incomplete_duplicate_or_unknown_transactions) ... ok
+test_independent_charges_and_allocation (test_lab.Billing.test_independent_charges_and_allocation) ... ok
+test_lease_checks (test_lab.Billing.test_lease_checks) ... ok
+test_static_cache_is_not_a_formula (test_lab.Judges.test_static_cache_is_not_a_formula) ... ok
+test_translation_detail_gate (test_lab.Judges.test_translation_detail_gate) ... ok
+test_early_stop_and_limits (test_lab.Pressure.test_early_stop_and_limits) ... ok
+test_light_load_is_not_overload (test_lab.Pressure.test_light_load_is_not_overload) ... ok
+test_only_count_overlap (test_lab.Pressure.test_only_count_overlap) ... ok
+test_token_groups_preserve_failures (test_lab.Pressure.test_token_groups_preserve_failures) ... ok
+test_missing_receipt_does_not_remove_billing (test_lab.Report.test_missing_receipt_does_not_remove_billing) ... ok
+test_only_measured_metrics_count (test_lab.Report.test_only_measured_metrics_count) ... ok
+test_preserved_checkpoint_needs_no_redo_and_matching_output (test_lab.SafetyAndRecovery.test_preserved_checkpoint_needs_no_redo_and_matching_output) ... ok
+test_thermal_stop_prevents_sends (test_lab.SafetyAndRecovery.test_thermal_stop_prevents_sends) ... ok
+test_cache_pair (test_metrics.Metrics.test_cache_pair) ... ok
+test_contract_cost_and_gpu (test_metrics.Metrics.test_contract_cost_and_gpu) ... ok
+test_duplicate_capture (test_metrics.Metrics.test_duplicate_capture) ... ok
+test_faults (test_metrics.Metrics.test_faults) ... ok
+test_first_not_retry (test_metrics.Metrics.test_first_not_retry) ... ok
+test_joint_limits_and_denominator (test_metrics.Metrics.test_joint_limits_and_denominator) ... ok
+test_latency_percentile_and_single (test_metrics.Metrics.test_latency_percentile_and_single) ... ok
+test_resilience (test_metrics.Metrics.test_resilience) ... ok
+test_stream_exact (test_metrics.Metrics.test_stream_exact) ... ok
+test_usage_only_is_not_exact (test_metrics.Metrics.test_usage_only_is_not_exact) ... ok
+test_manifest_removal_and_source_edit (test_portable.Standalone.test_manifest_removal_and_source_edit) ... ok
+test_multiple_rounds_and_missing_file (test_portable.Standalone.test_multiple_rounds_and_missing_file) ... ok
+test_no_site_packages (test_portable.Standalone.test_no_site_packages) ... ok
+test_recipient_and_terms (test_portable.Standalone.test_recipient_and_terms) ... ok
+test_bookbridge_with_local_model (test_quickstart.QuickStart.test_bookbridge_with_local_model) ... skipped 'requires sibling BookBridge'
+test_practice_config (test_quickstart.QuickStart.test_practice_config) ... ok
+test_config_sample_and_plan (test_taskforge.BankChecks.test_config_sample_and_plan) ... ok
+test_five_authored_tasks (test_taskforge.BankChecks.test_five_authored_tasks) ... ok
+test_invalid_rubric_is_repaired_or_quarantined (test_taskforge.BankChecks.test_invalid_rubric_is_repaired_or_quarantined) ... ok
+test_parser_and_reproduction (test_taskforge.BankChecks.test_parser_and_reproduction) ... skipped 'requires sibling BookBridge'
+test_provider_cli_retries_with_feedback (test_taskforge.BankChecks.test_provider_cli_retries_with_feedback) ... skipped 'requires sibling BookBridge'
+test_rule_set_and_recheck (test_taskforge.BankChecks.test_rule_set_and_recheck) ... ok
+test_tampering_rejected (test_taskforge.BankChecks.test_tampering_rejected) ... ok
+test_unmeasured_catalog_and_html_escaping (test_taskforge.BankChecks.test_unmeasured_catalog_and_html_escaping) ... ok
+test_wrong_direction_time_and_chapter_order (test_taskforge.BankChecks.test_wrong_direction_time_and_chapter_order) ... ok
+test_end_to_end_synthetic (test_workflow.Workflow.test_end_to_end_synthetic) ... ok
+test_missing_dependencies_still_reports (test_workflow.Workflow.test_missing_dependencies_still_reports) ... ok
+test_offline_catalog (test_workflow.Workflow.test_offline_catalog) ... ok
+
+----------------------------------------------------------------------
+Ran 63 tests in 12.846s
+
+OK (skipped=4)

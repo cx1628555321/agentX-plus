@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data: blob:; base-uri 'none'; form-action 'none'">
+<title>GAAC AgentX Plus · 测试架构与部署指南</title>
+<style>$css</style>
+</head>
+<body id="top">
+<header><div class="wrap bar">
+<a class="brand" href="#top"><svg viewBox="0 0 38 34" aria-hidden="true"><path fill="#324ee8" d="M0 29 14 4h8L8 29z"/><path fill="#607aff" d="M12 29 24 8l4 7-8 14z"/><path fill="#12ab91" d="m24 29 6-10 6 10z"/></svg>GAAC <span>AgentX Plus</span></a>
+<nav aria-label="图解目录"><a href="#architecture">架构</a><a href="#control">流程</a><a href="#runtime">时序</a><a href="#trace">回放</a><a href="#deployment">部署</a><a href="#goals">目标依赖</a></nav>
+<a class="primary" href="#start">快速开始 <span>↗</span></a>
+</div></header>
+<main class="wrap">
+<section id="architecture">
+<div class="intro"><div><div class="eyebrow">工程指南　/　v0.1　·　2026.12.18</div>
+<h1>测试 Agent 如何工作</h1></div>
+<a href="../reports/GAAC-3090-20261218.html" class="report local">查看 3090 实测报告 ↗</a></div>
+<p class="lead">你指定评测目标，Harness 选择工具、跟踪证据。被测 Agent 交付作品，回放引擎用录下的模型请求测性能。</p>
+$figure01
+<div class="read"><div><b>谁做决定</b><p>控制器根据依赖和观测选择下一项。默认采用本地策略，接入规划模型后仍由本地代码决定参数和评分。</p></div>
+<div><b>谁接受测试</b><p>仓内 BookBridge 默认负责翻译练习。可指定其他程序作答。模型服务提供推理，AgentX 负责回放。</p></div>
+<div><b>从哪里开始</b><p>先<a href="#start">离线跑通一个示例</a>，再<a href="#live">接入单题练习</a>。需要更多指标时，按<a href="#goals">目标检查依赖</a>。</p></div></div>
+<div class="refs">控制器 <a href="../axplus/agent.py">axplus/agent.py</a>　命令入口 <a href="../axplus/__main__.py">axplus/__main__.py</a></div>
+</section>
+<section id="control">
+<div class="eyebrow">02　/　程序流程</div>
+<h2>一次选择一个工具，按结果继续</h2>
+<p class="lead"><code>plan</code> 只展开依赖和检查部分配置。显式执行 <code>run</code> 后才会启动控制循环，同一运行目录只允许一个控制器持锁。</p>
+$figure02
+<div class="read"><div><b>选择策略</b><p>本地优先覆盖未测指标，再比较下游依赖数、所需配置数。规划模型只可选一个就绪工具，错误会记入事件日志。</p></div>
+<div><b>完成与合格分开</b><p><code>complete</code> 表示工具所需指标无缺项，零分也可以完成。<code>partial</code> 仍能作为后续工具的输入。</p></div>
+<div><b>中断保护</b><p>重启发现遗留的 <code>running</code> 会标成 <code>interrupted</code>，不自动重做。缓存恢复未获确认时先检查 <code>cache/evidence/restore.json</code>。</p></div></div>
+<div class="refs">调度与恢复 <a href="../axplus/agent.py">plan · choose · Harness._loop</a>　缺项诊断 <a href="../axplus/review.py">review.py</a>　<a href="#ops">查看暂停和恢复命令 ↓</a></div>
+</section>
+<section id="runtime">
+<div class="eyebrow">03　/　运行时序</div>
+<h2>一份作品如何留下可核对的证据</h2>
+<p class="lead">从上到下读一次正常作答。每个试次有自己的 ID 和本机网关。同轮统一发题，排队也占用时限。图中交互记录按逻辑分组，实际随请求写入。</p>
+$figure03
+<div class="read"><div><b>发题与隔离</b><p>作答进程读取 <code>GAAC_TASK_PATH</code>，通过 <code>OPENAI_BASE_URL</code> 访问网关，向 <code>GAAC_OUTPUT_DIR</code> 写作品。仅适用于可信代码。</p></div>
+<div><b>合格与接受</b><p>先查文件、计量、轨迹和质量，再查独立验真结果 <code>native_pass</code> 与交付。PPT 合格需外接判分。规则分满分也可能因计量缺项而不合格。</p></div>
+<div><b>故障分支</b><p>首次工具请求可注入延迟 504，首次模型请求可注入 400。中断场景等确认点后重启子进程，沿用试次和截止时间，独立核验保留进度及重复写入。</p></div></div>
+<div class="refs">试次 <a href="../axplus/trial.py">trial.execute</a>　判定 <a href="../axplus/quality.py">quality.judge</a>　故障与基准对照 <a href="../axplus/scenarios.py">scenarios.inject</a></div>
+</section>
+<section id="trace">
+<div class="eyebrow">04　/　Trace 数据流</div>
+<h2>用同一批请求比较两种回放方式</h2>
+<p class="lead">只回放单路流式 Chat Completions 模型请求。保留消息和工具上下文，不重复执行外部工具写入。两类来源和两种引擎各自保留结果。</p>
+$figure04
+<div class="read"><div><b>冻结什么</b><p><code>freeze</code> 从本轮作答提取请求。<code>reference</code> 从已归档试次读取。非流式请求需显式启用 <code>streaming_copy</code>，计时只属于回放副本。</p></div>
+<div><b>怎样比较</b><p>AgentX 使用 <code>aiperf profile</code> 和本地 tokenizer。<code>timed</code> 从时间戳推断依赖。并发档位指根会话数，重叠请求可使在途数更高。</p></div>
+<div><b>哪些值可能缺失</b><p>TPOT 需要多块输出及首末精确计数。只有末尾 usage 时保留缺项。Goodput 同时检查成功、首响与完整耗时，计量边界在回放客户端。</p></div></div>
+<div class="refs">回放 <a href="../axplus/replay.py">replay.py</a>　计量 <a href="../axplus/wire.py">wire.py</a>　统计 <a href="../axplus/metrics.py">metrics.inference</a>　<a href="TEST_MATRIX.md">集中测试清单 ↗</a></div>
+</section>
+<section id="deployment">
+<div class="eyebrow">05　/　部署拓扑</div>
+<h2>先确定控制器运行在哪里</h2>
+<p class="lead">日常作答和回放只要求推理地址可达。显卡采样、竞争验证和缓存开关需要受控的测试环境。以下两种拓扑可分别使用。</p>
+$figure05
+<div class="read"><div><b>Mac 接入远端</b><p>填写可达的服务根地址，省略 <code>/v1</code>。<code>127.0.0.1</code> 指当前机器，只有服务或已准备好的本地转发在这里时才用它。</p></div>
+<div><b>3090 专项前提</b><p>实验主机需有服务描述、原配置、权重对应的 tokenizer、vLLM 指标端点与 <code>nvidia-smi</code>。翻译和办公场景按需准备独立环境。</p></div>
+<div><b>并发从 1 开始</b><p>先跑单题、单根会话，检查显存、温度和队列后再升档。开发配置含 16 路，切勿将全量计划当作单卡启动参数。</p></div></div>
+<div class="refs"><a href="CONTRACTS.md">环境与接口约定 ↗</a>　<a href="../tools/lab/run.py">tools.lab.run</a>　<a href="../tools/lab/adaptive.json">短时实验配置</a>　<a href="LAB-3090-20261218.md">实机前提与边界</a></div>
+</section>
+<section id="start">
+<div class="eyebrow">06　/　快速开始</div>
+<h2>先离线跑通，再接入模型</h2>
+<p class="lead">在项目根目录执行。页面只显示和复制命令，不会代表你执行程序。仅运行题库演示可用 <code>python3 -m taskforge demo --out .runs/first</code>。以下回放流程需要项目虚拟环境。</p>
+<article class="step"><h3><em>1</em>选定工作目录，核对版本</h3>
+<pre><code>.venv/bin/python -V
+.venv/bin/python -B -m axplus verify
+.venv/bin/python -B -m axplus plan --goals quality</code></pre>
+<p>正常应看到 <code>16 files OK</code> 和工具 <code>answer</code>。初始配置缺 <code>agent</code>、<code>tasks</code> 属于预期。verify 只核对本地 gaac-data 模块哈希，plan 不探测模型。</p>
+<details><summary>新机器首次安装 · 仅在项目没有 .venv 时使用</summary>
+<p>在 macOS / Linux 复制完整工程，含 vendor、tests 与 tools，进入实际项目根目录。核心模块使用 Python 3.11–3.13 标准库。示例使用 3.13，安装回放软件需要包源或本地镜像。</p>
+<pre><code>python3.13 -m venv .venv
+.venv/bin/python -m pip install -r requirements-agentx.txt
+.venv/bin/python -c 'from importlib.metadata import version; print(version("agentx-harness"))'</code></pre>
+<p>确认显示 <code>1.0.14</code>。安装软件不包含正式题库、模型或比赛数据。已有 uv 虚拟环境可能没有 pip，请勿覆盖当前环境。</p></details>
+</article>
+<article class="step"><h3><em>2</em>跑本机合成演示 <span class="flag">不需要 GPU</span></h3>
+<pre><code>HF_HUB_OFFLINE=1 .venv/bin/python -B tools/offline_demo.py</code></pre>
+<p>第一行输出本次目录。在该目录的 <code>run/</code> 下打开 <code>report.html</code>。应看到“有值指标 15 缺口 {}”且退出码为 0。AgentX 命令行真实运行，模型、工具、计量和评分使用本机模拟服务，<code>evidence_ready</code> 为 false。</p></article>
+<div class="callout"><b>只需了解系统，到这里即可。</b> 后续需要已配置好的 BookBridge、可信模型服务与相应访问权限。为避免意外产生负载，配置、计划、执行分开操作。</div>
+</section>
+<section id="live">
+<div class="eyebrow">07　/　BookBridge 接入</div>
+<h2>用一题翻译验证真实调用链</h2>
+<p class="lead">仓内 <code>agents/bookbridge-agent/</code> 提供 run_task 和 scene.json。此题只检查 Markdown 基础交付，仓内副本尚未实测。</p>
+<details><summary>首次安装被测 Agent · 与测试 Agent 的环境分开</summary>
+<pre><code>python3 -m venv agents/bookbridge-agent/.venv
+agents/bookbridge-agent/.venv/bin/python -m pip install -r agents/bookbridge-agent/requirements/app.lock
+python3 -B -m taskforge doctor</code></pre>
+<p>核对 bookbridge_path 和 bookbridge_missing。解压后如缺执行权限，执行 <code>chmod +x agents/bookbridge-agent/run_task</code>。</p></details>
+<article class="step"><h3><em>3</em>写入单题配置并检查计划 <span class="flag">不发请求</span></h3>
+<p>示例沿用实验主机的本地地址与模型名，请换成实际可达值。根地址不含路径。有鉴权时由环境变量 <code>GAAC_UPSTREAM_KEY</code> 提供，密钥不要写进 JSON。</p>
+<pre><code>.venv/bin/python -B -m tools.bookbridge.quickstart \
+  --upstream http://127.0.0.1:18080 --model gaac-qwen3-4b &amp;&amp;
+.venv/bin/python -B -m axplus plan --config config/local.json --goals quality</code></pre>
+<p>用 <code>--bb</code> 指定外部版本。切换目录后用 <code>--out</code> 创建新配置并同步后续路径。核对 agent 和 tasks 路径，确认 answer 的 missing 为空。回放时另加 <code>--tokenizer</code> 指向本地目录。</p>
+</article>
+<article class="step"><h3><em>4</em>运行与检查 <span class="flag live">实际调用模型</span></h3>
+<pre><code>.venv/bin/python -B -m axplus run --config config/local.json \
+  --goals quality --out .runs/bb-quality-01</code></pre>
+<p>双击 <code>.runs/bb-quality-01/report.html</code>。核对 <code>review.json</code> 中的 gaps 和逐题的 qualified、accepted。要重新测量请换新的输出目录。退出码 0 只表示本次练习计划没有未完成动作。</p>
+<details><summary>继续验证单会话回放 · 会重新作答并调用推理服务</summary>
+<pre><code>.venv/bin/python -B -m axplus plan --config config/local.json --goals timed-freeze-1
+.venv/bin/python -B -m axplus run --config config/local.json \
+  --goals timed-freeze-1 --out .runs/bb-timed-01</code></pre>
+<p>先作答再冻结，最后走时序回放。服务需支持流式副本和分块用量。若已准备 tokenizer 与 AIPerf，可另选 <code>agentx-freeze-1</code> 并更换输出目录。</p></details>
+</article>
+<div class="refs"><a href="../agents/bookbridge-agent/README.md">仓内 BookBridge</a>　<a href="../tools/bookbridge/quickstart.py">配置生成器</a>　<a href="../tools/bookbridge/adapter.py">单题适配器</a>　<a href="CONTRACTS.md">接入其他 Agent 与独立评审 ↗</a></div>
+</section>
+<section id="goals">
+<div class="eyebrow">08　/　使能清单</div>
+<h2>每个测试目标需要哪些工具</h2>
+<p class="lead">工具依赖来自 <a href="../config/development.json">development.json</a> 和 <code>plan()</code>。控制器决定实际执行顺序。可在交互版切换参考 Trace，对照两种配置的计划。</p>
+<div class="static-plan"><b>默认配置下的例子</b><p>quality 只调用 answer。timed-freeze-1 依次调用 answer → freeze → timed-freeze-1。用下列命令检查目标所需工具和 missing 字段，不会启动推理。</p>
+<pre><code>.venv/bin/python -B -m axplus plan --goals timed-freeze-1</code></pre></div>
+<div class="explorer enhanced">
+<div class="chooser"><label>目标<select id="goal">$options</select></label>
+<label>统一参考 Trace<select id="source"><option value="default">未提供 · 默认配置</option><option value="reference">已提供 frozen_traces</option></select></label></div>
+<div class="dynamic" aria-live="polite"><strong id="summary"></strong><div id="graph"></div><p id="tip"></p></div>
+<pre><code id="planCommand"></code></pre>
+<p>未提供参考时命令使用开发配置。若已选统一参考 Trace，请确保本地配置有该项及对应并发档位。计划仅检查声明的必需项与 AIPerf 路径，还需验证后端、模型和独立证据。</p>
+</div>
+<div class="matrix">
+<h3>15 项核心指标如何使能</h3>
+<table><thead><tr><th>目标</th><th>工具或路径</th><th>需要准备或核验</th></tr></thead>
+<tbody>
+<tr><td>AG-1 · A02</td><td>answer</td><td>agent、tasks 与质量判定。quality 只跑基准，直接选 AG-1 会再做带压质量测试。</td></tr>
+<tr><td>A03 · AG-3</td><td>answer → cost</td><td>accounting 核对付费明细与 GPU 分配租约。缺哪一侧就保留该项待核。</td></tr>
+<tr><td>INF-1 · INF-2 <br>INF-7 · INF-6</td><td>agentx / timed</td><td>单路流式模型、发送及终态、精确 Token 计数。按指标选会展开各并发档。</td></tr>
+<tr><td>KV-2</td><td>cache</td><td>cache_control 负责关、开、清理、预热与恢复回执。会改变后端配置。</td></tr>
+<tr><td>KV-4 · E3.4</td><td>probe 四档</td><td>无压力、等待、竞争、叠加。竞争档需 pressure_verifier 或自适应采样证明。</td></tr>
+<tr><td>RES-1 · RES-2</td><td>pressure</td><td>固定前景、背景施压、撤压和连续达标窗口。先核对 resilience 负载与阈值。</td></tr>
+<tr><td>AG-4 · AG-5</td><td>fault 三场景</td><td>合格对照、实际注入、state_verifier。无损恢复另需检查点、保留记录与写入台账。</td></tr>
+</tbody></table></div>
+<p class="callout"><b>全量计划要补齐两类来源。</b> <code>all</code> 包含 reference，即使未提供 frozen_traces 仍会列出阻塞项。专项默认用 freeze，提供统一参考后改用 reference，带压质量还需要基准作答。</p>
+</section>
+<section id="ops">
+<div class="eyebrow">09　/　运行维护</div>
+<h2>从报告追到原始记录</h2>
+<p class="lead">检查本次运行目录。下面以单题练习为例，其他运行替换目录即可。证据内可能包含题面、模型正文与工具响应，勿直接共享整个 .runs。</p>
+<div class="filemap">
+<div><strong>看结论</strong><code>report.html</code><code>review.json</code><small>可视化结果与缺项</small></div>
+<div><strong>核对分组</strong><code>quality-report.json</code><code>performance-report.json</code><small>每题 / 每个工具</small></div>
+<div><strong>查动作</strong><code>memory.json</code><code>events.jsonl</code><small>最新状态与发生顺序</small></div>
+<div><strong>找证据</strong><code>&lt;工具&gt;/result.json</code><code>&lt;工具&gt;/evidence/</code><small>按工具查看可用记录</small></div></div>
+<article class="step"><h3>看状态与重新出报告</h3>
+<pre><code>.venv/bin/python -B -m axplus status --out .runs/bb-quality-01
+.venv/bin/python -B -m axplus report --out .runs/bb-quality-01</code></pre>
+<p>有 <code>memory.json</code> 后才能查看状态。第二行等汇总完成再执行，只重建 HTML。运行期间如需暂停，在另一个终端执行 <code>touch .runs/bb-quality-01/STOP</code>。当前动作结束后停止。移走 STOP 后以同一配置、目标、代码和目录继续未执行动作。</p></article>
+<div class="matrix"><h3>按现象排查</h3><table><thead><tr><th>现象</th><th>先查哪里</th><th>下一步</th></tr></thead><tbody>
+<tr><td>退出码 2</td><td>review.json</td><td>检查 gaps。acceptance / formal 还要求 evidence_ready。修复失败、阻塞或中断后用新目录复测。</td></tr>
+<tr><td>有分却未合格</td><td>试次内 quality.json</td><td>查看 accounting、integrity 与 audit。模型从未上报 cached_tokens 时可能对账失败，别用假零补齐。</td></tr>
+<tr><td>回放失败</td><td>工具 evidence/</td><td>检查请求模型名、stream、tokenizer、engine.log 以及 sent.jsonl 与 terminal.jsonl 是否匹配。</td></tr>
+<tr><td>缺少恢复证据</td><td>state.json / restore.json</td><td>前者检查任务状态与重复写入，后者核实缓存恢复。恢复未确认前暂停对该服务继续施压。</td></tr>
+</tbody></table></div>
+<div class="refs"><a href="../README.md">项目入口</a>　<a href="CONTRACTS.md">接入约定</a>　<a href="TEST_MATRIX.md">测试清单</a>　<a href="GUIDE_CHECKS.md">验证记录</a>　<a class="pdf" href="architecture.pdf">打印版 PDF</a></div>
+<p class="fine">适用 GAAC AgentX Plus v0.1 · A 版指标 v0.2 · AgentX 1.0.14 · gaac-data $vendor · 源码摘要 $sha。L0 工程指南，由部署人员验证流程、评测人员核对证据，未人工签核。单文件可离线阅读，源码、报告和记录链接依赖项目目录。</p>
+</section>
+<footer>GAAC　/　AgentX Plus <a href="#top">回到顶部 ↑</a></footer>
+</main>
+<dialog aria-label="查看大图"><div class="controls"><strong>图形预览</strong><button id="minus" aria-label="缩小">−</button><button id="reset">适应宽度</button><button id="plus" aria-label="放大">＋</button><button id="close">关闭</button></div><div class="viewport"><img alt=""/></div></dialog>
+<script type="application/json" id="plans">$data</script>
+<script>$script</script>
+</body></html>

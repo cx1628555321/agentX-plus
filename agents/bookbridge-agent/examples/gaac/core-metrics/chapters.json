@@ -1,0 +1,37 @@
+{
+  "schema": "gaac-task/1",
+  "task_id": "deep-research-bookbridge-chapters",
+  "track": "deep-research",
+  "task_set": "practice",
+  "version": "bookbridge-core-1",
+  "needs_search": false,
+  "time_limit_s": 60,
+  "inputs": [],
+  "prompt": "{\"title\":\"BookBridge chapters\",\"text\":\"第一章 渡口\\n\\n天还没有亮，河上的雾便升了起来。码头边卖茶的人把炉门打开，给等船的客人递去一壶热茶。小女孩把手里的木牌擦干净，写下船名，又跑回岸边问祖母今天会不会下雨。祖母抬头看天，说早饭前大概不会。她把篮子放在长凳上，让女孩记得数清篮里送给对岸客人的梨。篮里有九个梨，其中两个还带着嫩叶。\\n\\n船夫没有催人上船。他先把缆绳绕在木桩上，又走到船尾看了一眼水面。那里的水比往常平静，几个水鸟贴着河面向南飞去。他解开另一根绳索，掸了掸衣袖上的雨珠，示意客人把行李放到船中央。木板被早晨的露水打湿，老人因此放慢脚步，一只手扶着扶手，另一只手拎着包裹。小女孩问他要去哪里，他把票递给她看。\\n\\n第二章 对岸\\n\\n上岸后，女孩没有立刻回家。她把木牌交给守渡口的人，又沿着石路走到集市门口。那里刚开张的面包店飘来香味，店主请她帮忙把门旁的长凳拖进屋里。女孩应了一声，先把梨放在桌上，然后从衣袋里取出一封没有封口的信。信上只写了三句话，头一句问候，第二句约定在黄昏见面，最后一句提醒收信人带一把伞。\",\"target\":\"en\",\"chunk_chars\":200}",
+  "deliverables": [
+    {
+      "path": "chapters/translation.md",
+      "kind": "md",
+      "min_bytes": 1
+    }
+  ],
+  "grading": {
+    "kind": "rubric",
+    "pass_score": 60,
+    "checks": [
+      {
+        "id": "nonempty-translation",
+        "type": "exists",
+        "file": "chapters/translation.md",
+        "weight": 1
+      },
+      {
+        "id": "minimum-content",
+        "type": "min_chars",
+        "file": "chapters/translation.md",
+        "value": 300,
+        "weight": 1
+      }
+    ]
+  }
+}

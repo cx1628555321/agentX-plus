@@ -1,0 +1,158 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="960" viewBox="0 0 960 960"
+     role="img" aria-labelledby="title desc" lang="zh-CN">
+  <title id="title">TaskForge 登录方式与出题流程</title>
+  <desc id="desc">订阅登录和客户端 API 共用当前会话的 start、编写答卷、finish 流程。
+    独立命令行工具用 build --author，直连模型用 build --api 和出题专用密钥。
+    所有路径都要通过校验才能入库。测试需要另行启动，使用独立的被测服务配置。
+    真实账户、接口和计费未验证。</desc>
+  <defs>
+    <style>
+      text {font-family:Inter,-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#132e50;font-size:18px}
+      .title {font-size:26px;font-weight:720}
+      .label {font-size:20px;font-weight:680}
+      .small {font-size:16px;fill:#405d7a}
+      .info {font-size:17px;fill:#405d7a}
+      .code {font-family:ui-monospace,Menlo,Consolas,monospace;font-size:17px;font-weight:600}
+      .num {font-size:15px;font-weight:700;fill:white;text-anchor:middle}
+      .blue {fill:#1d53b3}
+      .violet {fill:#663db5}
+      .teal {fill:#006d60}
+      .line {fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+      .box {stroke-width:1.4}
+    </style>
+    <marker id="blue" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse"
+            markerWidth="10" markerHeight="10" orient="auto">
+      <path d="M0 0 10 5 0 10 2 5Z" fill="#2457c5"/>
+    </marker>
+    <marker id="violet" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse"
+            markerWidth="10" markerHeight="10" orient="auto">
+      <path d="M0 0 10 5 0 10 2 5Z" fill="#663db5"/>
+    </marker>
+    <marker id="teal" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse"
+            markerWidth="10" markerHeight="10" orient="auto">
+      <path d="M0 0 10 5 0 10 2 5Z" fill="#007566"/>
+    </marker>
+    <marker id="navy" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse"
+            markerWidth="10" markerHeight="10" orient="auto">
+      <path d="M0 0 10 5 0 10 2 5Z" fill="#456482"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="958" height="958" rx="18" fill="#f6f9fe" stroke="#d5e2f2"/>
+  <text class="title" x="26" y="44">TaskForge 登录方式与出题流程</text>
+  <rect x="674" y="16" width="260" height="37" rx="18" fill="#fff3df" stroke="#f1d6ad"/>
+  <text x="804" y="41" text-anchor="middle" style="fill:#8c4a09;font-weight:620;font-size:16px">真实账户、接口与计费未验证</text>
+
+  <rect x="26" y="74" width="34" height="27" rx="8" fill="#132e50"/>
+  <text class="num" x="43" y="93">01</text>
+  <text class="label" x="72" y="95">选择一种认证方式</text>
+  <rect x="394" y="74" width="34" height="27" rx="8" fill="#132e50"/>
+  <text class="num" x="411" y="93">02</text>
+  <text class="label" x="440" y="95">按对应方式启动出题</text>
+  <text class="small" x="900" y="95" text-anchor="end">失败时不自动切换</text>
+
+  <!-- Both client authentication options use the same local file handoff. -->
+  <g class="box" stroke="#afc9f4">
+    <rect x="26" y="118" width="310" height="83" rx="12" fill="white"/>
+    <rect x="26" y="213" width="310" height="83" rx="12" fill="white"/>
+    <rect x="394" y="118" width="506" height="178" rx="12" fill="#eaf2ff"/>
+  </g>
+  <text class="label blue" x="46" y="152">订阅账户登录</text>
+  <text class="info" x="46" y="181">在客户端选择已登录的账户</text>
+  <text class="label blue" x="46" y="247">客户端已配置 API</text>
+  <text class="info" x="46" y="276">由客户端管理密钥与模型</text>
+  <g class="line" stroke="#2457c5">
+    <path d="M336 159H354Q365 159 365 170V244Q365 255 354 255H336"/>
+    <path d="M365 207H390" marker-end="url(#blue)"/>
+  </g>
+  <circle cx="365" cy="207" r="4" fill="#2457c5"/>
+  <text class="label blue" x="414" y="150">当前 AI 会话出题</text>
+  <text class="info" x="414" y="179">Codex、Claude Code 或 Antigravity</text>
+  <g fill="white">
+    <rect x="414" y="197" width="88" height="43" rx="8"/>
+    <rect x="533" y="197" width="226" height="43" rx="8"/>
+    <rect x="790" y="197" width="90" height="43" rx="8"/>
+  </g>
+  <g text-anchor="middle">
+    <text class="code blue" x="458" y="224">start</text>
+    <text class="blue" x="646" y="224">写入 responses.json</text>
+    <text class="code blue" x="835" y="224">finish</text>
+  </g>
+  <g class="line" stroke="#2457c5" marker-end="url(#blue)">
+    <path d="M508 219H527"/>
+    <path d="M765 219H784"/>
+  </g>
+  <text class="info" x="414" y="273">提供项目路径和本机读写、终端权限，无需另配密钥</text>
+
+  <!-- Independent process with its own CLI authentication policy. -->
+  <rect class="box" x="26" y="312" width="310" height="110" rx="12" fill="white" stroke="#cfbff2"/>
+  <rect class="box" x="394" y="312" width="506" height="110" rx="12" fill="#f2edff" stroke="#cfbff2"/>
+  <text class="label violet" x="46" y="345">独立 CLI 已完成认证</text>
+  <text class="info" x="46" y="375">配置 codex、claude 或 agy</text>
+  <text class="info" x="46" y="401">由所选工具决定认证方式</text>
+  <path class="line" d="M336 367H390" stroke="#663db5" marker-end="url(#violet)"/>
+  <text class="label violet" x="414" y="345">启动独立 CLI 逐题生成</text>
+  <text class="code violet" x="414" y="375">build --author codex</text>
+  <text class="info" x="414" y="401">也可将 codex 换为 claude 或 antigravity</text>
+
+  <!-- Direct HTTP requests use the author key for the selected service. -->
+  <rect class="box" x="26" y="438" width="310" height="126" rx="12" fill="white" stroke="#9ed9cd"/>
+  <rect class="box" x="394" y="438" width="506" height="126" rx="12" fill="#e5f7f3" stroke="#9ed9cd"/>
+  <text class="label teal" x="46" y="473">TaskForge 直连 API</text>
+  <text class="info" x="46" y="505">通过环境变量注入出题密钥</text>
+  <text class="code teal" x="46" y="536">GAAC_AUTHOR_*_KEY</text>
+  <path class="line" d="M336 501H390" stroke="#007566" marker-end="url(#teal)"/>
+  <text class="label teal" x="414" y="473">直接请求模型服务</text>
+  <text class="code teal" x="414" y="505">build --api openai --agent-model MODEL</text>
+  <text class="info" x="414" y="536">协议可选 openai、openai-chat、anthropic、gemini</text>
+
+  <!-- A single collector avoids implying a chain of paid calls. -->
+  <g class="line" stroke="#456482">
+    <path d="M900 207H920Q930 207 930 217V578Q930 588 920 588H166Q156 588 156 598V612"
+          marker-end="url(#navy)"/>
+    <path d="M900 367H930M900 501H930"/>
+  </g>
+  <g fill="#456482">
+    <circle cx="930" cy="367" r="4"/>
+    <circle cx="930" cy="501" r="4"/>
+  </g>
+  <rect x="26" y="616" width="260" height="108" rx="12" fill="#17395f"/>
+  <rect class="box" x="330" y="616" width="260" height="108" rx="12" fill="#fff" stroke="#bdcfe4"/>
+  <rect class="box" x="634" y="616" width="300" height="108" rx="12" fill="#fff" stroke="#bdcfe4" stroke-dasharray="6 4"/>
+  <g class="line" stroke="#456482" marker-end="url(#navy)">
+    <path d="M286 670H326"/>
+    <path d="M590 670H630" stroke-dasharray="5 5"/>
+  </g>
+  <g text-anchor="middle">
+    <text class="label" x="156" y="649" style="fill:white">TaskForge 逐题校验</text>
+    <text class="info" x="156" y="680" style="fill:#e5effc">题面、译文、评分表与变体</text>
+    <text class="info" x="156" y="706" style="fill:#e5effc">整批通过后入库</text>
+    <text class="label" x="460" y="649">练习题库</text>
+    <text class="info" x="460" y="680">公开题面单独提供</text>
+    <text class="info" x="460" y="706">含答案报告仅供评审</text>
+    <text class="label" x="784" y="649">另行授权后执行 test</text>
+    <text class="info" x="784" y="680">被测服务按需配置独立密钥</text>
+    <text class="code" x="784" y="706">GAAC_UPSTREAM_KEY</text>
+  </g>
+  <text class="small" x="26" y="753">会话模式由 finish 生成 HTML。CLI 或 API 建库后，可用 report 导出。虚线表示可选的测试阶段。</text>
+
+  <!-- Only the direct API route reads these variables. -->
+  <path d="M26 771H934" stroke="#d2dfee"/>
+  <text class="label teal" x="26" y="801">直连 API 密钥速查</text>
+  <text class="small" x="934" y="800" text-anchor="end">按所选服务配置一个环境变量，密钥不写入命令或对话</text>
+  <g fill="#fff" stroke="#b5dcd4">
+    <rect x="26" y="816" width="444" height="55" rx="9"/>
+    <rect x="490" y="816" width="444" height="55" rx="9"/>
+    <rect x="26" y="881" width="444" height="55" rx="9"/>
+    <rect x="490" y="881" width="444" height="55" rx="9"/>
+  </g>
+  <text x="42" y="850">OpenAI</text>
+  <text x="506" y="850">Claude</text>
+  <text x="42" y="915">Gemini</text>
+  <text x="506" y="915">自定义 --api-base</text>
+  <g text-anchor="end">
+    <text class="code teal" x="454" y="850">GAAC_AUTHOR_OPENAI_KEY</text>
+    <text class="code teal" x="918" y="850">GAAC_AUTHOR_ANTHROPIC_KEY</text>
+    <text class="code teal" x="454" y="915">GAAC_AUTHOR_GEMINI_KEY</text>
+    <text class="code teal" x="918" y="915">GAAC_AUTHOR_COMPAT_KEY</text>
+  </g>
+</svg>

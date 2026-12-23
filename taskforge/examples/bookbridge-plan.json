@@ -1,0 +1,10 @@
+{
+  "version": "bb-pilot-1",
+  "goals": [
+    {"id":"bb-01","focus":"叙事细节与物体变化","target":"en","style":"literary","chunks":1},
+    {"id":"bb-02","focus":"数量、单位与修正记录","target":"en","style":"plain","chunks":1},
+    {"id":"bb-03","focus":"中日翻译与地点纠正","target":"ja","style":"faithful","chunks":1},
+    {"id":"bb-04","focus":"对话、重复术语与身份区分","target":"en","style":"faithful","chunks":1},
+    {"id":"bb-05","focus":"跨章衔接、事件顺序与去重","target":"en","style":"literary","chunks":3}
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schema": "gaac-task/1",
+  "task_id": "deep-research-bb-05",
+  "track": "deep-research",
+  "task_set": "practice",
+  "version": "bb-pilot-1",
+  "needs_search": false,
+  "time_limit_s": 120,
+  "inputs": [],
+  "prompt": "{\"title\": \"潮汐簿的三次交接\", \"text\": \"第一章 借阅\\n\\n清晨，林禾从灯塔管理员手里借走了那本潮汐簿。她在封面内侧夹了一张蓝色书签，没有在纸上写字。\\n\\n第二章 暂存\\n\\n到了中午，林禾把潮汐簿交给邮差保管，自己去修岸边的钟。邮差把它锁进了编号为27的抽屉。\\n\\n第三章 归还\\n\\n黄昏，林禾从邮差那里取回潮汐簿，亲手还给灯塔管理员。蓝色书签仍夹在原处，岸边的钟又响了。\", \"target\": \"en\", \"style\": \"literary\", \"glossary\": {\"林禾\": \"Lin He\", \"潮汐簿\": \"Tide Ledger\"}, \"chunk_chars\": 500}",
+  "deliverables": [
+    {
+      "path": "translation.md",
+      "kind": "md",
+      "min_bytes": 1
+    }
+  ]
+}

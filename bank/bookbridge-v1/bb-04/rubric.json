@@ -1,0 +1,84 @@
+{
+  "pass_score": 80,
+  "criteria": [
+    {
+      "id": "name",
+      "label": "设备名 Verdant 出现至少三次",
+      "weight": 25,
+      "required": true,
+      "all": [
+        [
+          "Verdant"
+        ]
+      ],
+      "times": 3
+    },
+    {
+      "id": "speaker",
+      "label": "人名与学徒身份",
+      "weight": 15,
+      "all": [
+        [
+          "Zhou Ning"
+        ],
+        [
+          "apprentice",
+          "trainee"
+        ]
+      ]
+    },
+    {
+      "id": "repair",
+      "label": "旧发电机被送修",
+      "weight": 25,
+      "required": true,
+      "all": [
+        [
+          "repair",
+          "maintenance",
+          "workshop"
+        ],
+        [
+          "old generator",
+          "older generator",
+          "old power generator"
+        ]
+      ],
+      "exclude": [
+        "new generator away"
+      ]
+    },
+    {
+      "id": "tower",
+      "label": "白塔与供电信息",
+      "weight": 20,
+      "required": true,
+      "all": [
+        [
+          "White Tower"
+        ],
+        [
+          "power",
+          "electricity"
+        ]
+      ]
+    },
+    {
+      "id": "key",
+      "label": "备用钥匙和桌子",
+      "weight": 15,
+      "all": [
+        [
+          "spare key",
+          "backup key",
+          "extra key"
+        ],
+        [
+          "table",
+          "desk"
+        ]
+      ]
+    }
+  ],
+  "manual": "检查对话说话人、代词指向、谁被送修，以及备用钥匙的位置。专名必须跨段一致。"
+}

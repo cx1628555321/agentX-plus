@@ -1,0 +1,18 @@
+{
+  "schema": "gaac-task/1",
+  "task_id": "deep-research-bb-02",
+  "track": "deep-research",
+  "task_set": "practice",
+  "version": "bb-pilot-1",
+  "needs_search": false,
+  "time_limit_s": 120,
+  "inputs": [],
+  "prompt": "{\"title\": \"仓库的更正单\", \"text\": \"北库收到36箱玻璃杯。第一次检查发现8箱的外包装受潮，其余28箱直接入库。复检后，工作人员只更换了纸箱，没有丢弃任何玻璃杯。每箱净重1.25千克，运费按箱数计算。\", \"target\": \"en\", \"style\": \"plain\", \"glossary\": {\"北库\": \"North Depot\"}, \"chunk_chars\": 500}",
+  "deliverables": [
+    {
+      "path": "translation.md",
+      "kind": "md",
+      "min_bytes": 1
+    }
+  ]
+}

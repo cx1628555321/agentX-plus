@@ -1,0 +1,30 @@
+{
+  "schema": "gaac-task/1",
+  "task_id": "deep-research-bookbridge-smoke",
+  "track": "deep-research",
+  "task_set": "practice",
+  "version": "bookbridge-smoke-1",
+  "needs_search": false,
+  "time_limit_s": 60,
+  "inputs": [],
+  "prompt": "{\"title\":\"书桥翻译接入测试\",\"text\":\"细雨停了。她推窗望向河上的小船。\",\"target\":\"en\"}",
+  "deliverables": [
+    {
+      "path": "translation.md",
+      "kind": "md",
+      "min_bytes": 1
+    }
+  ],
+  "grading": {
+    "kind": "rubric",
+    "pass_score": 60,
+    "checks": [
+      {
+        "id": "smoke-file-exists",
+        "type": "exists",
+        "file": "translation.md",
+        "weight": 1
+      }
+    ]
+  }
+}

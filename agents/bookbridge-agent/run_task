@@ -1,0 +1,12 @@
+#!/bin/sh
+set -eu
+root=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+if [ -n "${BOOKBRIDGE_PYTHON:-}" ]; then
+    python="$BOOKBRIDGE_PYTHON"
+elif [ -x "$root/.venv/bin/python" ]; then
+    python="$root/.venv/bin/python"
+else
+    python=python3
+fi
+export PYTHONPATH="$root"
+exec "$python" -B -m bookbridge.gaac_task "$@"

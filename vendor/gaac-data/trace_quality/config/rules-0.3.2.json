@@ -1,0 +1,76 @@
+{
+  "rules_version": "tq-rules-0.3.2",
+  "thresholds": {
+    "env_tail_failed": 3,
+    "env_tool_window": 5,
+    "env_tool_min": 3,
+    "window_frac": 0.97,
+    "budget_frac": 0.9,
+    "loop_sig_repeat": 4,
+    "loop_sig_stale": 3,
+    "loop_stale_run": 8,
+    "loop_resend_run": 3,
+    "loop_tail": 3,
+    "recover_turns": 3,
+    "lucky_ungrounded": 0.5,
+    "long_pause_s": 120,
+    "compaction_ratio": 0.5,
+    "forced_compaction_frac": 0.9
+  },
+  "sensitivity_steps": {
+    "env_tail_failed": 1,
+    "env_tool_window": 1,
+    "env_tool_min": 1,
+    "window_frac": 0.02,
+    "budget_frac": 0.05,
+    "loop_sig_repeat": 1,
+    "loop_sig_stale": 1,
+    "loop_stale_run": 2,
+    "loop_resend_run": 1,
+    "loop_tail": 1,
+    "lucky_ungrounded": 0.1
+  },
+  "weights_candidate": {
+    "redundancy": 0.3,
+    "tool": 0.2,
+    "cache": 0.2,
+    "yield": 0.2,
+    "grounding": 0.1
+  },
+  "min_score_coverage": 0.5,
+  "context_windows": [
+    [
+      "deepseek",
+      262144
+    ],
+    [
+      "kimi",
+      262144
+    ],
+    [
+      "claude-haiku",
+      200000
+    ],
+    [
+      "claude",
+      1000000
+    ]
+  ],
+  "wall_budget_s": {
+    "_doc": "track wall-clock budgets (configuration input). For Harbor sessions the task's own declared agent timeout (config/task_agent_timeouts.json, task metadata) is used first; these per-track values are the fallback",
+    "PPT": 2700,
+    "财报": 2700,
+    "财报(XLSX)": 2700,
+    "深度调研": 3600,
+    "深度调研(256K压缩)": 3600,
+    "DA-Code": 600,
+    "TB2.1(Terminal-Bench)": 900
+  },
+  "changes_from_0.2": [
+    "tool-call signatures fold whitespace runs inside string arguments (tq_content.norm_args)",
+    "wall budget: task-declared agent timeout first, track default as fallback"
+  ],
+  "changes_from_0.3.1": [
+    "metrics only: failed_upstream_n is null (with unknown_reason) for sources that record no HTTP status for model calls (layer C third-party conversions and layer B lite); verdicts, rules, scores and flags are identical to 0.3.1."
+  ]
+}

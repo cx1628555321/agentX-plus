@@ -1,0 +1,1 @@
+North Depot received 36 cartons of drinking glasses. The first inspection found damp outer packaging on 8 cartons. The other 28 went straight into storage. After a second inspection, staff replaced only the cardboard boxes. No glasses were discarded. Each carton weighed 1.25 kg net. Shipping was charged by the carton.

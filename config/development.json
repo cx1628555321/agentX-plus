@@ -1,0 +1,30 @@
+{
+  "mode": "practice",
+  "upstream": "http://127.0.0.1:30000",
+  "model": "local-model",
+  "agent": [],
+  "tasks": [],
+  "frozen_traces": [],
+  "rounds": 1,
+  "task_slots": 3,
+  "task_tracks": ["ppt", "finance", "deep-research"],
+  "concurrency": [1, 4, 8, 16],
+  "stress_concurrency": [4,16],
+  "aiperf": ".venv/bin/aiperf",
+  "tokenizer": "",
+  "timeout_s": 60,
+  "engine_timeout_s": 1800,
+  "slo": {"ttft_ms": 500, "e2e_ms": 3000},
+  "cache_concurrency": 1,
+  "min_pairs": 1,
+  "background_c": 4,
+  "wait_s": 2,
+  "probe_sessions": 2,
+  "restore_limit_ms": 3000,
+  "resilience": {
+    "window_s": 10, "per_window": 10, "background_per_window": 100,
+    "max_inflight": 20, "min_bg": 5,
+    "observe": 6, "k": 3, "min_rps": 0.8,
+    "success_pct": 98, "p95_ms": 500
+  }
+}

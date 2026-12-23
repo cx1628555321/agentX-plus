@@ -1,0 +1,234 @@
+{
+  "reference": {
+    "quality_score": 100,
+    "quality_pass": true,
+    "native_pass": true,
+    "criteria": [
+      {
+        "id": "station",
+        "label": "4 月 18 日与站名",
+        "weight": 20,
+        "required": true,
+        "passed": true,
+        "points": 20,
+        "hits": [
+          1,
+          1
+        ],
+        "conflicts": []
+      },
+      {
+        "id": "umbrella",
+        "label": "保留绿色雨伞",
+        "weight": 15,
+        "required": false,
+        "passed": true,
+        "points": 15,
+        "hits": [
+          1,
+          2
+        ],
+        "conflicts": []
+      },
+      {
+        "id": "engraving",
+        "label": "伞柄与猫的细节",
+        "weight": 15,
+        "required": false,
+        "passed": true,
+        "points": 15,
+        "hits": [
+          1,
+          1
+        ],
+        "conflicts": []
+      },
+      {
+        "id": "time",
+        "label": "保留 17:30 及截止含义",
+        "weight": 20,
+        "required": true,
+        "passed": true,
+        "points": 20,
+        "hits": [
+          1,
+          1
+        ],
+        "conflicts": []
+      },
+      {
+        "id": "direction",
+        "label": "由西口改到东口",
+        "weight": 30,
+        "required": true,
+        "passed": true,
+        "points": 30,
+        "hits": [
+          1
+        ],
+        "conflicts": []
+      }
+    ],
+    "scorer": "bookbridge-literal-v1",
+    "human_review": "待复核"
+  },
+  "alternative": {
+    "quality_score": 100,
+    "quality_pass": true,
+    "native_pass": true,
+    "criteria": [
+      {
+        "id": "station",
+        "label": "4 月 18 日与站名",
+        "weight": 20,
+        "required": true,
+        "passed": true,
+        "points": 20,
+        "hits": [
+          1,
+          1
+        ],
+        "conflicts": []
+      },
+      {
+        "id": "umbrella",
+        "label": "保留绿色雨伞",
+        "weight": 15,
+        "required": false,
+        "passed": true,
+        "points": 15,
+        "hits": [
+          1,
+          2
+        ],
+        "conflicts": []
+      },
+      {
+        "id": "engraving",
+        "label": "伞柄与猫的细节",
+        "weight": 15,
+        "required": false,
+        "passed": true,
+        "points": 15,
+        "hits": [
+          1,
+          1
+        ],
+        "conflicts": []
+      },
+      {
+        "id": "time",
+        "label": "保留 17:30 及截止含义",
+        "weight": 20,
+        "required": true,
+        "passed": true,
+        "points": 20,
+        "hits": [
+          1,
+          1
+        ],
+        "conflicts": []
+      },
+      {
+        "id": "direction",
+        "label": "由西口改到东口",
+        "weight": 30,
+        "required": true,
+        "passed": true,
+        "points": 30,
+        "hits": [
+          1
+        ],
+        "conflicts": []
+      }
+    ],
+    "scorer": "bookbridge-literal-v1",
+    "human_review": "待复核"
+  },
+  "negative": {
+    "quality_score": 70,
+    "quality_pass": false,
+    "native_pass": true,
+    "criteria": [
+      {
+        "id": "station",
+        "label": "4 月 18 日与站名",
+        "weight": 20,
+        "required": true,
+        "passed": true,
+        "points": 20,
+        "hits": [
+          1,
+          1
+        ],
+        "conflicts": []
+      },
+      {
+        "id": "umbrella",
+        "label": "保留绿色雨伞",
+        "weight": 15,
+        "required": false,
+        "passed": true,
+        "points": 15,
+        "hits": [
+          1,
+          2
+        ],
+        "conflicts": []
+      },
+      {
+        "id": "engraving",
+        "label": "伞柄与猫的细节",
+        "weight": 15,
+        "required": false,
+        "passed": true,
+        "points": 15,
+        "hits": [
+          1,
+          1
+        ],
+        "conflicts": []
+      },
+      {
+        "id": "time",
+        "label": "保留 17:30 及截止含义",
+        "weight": 20,
+        "required": true,
+        "passed": true,
+        "points": 20,
+        "hits": [
+          1,
+          1
+        ],
+        "conflicts": []
+      },
+      {
+        "id": "direction",
+        "label": "由西口改到东口",
+        "weight": 30,
+        "required": true,
+        "passed": false,
+        "points": 0,
+        "hits": [
+          0
+        ],
+        "conflicts": [
+          "東口から西口"
+        ]
+      }
+    ],
+    "scorer": "bookbridge-literal-v1",
+    "human_review": "待复核"
+  },
+  "variant": [
+    "17:30",
+    "17時30分"
+  ],
+  "fault": {
+    "id": "direction",
+    "swap": [
+      "西口から東口",
+      "東口から西口"
+    ]
+  }
+}

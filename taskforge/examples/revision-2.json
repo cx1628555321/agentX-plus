@@ -1,0 +1,21 @@
+{
+  "version": "bb-pilot-2",
+  "changes": {
+    "bb-01": {
+      "boat": {
+        "all": [["ticket stub", "ticket-stub", "ticket receipt", "counterfoil"], ["boat"], ["puddle","pool of water"]]
+      }
+    },
+    "bb-03": {
+      "umbrella": {"required":true,"exclude":["伞","绿色"]},
+      "engraving":{"all":[["柄","持ち手","取っ手","ハンドル"],["猫","ネコ","ねこ"]]}
+    },
+    "bb-05":{
+      "return":{
+        "label":"交还灯塔方并保留钟声",
+        "all":[["returned it to the lighthouse","returned the tide ledger to the lighthouse","gave it back to the lighthouse","handed it back to the lighthouse","brought it back to the lighthouse","gave the tide ledger back to the lighthouse","handed the tide ledger back to the lighthouse","handed it over to the lighthouse","handed the tide ledger over to the lighthouse","passed it back to the lighthouse","gave it back to the keeper of the lighthouse"],["clock"],["rang","chimed","ringing","sounded","struck"]],
+        "exclude":["returned it to the postman","handed it over to the postman","did not return","never returned"]
+      }
+    }
+  }
+}

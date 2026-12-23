@@ -1,0 +1,6 @@
+GAAC Data
+Copyright 2026 GAAC Organizers
+
+This product includes software developed for the Grand Agentic AI Challenge (GAAC).
+The page code and hub_api.py are derived from gaac-challenge/gaac-replay (Apache-2.0).
+Dataset files are released separately on the Releases page under the licenses listed in NOTICE.md there.

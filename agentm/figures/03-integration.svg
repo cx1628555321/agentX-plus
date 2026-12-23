@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="578" viewBox="0 0 960 578" role="img" aria-labelledby="title desc">
+<title id="title">TaskForge 与 GAAC AgentX Plus 的接口</title>
+<desc id="desc">TaskForge 生成评测配置，测试 Agent 给 BookBridge 发送公开题面。网关负责计量。独立判分进程读取评分表，测试 Agent 综合计量、轨迹和译稿判定合格。可选的性能目标冻结并回放模型请求。TaskForge 按原题库复算并生成逐题对照报告。</desc>
+<defs>
+<style>text{font-family:Inter,-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif} .code{font-family:ui-monospace,Menlo,Consolas,monospace}</style>
+<marker id="arr-purple" viewBox="0 0 11 10" refX="10" refY="5" markerWidth="11" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 11 5 0 10 2 5Z" fill="#663db5"/></marker>
+<marker id="arr-blue" viewBox="0 0 11 10" refX="10" refY="5" markerWidth="11" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 11 5 0 10 2 5Z" fill="#2457c5"/></marker>
+<marker id="arr-teal" viewBox="0 0 11 10" refX="10" refY="5" markerWidth="11" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 11 5 0 10 2 5Z" fill="#007566"/></marker>
+<marker id="arr-grey" viewBox="0 0 11 10" refX="10" refY="5" markerWidth="11" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 11 5 0 10 2 5Z" fill="#657b94"/></marker>
+</defs>
+<rect x="1" y="1" width="958" height="576" rx="18" fill="#f6f9fe" stroke="#e1e9f5" stroke-width="1.4"/>
+<!-- 抽题及下发 -->
+<rect x="25" y="24" width="238" height="116" rx="13" fill="#f1edff" stroke="#d2c4f3" stroke-width="1.4"/>
+<text x="144" y="52" text-anchor="middle" font-size="15" font-weight="600" fill="#663db5">题库生成 Agent</text>
+<text x="144" y="86" text-anchor="middle" font-size="20" font-weight="710" fill="#663db5">taskforge config</text>
+<text x="144" y="116" text-anchor="middle" font-size="16" font-weight="510" fill="#435d79">选题并指定评分程序</text>
+<rect x="361" y="24" width="238" height="116" rx="13" fill="#e8f0ff" stroke="#b1c8f5" stroke-width="1.4"/>
+<text x="480" y="52" text-anchor="middle" font-size="15" font-weight="600" fill="#2457c5">测试 Agent</text>
+<text x="480" y="86" text-anchor="middle" font-size="20" font-weight="710" fill="#2457c5">GAAC AgentX Plus</text>
+<text x="480" y="116" text-anchor="middle" font-size="16" font-weight="510" fill="#435d79">axplus run</text>
+<rect x="697" y="24" width="238" height="116" rx="13" fill="#e5f7f3" stroke="#9dd9cd" stroke-width="1.4"/>
+<text x="816" y="52" text-anchor="middle" font-size="15" font-weight="600" fill="#007566">被测 Agent</text>
+<text x="816" y="86" text-anchor="middle" font-size="20" font-weight="710" fill="#007566">BookBridge</text>
+<text x="816" y="116" text-anchor="middle" font-size="16" font-weight="510" fill="#435d79">run_task</text>
+<path d="M263 87H359" fill="none" stroke="#663db5" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr-purple)"/>
+<text x="312" y="73" text-anchor="middle" font-size="16" font-weight="570" fill="#663db5">配置</text>
+<path d="M599 87H695" fill="none" stroke="#2457c5" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr-blue)"/>
+<text x="648" y="73" text-anchor="middle" font-size="16" font-weight="570" fill="#2457c5">公开题面</text>
+<!-- 实际作答与计量 -->
+<rect x="25" y="231" width="238" height="116" rx="13" fill="#f1edff" stroke="#d2c4f3" stroke-width="1.4"/>
+<text x="144" y="259" text-anchor="middle" font-size="15" font-weight="600" fill="#663db5">规则判分</text>
+<text x="144" y="293" text-anchor="middle" font-size="20" font-weight="710" fill="#663db5">taskforge.grade</text>
+<text x="144" y="323" text-anchor="middle" font-size="16" font-weight="510" fill="#435d79">读取评分表，核对摘要</text>
+<rect x="361" y="231" width="238" height="116" rx="13" fill="#e8f0ff" stroke="#b1c8f5" stroke-width="1.4"/>
+<text x="480" y="259" text-anchor="middle" font-size="15" font-weight="600" fill="#2457c5">合格判定</text>
+<text x="480" y="293" text-anchor="middle" font-size="20" font-weight="710" fill="#2457c5">axplus.quality</text>
+<text x="480" y="323" text-anchor="middle" font-size="16" font-weight="510" fill="#435d79">综合文件、得分与轨迹</text>
+<rect x="697" y="231" width="238" height="116" rx="13" fill="#e5f7f3" stroke="#9dd9cd" stroke-width="1.4"/>
+<text x="816" y="259" text-anchor="middle" font-size="15" font-weight="600" fill="#007566">模型调用</text>
+<text x="816" y="293" text-anchor="middle" font-size="20" font-weight="710" fill="#007566">GAAC 计量网关</text>
+<text x="816" y="323" text-anchor="middle" font-size="16" font-weight="510" fill="#435d79">转发给 Qwen3-4B</text>
+<path d="M480 140V229" fill="none" stroke="#2457c5" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr-blue)"/>
+<text x="462" y="190" text-anchor="end" font-size="16" font-weight="580" fill="#2457c5">发起评审</text>
+<path d="M751 140V183H548V229" fill="none" stroke="#007566" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr-teal)"/>
+<text x="637" y="172" text-anchor="middle" font-size="16" font-weight="550" fill="#007566">交付 translation.md</text>
+<path d="M860 142V229" fill="none" stroke="#007566" stroke-width="2" stroke-linejoin="round" marker-start="url(#arr-teal)" marker-end="url(#arr-teal)"/>
+<text x="840" y="195" text-anchor="end" font-size="16" font-weight="550" fill="#007566">推理请求</text>
+<path d="M265 294H359" fill="none" stroke="#663db5" stroke-width="2" stroke-linejoin="round" marker-start="url(#arr-purple)" marker-end="url(#arr-purple)"/>
+<text x="312" y="278" text-anchor="middle" font-size="16" font-weight="570" fill="#663db5">稿件与分数</text>
+<path d="M697 294H601" fill="none" stroke="#007566" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr-teal)"/>
+<text x="648" y="278" text-anchor="middle" font-size="16" font-weight="570" fill="#007566">计量记录</text>
+<!-- 证据与只回放模型请求的可选分支 -->
+<rect x="25" y="438" width="238" height="116" rx="13" fill="#f1edff" stroke="#d2c4f3" stroke-width="1.4"/>
+<text x="144" y="466" text-anchor="middle" font-size="15" font-weight="600" fill="#663db5">评审用 HTML</text>
+<text x="144" y="500" text-anchor="middle" font-size="20" font-weight="710" fill="#663db5">taskforge report</text>
+<text x="144" y="530" text-anchor="middle" font-size="16" font-weight="510" fill="#435d79">参考译文与实测逐题对照</text>
+<rect x="361" y="438" width="238" height="116" rx="13" fill="#e8f0ff" stroke="#b1c8f5" stroke-width="1.4"/>
+<text x="480" y="466" text-anchor="middle" font-size="15" font-weight="600" fill="#2457c5">测试 Agent 输出</text>
+<text x="480" y="500" text-anchor="middle" font-size="20" font-weight="710" fill="#2457c5">评测结果</text>
+<text x="480" y="530" text-anchor="middle" font-size="16" font-weight="510" fill="#435d79">译稿、评分与运行记录</text>
+<rect x="697" y="438" width="238" height="116" rx="13" fill="#fff" stroke="#c8d7e8" stroke-width="1.4"/>
+<text x="816" y="466" text-anchor="middle" font-size="15" font-weight="600" fill="#132e50">可选性能测试</text>
+<text x="816" y="500" text-anchor="middle" font-size="20" font-weight="710" fill="#132e50">冻结并回放 Trace</text>
+<text x="816" y="530" text-anchor="middle" font-size="16" font-weight="510" fill="#435d79">AgentX 或原始时序回放</text>
+<path d="M480 347V436" fill="none" stroke="#2457c5" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr-blue)"/>
+<text x="499" y="399" text-anchor="start" font-size="16" font-weight="580" fill="#2457c5">保存结果</text>
+<path d="M816 347V436" fill="none" stroke="#657b94" stroke-width="2" stroke-linejoin="round" stroke-dasharray="6 5" marker-end="url(#arr-grey)"/>
+<text x="797" y="399" text-anchor="end" font-size="16" font-weight="550" fill="#435d79">模型请求</text>
+<path d="M697 500H601" fill="none" stroke="#657b94" stroke-width="2" stroke-linejoin="round" stroke-dasharray="6 5" marker-end="url(#arr-grey)"/>
+<text x="648" y="486" text-anchor="middle" font-size="16" font-weight="550" fill="#435d79">性能指标</text>
+<path d="M361 500H265" fill="none" stroke="#663db5" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr-purple)"/>
+<text x="312" y="486" text-anchor="middle" font-size="16" font-weight="570" fill="#663db5">复算</text>
+</svg>

@@ -1,0 +1,1 @@
+At 07:40, the last night train pulled out of Elm Bay Station. Mother was still standing on the empty platform. She folded an old ticket stub into a little boat and gently set it in a puddle at her feet. The rain had stopped, yet the boat still rocked.

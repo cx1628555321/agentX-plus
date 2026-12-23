@@ -1,0 +1,24 @@
+test_adaptive_selection (test_contracts.Contracts.test_adaptive_selection) ... ok
+test_cache_restore_on_failure (test_contracts.Contracts.test_cache_restore_on_failure) ... ok
+test_fetch_is_opt_in (test_contracts.Contracts.test_fetch_is_opt_in) ... ok
+test_grading_three_tracks (test_contracts.Contracts.test_grading_three_tracks) ... ok
+test_stop_and_diagnose (test_contracts.Contracts.test_stop_and_diagnose) ... ok
+test_real_cli (test_engine.Engine.test_real_cli) ... ok
+test_cache_pair (test_metrics.Metrics.test_cache_pair) ... ok
+test_contract_cost_and_gpu (test_metrics.Metrics.test_contract_cost_and_gpu) ... ok
+test_duplicate_capture (test_metrics.Metrics.test_duplicate_capture) ... ok
+test_faults (test_metrics.Metrics.test_faults) ... ok
+test_first_not_retry (test_metrics.Metrics.test_first_not_retry) ... ok
+test_joint_limits_and_denominator (test_metrics.Metrics.test_joint_limits_and_denominator) ... ok
+test_latency_percentile_and_single (test_metrics.Metrics.test_latency_percentile_and_single) ... ok
+test_resilience (test_metrics.Metrics.test_resilience) ... ok
+test_stream_exact (test_metrics.Metrics.test_stream_exact) ... ok
+test_usage_only_is_not_exact (test_metrics.Metrics.test_usage_only_is_not_exact) ... ok
+test_end_to_end_synthetic (test_workflow.Workflow.test_end_to_end_synthetic) ... ok
+test_missing_dependencies_still_reports (test_workflow.Workflow.test_missing_dependencies_still_reports) ... ok
+test_offline_catalog (test_workflow.Workflow.test_offline_catalog) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 12.032s
+
+OK

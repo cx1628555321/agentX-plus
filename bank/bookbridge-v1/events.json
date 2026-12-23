@@ -1,0 +1,82 @@
+[
+  {
+    "id": "bb-01",
+    "action": "author",
+    "attempt": 1
+  },
+  {
+    "id": "bb-01",
+    "action": "verified",
+    "checks": [
+      "load_task",
+      "chunks",
+      "reference",
+      "variant",
+      "negative"
+    ]
+  },
+  {
+    "id": "bb-02",
+    "action": "author",
+    "attempt": 1
+  },
+  {
+    "id": "bb-02",
+    "action": "verified",
+    "checks": [
+      "load_task",
+      "chunks",
+      "reference",
+      "variant",
+      "negative"
+    ]
+  },
+  {
+    "id": "bb-03",
+    "action": "author",
+    "attempt": 1
+  },
+  {
+    "id": "bb-03",
+    "action": "verified",
+    "checks": [
+      "load_task",
+      "chunks",
+      "reference",
+      "variant",
+      "negative"
+    ]
+  },
+  {
+    "id": "bb-04",
+    "action": "author",
+    "attempt": 1
+  },
+  {
+    "id": "bb-04",
+    "action": "verified",
+    "checks": [
+      "load_task",
+      "chunks",
+      "reference",
+      "variant",
+      "negative"
+    ]
+  },
+  {
+    "id": "bb-05",
+    "action": "author",
+    "attempt": 1
+  },
+  {
+    "id": "bb-05",
+    "action": "verified",
+    "checks": [
+      "load_task",
+      "chunks",
+      "reference",
+      "variant",
+      "negative"
+    ]
+  }
+]

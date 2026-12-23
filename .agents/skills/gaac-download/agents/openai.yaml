@@ -1,0 +1,4 @@
+interface:
+  display_name: "GAAC 数据下载与核验"
+  short_description: "为 GAAC 与 AgentX 规划数据来源，按授权拉取并校验文件"
+  default_prompt: "使用 $gaac-download 为指定测试场景列出数据和下载计划，默认离线。"

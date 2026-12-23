@@ -1,0 +1,87 @@
+{
+  "pass_score": 80,
+  "criteria": [
+    {
+      "id": "place",
+      "label": "站名使用指定译法",
+      "weight": 20,
+      "required": true,
+      "all": [
+        [
+          "Elm Bay Station"
+        ]
+      ]
+    },
+    {
+      "id": "time",
+      "label": "发车时间为 07:40",
+      "weight": 20,
+      "required": true,
+      "all": [
+        [
+          "07:40",
+          "7:40"
+        ]
+      ]
+    },
+    {
+      "id": "mother",
+      "label": "母亲与站台均在场景中",
+      "weight": 15,
+      "all": [
+        [
+          "mother",
+          "mom",
+          "mum"
+        ],
+        [
+          "platform"
+        ]
+      ]
+    },
+    {
+      "id": "boat",
+      "label": "票根折船并放入水洼",
+      "weight": 30,
+      "required": true,
+      "all": [
+        [
+          "ticket stub",
+          "ticket-stub",
+          "ticket receipt",
+          "ticket",
+          "counterfoil"
+        ],
+        [
+          "boat"
+        ],
+        [
+          "puddle",
+          "pool of water"
+        ]
+      ]
+    },
+    {
+      "id": "ending",
+      "label": "末句包含雨与摇晃意象",
+      "weight": 15,
+      "all": [
+        [
+          "rain"
+        ],
+        [
+          "rocked",
+          "rocking",
+          "swayed",
+          "swaying",
+          "bobbed",
+          "bobbing",
+          "drifted",
+          "quivered",
+          "wobbled"
+        ]
+      ]
+    }
+  ],
+  "manual": "检查留在站台的是母亲，末句保留雨停与船动的反差。避免自行增添人物离别的原因。"
+}

@@ -1,0 +1,20 @@
+{
+  "author":"Codex","model":"unknown","origin":"由当前 Codex 会话根据 one-plan.json 生成的独立接入样例，未调用外部出题程序","date":"2026-12-18",
+  "items":[{
+    "id":"notice-01","title":"周六的闭馆时间",
+    "text":"青铜馆本周六将于16:30闭馆，比平时提前一小时。已预约修复课的学员除外，仍可在17:00前从北门进入。请勿从南门入场。",
+    "glossary":{"青铜馆":"Bronze Hall","北门":"North Gate","南门":"South Gate"},
+    "translation":"This Saturday, Bronze Hall will close at 16:30, one hour earlier than usual. Students who have booked the restoration class are an exception and may still enter through the North Gate before 17:00. Do not enter through the South Gate.",
+    "summary":"常规闭馆时间提前，已预约修复课学员可在 17:00 前经北门入场。南门禁止入场。",
+    "review":"核对例外只适用于已预约学员，不能把 17:00 写成闭馆时间。检查否定词作用于南门。",
+    "criteria":[
+      {"id":"hall","label":"周六与场馆名","weight":15,"required":true,"all":[["Saturday"],["Bronze Hall"]]},
+      {"id":"close","label":"闭馆时间提前一小时","weight":25,"required":true,"all":[["16:30","4:30 pm","4:30 p.m."],["one hour","an hour","1 hour"],["earlier","early","ahead"]]},
+      {"id":"booking","label":"预约修复课的特例","weight":20,"all":[["booked","registered","reserved","reservation","signed up"],["restoration","conservation","repair"]]},
+      {"id":"north","label":"北门时限","weight":20,"required":true,"all":[["North Gate"],["before 17:00","by 17:00","before 5:00 pm","before 5 p.m."]]},
+      {"id":"south","label":"南门禁入","weight":20,"required":true,"all":[["South Gate"],["do not enter","don't enter","do not use","must not enter","no entry","not allowed","not permitted","is prohibited","is forbidden"],["through the South Gate","use the South Gate","via the South Gate","at the South Gate"]],"exclude":["do not enter through the North Gate","Entry through the North Gate is prohibited","South Gate is allowed"]}
+    ],
+    "variant":["Do not enter through the South Gate","Entry through the South Gate is prohibited"],
+    "negative":{"id":"south","swap":["Do not enter through the South Gate","Entry through the South Gate is allowed"]}
+  }]
+}
